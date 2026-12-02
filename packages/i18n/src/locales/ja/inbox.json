@@ -1,0 +1,87 @@
+{
+  "inbox_issue": {
+    "status": {
+      "pending": {
+        "title": "保留中",
+        "description": "保留中"
+      },
+      "declined": {
+        "title": "却下",
+        "description": "却下"
+      },
+      "snoozed": {
+        "title": "スヌーズ",
+        "description": "残り{days, plural, one{# 日} other{# 日}}"
+      },
+      "accepted": {
+        "title": "承認済み",
+        "description": "承認済み"
+      },
+      "duplicate": {
+        "title": "重複",
+        "description": "重複"
+      }
+    },
+    "modals": {
+      "decline": {
+        "title": "課題を却下",
+        "content": "課題{value}を却下してもよろしいですか？"
+      },
+      "delete": {
+        "title": "課題を削除",
+        "content": "課題{value}を削除してもよろしいですか？",
+        "success": "課題を削除しました"
+      }
+    },
+    "errors": {
+      "snooze_permission": "プロジェクト管理者のみが課題をスヌーズ/スヌーズ解除できます",
+      "accept_permission": "プロジェクト管理者のみが課題を承認できます",
+      "decline_permission": "プロジェクト管理者のみが課題を却下できます"
+    },
+    "actions": {
+      "accept": "承認",
+      "decline": "却下",
+      "snooze": "スヌーズ",
+      "unsnooze": "スヌーズ解除",
+      "copy": "課題のリンクをコピー",
+      "delete": "削除",
+      "open": "課題を開く",
+      "mark_as_duplicate": "重複としてマーク",
+      "move": "{value}をプロジェクトの課題に移動"
+    },
+    "source": {
+      "in-app": "アプリ内"
+    },
+    "order_by": {
+      "created_at": "作成日",
+      "updated_at": "更新日",
+      "id": "ID"
+    },
+    "label": "インテーク",
+    "page_label": "{workspace} - インテーク",
+    "modal": {
+      "title": "インテーク課題を作成"
+    },
+    "tabs": {
+      "open": "オープン",
+      "closed": "クローズ"
+    },
+    "empty_state": {
+      "sidebar_open_tab": {
+        "title": "オープンな課題がありません",
+        "description": "オープンな課題はここで見つかります。新しい課題を作成してください。"
+      },
+      "sidebar_closed_tab": {
+        "title": "クローズされた課題がありません",
+        "description": "承認または却下されたすべての課題はここで見つかります。"
+      },
+      "sidebar_filter": {
+        "title": "一致する課題がありません",
+        "description": "インテークに適用されたフィルターに一致する課題がありません。新しい課題を作成してください。"
+      },
+      "detail": {
+        "title": "詳細を表示する課題を選択してください。"
+      }
+    }
+  }
+}
