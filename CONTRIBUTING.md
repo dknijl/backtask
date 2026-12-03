@@ -54,7 +54,7 @@ If you would like to _implement_ it, an issue with your proposal must be submitt
 To ensure consistency throughout the source code, please keep these rules in mind as you are working:
 
 - All features or bug fixes must be tested by one or more specs (unit-tests).
-- Use `npm run check:lint` for frontend linting. [Frontend checks](docs/linting.md)
+- Run `npm run check` for Svelte and TypeScript diagnostics and frontend unit tests. [Frontend checks](docs/frontend-checks.md)
 - Follow the [development guide](AGENTS.md) for Laravel migrations, database contracts and frontend conventions.
 
 ## Submitting a pull request

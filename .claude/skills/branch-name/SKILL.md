@@ -51,7 +51,7 @@ Create branch names that follow the convention `<type>/<work-item-id>-<short-des
 ```
 fix/silo-1146-relative-config-urls
 feat/web-1234-app-tile-visibility
-chore/web-2201-bump-oxlint
+chore/web-2201-update-svelte
 refactor/silo-980-extract-auth-middleware
 docs/web-1500-pr-template-update
 perf/silo-1310-cache-workspace-lookup
