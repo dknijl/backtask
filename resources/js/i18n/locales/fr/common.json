@@ -776,6 +776,13 @@
     }
   },
   "attachment": {
+    "preview": {
+      "not_found": "Fichier introuvable.",
+      "service_unavailable": "Le service de conversion de documents est indisponible.",
+      "offline": "Reconnectez-vous au réseau et réessayez.",
+      "failed": "Impossible d’afficher un aperçu de ce fichier.",
+      "zoom": "Zoom"
+    },
     "error": "Le fichier n’a pas pu être joint. Essayez de le télécharger à nouveau.",
     "only_one_file_allowed": "Un seul fichier peut être téléchargé à la fois.",
     "file_size_limit": "Le fichier doit faire {size}MB ou moins.",

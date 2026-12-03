@@ -69,6 +69,7 @@ COPY native/document-codec/Cargo.toml native/document-codec/Cargo.lock native/do
 COPY native/document-codec/src native/document-codec/src
 COPY scripts/document-codec.mjs scripts/document-projection.mjs scripts/
 COPY deployments/laravel/apache.conf deployments/laravel/entrypoint deployments/laravel/manage.sh deployments/laravel/package.sh deployments/laravel/swarm.sh deployments/laravel/compose.yml deployments/laravel/swarm.yml deployments/laravel/standalone.yml deployments/laravel/aio.yml deployments/laravel/aio-entrypoint deployments/laravel/distribution.sh deployments/laravel/Caddyfile deployments/laravel/README.md deployments/laravel/
+COPY deployments/onlyoffice deployments/onlyoffice
 COPY deployments/kubernetes/community/native deployments/kubernetes/community/native
 COPY docs/rewrite-inventory/local.md docs/rewrite-inventory/local.md
 RUN mkdir -p /distribution bootstrap/cache storage/app storage/framework/views storage/framework/cache/data storage/framework/sessions storage/logs \

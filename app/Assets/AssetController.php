@@ -344,20 +344,33 @@ final class AssetController
             ->where('is_deleted', false)->where('is_uploaded', true)->first() ?? abort(404);
         AssetPolicy::visible($request, $asset);
         $inline = $request->routeIs('assets.static') || (in_array($asset->entity_type, ['PAGE_DESCRIPTION','COMMENT_DESCRIPTION'], true) && $request->routeIs('assets.project.read'));
-        return self::delivery($request, $asset, allowInlineImage: $inline);
+        $preview = $request->boolean('preview');
+        if ($preview) {
+            $attached = match ($asset->entity_type) {
+                'ISSUE_ATTACHMENT' => $asset->issue_id && $asset->project_id && !$asset->page_id,
+                'PAGE_DESCRIPTION' => $asset->page_id && !$asset->issue_id,
+                default => false,
+            };
+            abort_unless($attached && !$asset->is_archived && !$asset->user_id && !$asset->comment_id && !$asset->draft_issue_id, 404);
+        }
+        return self::delivery($request, $asset, allowInlineImage: $inline, preview: $preview);
     }
 
-    public static function delivery(Request $request, object $asset, bool $allowInlineImage): Response
+    public static function delivery(Request $request, object $asset, bool $allowInlineImage, bool $preview = false): Response
     {
         if (!$request->query->has('content')) {
+            $parameters = $request->route()->parameters() + ['content' => 1];
+            if ($preview) $parameters['preview'] = 1;
             $url = URL::temporarySignedRoute($request->route()->getName(), now()->addMinutes(10),
-                $request->route()->parameters() + ['content' => 1], absolute: false);
+                $parameters, absolute: false);
             return redirect()->to($url)->header('Cache-Control', 'private, no-store');
         }
         abort_unless($request->hasValidRelativeSignature(), 403);
         $attributes = json_decode($asset->attributes, true, flags: JSON_THROW_ON_ERROR);
         $disk = Storage::disk('assets');
         abort_unless($disk->exists($asset->asset), 404);
+        $name = is_string($attributes['name'] ?? null) ? self::fileName($attributes['name']) : 'download';
+        if ($preview) return app(AttachmentPreview::class)->response($asset->asset, $name, is_string($attributes['type'] ?? null) ? $attributes['type'] : null);
         $mime = null;
         if ($allowInlineImage) {
             // Imported attributes and object metadata can contain an uploader-supplied MIME.
@@ -369,7 +382,6 @@ final class AssetController
             }
         }
         $inline = in_array($mime, self::IMAGES, true);
-        $name = is_string($attributes['name'] ?? null) ? self::fileName($attributes['name']) : 'download';
         return $disk->response($asset->asset, $name, [
             'Content-Type' => $inline ? $mime : 'application/octet-stream',
             'X-Content-Type-Options' => 'nosniff', 'Cache-Control' => 'private, no-store',

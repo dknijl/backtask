@@ -2,6 +2,7 @@
 
 namespace App\Backtask;
 
+use App\Assets\AttachmentPreview;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -10,7 +11,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\HeaderUtils;
-use Symfony\Component\HttpFoundation\StreamedResponse;
+use Symfony\Component\HttpFoundation\Response as HttpResponse;
 
 final class WikiAttachments
 {
@@ -89,7 +90,7 @@ final class WikiAttachments
         }
     }
 
-    public function download(Request $request): StreamedResponse
+    public function download(Request $request): HttpResponse
     {
         $scope=WikiScope::resolve($request);
         $page=$scope->page($request->route('page'));
@@ -97,6 +98,7 @@ final class WikiAttachments
         $key=self::key($scope,$page->id,$row->id);
         $disk=Storage::disk('assets');
         abort_unless($disk->exists($key),404);
+        if ($request->boolean('preview')) return app(AttachmentPreview::class)->response($key, $row->name, $row->mime_type);
         $inline=!$request->boolean('download') && self::image($row->mime_type);
         $disposition=HeaderUtils::makeDisposition($inline?'inline':'attachment',$row->name,'wiki-attachment');
         return response()->stream(function() use($disk,$key){

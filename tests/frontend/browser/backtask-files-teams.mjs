@@ -1,4 +1,5 @@
 import {dropFiles} from "./file-drop.mjs";
+import {checkPdfPreview, twoPagePdf} from "./document-preview.mjs";
 import assert from "node:assert/strict";
 
 export async function checkBacktaskFilesTeams(page, origin, slug, project, capture = async () => {}) {
@@ -22,6 +23,14 @@ export async function checkBacktaskFilesTeams(page, origin, slug, project, captu
   assert.deepEqual(await response.body(),bytes);
   await capture(page,"files-preview");
   await dlg.getByRole("button",{name:"閉じる"}).click();
+  const pdfName = "共有資料.pdf";
+  await dropFiles(page, files.locator(".rows"), [{name:pdfName, mimeType:"application/pdf", buffer:twoPagePdf()}]);
+  await dlg.getByRole("button", {name:"アップロード",exact:true}).click();
+  const sharedPdf = files.locator("article").filter({hasText:pdfName});
+  await checkPdfPreview(page, pdfName, {trigger: sharedPdf.getByRole("button", {name:pdfName})});
+  await sharedPdf.getByRole("button", {name:"削除", exact:true}).click();
+  await dlg.getByRole("button", {name:"削除", exact:true}).click();
+  await sharedPdf.waitFor({state:"detached"});
   await page.reload();
   await files.getByRole("navigation").getByRole("button",{name:folder}).waitFor();
   await item.getByRole("button",{name:"編集",exact:true}).click();

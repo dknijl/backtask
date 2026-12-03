@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { isPreviewDocument } from "../assets/document-preview";
+  import DocumentPreviewButton from "../assets/DocumentPreviewButton.svelte";
   import { apiRequest } from "../auth/client";
   import {onDestroy} from "svelte";
   import {transferWithProgress} from "../assets/transfer";
@@ -74,7 +76,9 @@
   {:then rows}
     {#if rows.length}<h2>{t("attachments")}</h2><ul>{#each rows as attachment (attachment.id)}
       <li><a href={attachment.asset_url} download={attachment.attributes.name}>{attachment.attributes.name}</a>
-       {#if /^(image\/(png|jpeg|webp|gif)|text\/)/.test(attachment.attributes.type)}<button class="issue-minor" type="button" onclick={()=>openPreview(attachment)}>{t("preview")}</button>{/if}
+       {#if isPreviewDocument(attachment.attributes.name, attachment.attributes.type)}
+         <DocumentPreviewButton name={attachment.attributes.name} href={attachment.asset_url}/>
+       {:else if /^(image\/(png|jpeg|webp|gif)|text\/)/.test(attachment.attributes.type)}<button class="issue-minor" type="button" onclick={()=>openPreview(attachment)}>{t("preview")}</button>{/if}
        {#if attachment.mayDelete}{#if confirming===attachment.id}<button type="button" disabled={busy} onclick={()=>remove(attachment)}>{t("confirm")}</button><button type="button" onclick={()=>confirming=""}>{t("cancel")}</button>{:else}<button class="issue-minor" aria-label={t("delete")+" · "+attachment.attributes.name} onclick={()=>confirming=attachment.id}>{t("delete")}</button>{/if}{/if}
        {#if preview===attachment.id}<div class="attachment-preview">{#if image}<img src={image} alt={attachment.attributes.name}/>{:else}<pre>{previewText}</pre>{/if}<button type="button" onclick={closePreview}>{t("close")}</button></div>{/if}
       </li>

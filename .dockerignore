@@ -57,3 +57,5 @@
 !native/document-codec/src/**
 !public/static/
 !public/static/**
+!deployments/onlyoffice/
+!deployments/onlyoffice/**

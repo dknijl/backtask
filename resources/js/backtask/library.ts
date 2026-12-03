@@ -13,6 +13,8 @@ export type LibraryItem = {
   source?: "issue" | "wiki" | "shared" | "document";
   url: string;
   snippet: string;
+  preview_url?: string | null;
+  download_url?: string;
   project_id: string;
   project_name: string;
   identifier: string;

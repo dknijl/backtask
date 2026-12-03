@@ -33,6 +33,7 @@
     "intl-messageformat": "10.7.16",
     "laravel-vite-plugin": "3.2.1",
     "markdown-it": "14.3.3",
+    "pdfjs-dist": "6.5.438",
     "playwright-core": "1.65.0",
     "prosemirror-markdown": "1.13.4",
     "shiki": "4.6.0",

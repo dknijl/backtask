@@ -104,7 +104,7 @@ final class WorkspaceLibrary
                     ->whereColumn('workspace_id','p.workspace_id')->whereNull('deleted_at')->orderByDesc('created_at')->limit(1)->select('field'),'last_change');
         } else $q->selectRaw('cast(null as integer) as number,cast(null as date) as start_date,cast(null as date) as target_date,cast(null as text) as state_group,cast(null as text) as last_change');
         $q->selectRaw('cast(null as uuid) as folder');
-        $q->selectRaw(($section==='watching' && $kind==='issue'?'note.note':'cast(null as text)').' as note,cast(null as text) as source');
+        $q->selectRaw(($section==='watching' && $kind==='issue'?'note.note':'cast(null as text)').' as note,cast(null as text) as source,cast(null as text) as mime_type');
         return match($section){
             'recent'=>$q->whereNotNull($visit),'favorites'=>$kind==='wiki'?$q->where('pref.starred',true):$q->whereNotNull('fav.id'),
             'watching'=>$kind==='wiki'?$q->where('pref.watching',true):$q->whereNotNull('sub.id'), default=>$q,
@@ -137,12 +137,16 @@ final class WorkspaceLibrary
     {
         $data=(array)$row;
         $root='/'.rawurlencode($scope->workspace->slug).'/projects/'.$row->project_id.'/';
-        $data['url']=$row->kind==='file' ? \App\AttachmentSearch\VisibleFiles::url($scope,$row) : $root.match($row->kind){
-            'project'=>'home/', 'issue'=>'issues/'.$row->id.'/', 'wiki'=>'wiki/'.$row->id.'/', 'page'=>'pages/'.$row->id.'/',
-        };
+        if ($row->kind === 'file') {
+            $data += \App\AttachmentSearch\VisibleFiles::fileLinks($scope, $row);
+        } else {
+            $data['url'] = $root.match($row->kind) {
+                'project'=>'home/', 'issue'=>'issues/'.$row->id.'/', 'wiki'=>'wiki/'.$row->id.'/', 'page'=>'pages/'.$row->id.'/',
+            };
+        }
         $data['snippet']=IssueSearch::snippet($row->body??'', $term);
         $data['watching']=(bool)$row->watching;
-        unset($data['body'],$data['folder']);
+        unset($data['body'],$data['folder'],$data['mime_type']);
         return $data;
     }
 

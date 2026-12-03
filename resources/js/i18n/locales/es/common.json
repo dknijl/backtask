@@ -776,6 +776,13 @@
     }
   },
   "attachment": {
+    "preview": {
+      "not_found": "No se ha encontrado el archivo.",
+      "service_unavailable": "El servicio de conversión de documentos no está disponible.",
+      "offline": "Vuelve a conectarte a la red e inténtalo de nuevo.",
+      "failed": "No se ha podido mostrar la vista previa del archivo.",
+      "zoom": "Zoom"
+    },
     "error": "No se pudo adjuntar el archivo. Intenta subirlo de nuevo.",
     "only_one_file_allowed": "Solo se puede subir un archivo a la vez.",
     "file_size_limit": "El archivo debe tener {size}MB o menos de tamaño.",

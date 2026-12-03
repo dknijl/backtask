@@ -776,6 +776,13 @@
     }
   },
   "attachment": {
+    "preview": {
+      "not_found": "Bestand niet gevonden.",
+      "service_unavailable": "De dienst voor documentconversie is niet beschikbaar.",
+      "offline": "Maak opnieuw verbinding met het netwerk en probeer het opnieuw.",
+      "failed": "De voorvertoning van dit bestand kan niet worden weergegeven.",
+      "zoom": "Zoomniveau"
+    },
     "error": "Bestand kon niet worden bijgevoegd. Probeer opnieuw te uploaden.",
     "only_one_file_allowed": "Er kan maar één bestand tegelijk worden geüpload.",
     "file_size_limit": "Bestand moet {size}MB of kleiner zijn.",

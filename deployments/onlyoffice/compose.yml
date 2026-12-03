@@ -1,0 +1,24 @@
+name: plane-preview
+services:
+  onlyoffice:
+    build: .
+    user: "${PLANE_PREVIEW_UID:?Set the PHP user ID}:${PLANE_PREVIEW_GID:?Set the PHP group ID}"
+    volumes:
+      - ${ONLYOFFICE_PREVIEW_SPOOL:?Set the absolute private spool path}:/spool
+    environment:
+      HOME: /tmp
+    read_only: true
+    network_mode: none
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs:
+      - /tmp:size=512m,mode=1777
+    pids_limit: 128
+    mem_limit: 1536m
+    init: true
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import os,time; assert time.time()-os.stat('/spool/.heartbeat').st_mtime<10"]
+      interval: 5s
+      timeout: 2s
+      retries: 3

@@ -776,6 +776,13 @@
     }
   },
   "attachment": {
+    "preview": {
+      "not_found": "找不到檔案。",
+      "service_unavailable": "目前無法使用文件轉換服務。",
+      "offline": "請重新連上網路後再試一次。",
+      "failed": "無法預覽這個檔案。",
+      "zoom": "縮放比例"
+    },
     "error": "無法附加檔案。請重新上傳。",
     "only_one_file_allowed": "一次只能上傳一個檔案。",
     "file_size_limit": "檔案大小必須小於或等於 {size}MB。",

@@ -776,6 +776,13 @@
     }
   },
   "attachment": {
+    "preview": {
+      "not_found": "Nie znaleziono pliku.",
+      "service_unavailable": "Usługa konwersji dokumentów jest niedostępna.",
+      "offline": "Połącz się ponownie z siecią i spróbuj jeszcze raz.",
+      "failed": "Nie udało się wyświetlić podglądu pliku.",
+      "zoom": "Powiększenie"
+    },
     "error": "Nie udało się dodać pliku. Spróbuj ponownie.",
     "only_one_file_allowed": "Możesz przesłać tylko jeden plik naraz.",
     "file_size_limit": "Plik musi być mniejszy niż {size}MB.",

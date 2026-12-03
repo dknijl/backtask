@@ -2,6 +2,7 @@
 
 namespace App\AttachmentSearch;
 
+use App\Assets\AttachmentPreview;
 use App\Backtask\IssueSearch;
 use App\Backtask\WorkspaceMode;
 use App\Personal\WorkspaceData;
@@ -63,11 +64,14 @@ final class VisibleFiles
             $query->where(fn($q) => $q->whereRaw("$name LIKE ? ESCAPE '!'", [$pattern])
                 ->orWhereRaw("$body LIKE ? ESCAPE '!'", [$pattern]));
         }
+        $mime = in_array($source, ['issue', 'document'], true)
+            ? (DB::getDriverName() === 'sqlite' ? "json_extract(f.attributes, '$.type')" : "f.attributes->>'type'")
+            : 'f.mime_type';
         return $query->selectRaw("f.id as id,cast('file' as text) as kind,coalesce($title,'') as title,coalesce(idx.body,'') as body,$updated as activity_at,
                 p.id as project_id,p.name as project_name,p.identifier,cast(null as uuid) as favorite_id,0 as watching,
                 cast(null as integer) as number,cast(null as date) as start_date,cast(null as date) as target_date,
                 cast(null as text) as state_group,cast(null as text) as last_change,$parent as folder,cast(null as text) as note,
-                cast(? as text) as source",[$source]);
+                cast(? as text) as source,$mime as mime_type",[$source]);
     }
 
     public static function url(WorkspaceData $scope,object $row): string
@@ -81,13 +85,35 @@ final class VisibleFiles
         };
     }
 
+    public static function fileLinks(WorkspaceData $scope, object $row): array
+    {
+        $slug = rawurlencode($scope->workspace->slug);
+        $project = '/api/workspaces/'.$slug.'/projects/'.$row->project_id.'/';
+        $assets = '/api/assets/v2/workspaces/'.$slug.'/';
+        $source = match ($row->source) {
+            'shared' => $project.'shared-files/'.$row->id.'/content/',
+            'wiki' => $project.'wiki/'.$row->folder.'/attachments/'.$row->id.'/',
+            'issue' => $assets.'projects/'.$row->project_id.'/issues/'.$row->folder.'/attachments/'.$row->id.'/',
+            'document' => $assets.$row->id.'/',
+        };
+        $download = match ($row->source) {
+            'shared', 'wiki' => $source.'?download=1',
+            default => $source,
+        };
+        return [
+            'url'=>self::url($scope, $row),
+            'download_url'=>$download,
+            'preview_url'=>AttachmentPreview::supports($row->title, $row->mime_type) ? $source.'?preview=1' : null,
+        ];
+    }
+
     public static function quickSearch(WorkspaceData $scope,string $term,?string $project): array
     {
         $query=self::entries($scope,$project,$term);
         return $query->orderByDesc('activity_at')->orderBy('id')->limit(25)->get()->map(fn($row)=>[
             'id'=>$row->id,'kind'=>'file','source'=>$row->source,'project_id'=>$row->project_id,'project_name'=>$row->project_name,
-            'identifier'=>$row->identifier,'name'=>$row->title,'url'=>self::url($scope,$row),
+            'identifier'=>$row->identifier,'name'=>$row->title,
             'snippet'=>IssueSearch::snippet($row->body??'',$term),
-        ])->all();
+        ] + self::fileLinks($scope, $row))->all();
     }
 }

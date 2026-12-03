@@ -10,6 +10,7 @@ $retention = static fn (string $key, int $default) => filter_var(env($key, $defa
 return [
     'worker_drain_seconds' => max(1, min(120, (int) env('PLANE_WORKER_DRAIN_SECONDS', 5))),
     'connections_per_ip' => max(1, min(1000, (int) env('PLANE_CONNECTIONS_PER_IP', 10))),
+    'markitdown_python' => env('PLANE_MARKITDOWN_PYTHON', is_executable(base_path('.venv/bin/markitdown')) ? base_path('.venv/bin/python') : null),
     'local_path' => env('PLANE_STORAGE_PATH', storage_path('framework/plane')),
     'version' => env('APP_VERSION', '1.5.1'),
     'adopt_database' => env('PLANE_ADOPT_DATABASE', false),

@@ -1,4 +1,5 @@
 import { dropFiles } from "./file-drop.mjs";
+import {checkPdfPreview, twoPagePdf} from "./document-preview.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
@@ -102,7 +103,7 @@ export async function checkPages(member, { slug, project }, origin, other, rich 
     await insert.getByRole("button",{name:"Markdownを挿入"}).click();
     await right.locator("pre.plane-highlighted-code").filter({hasText:"const 件数 = 10;"}).waitFor();
     assert.equal(await right.locator("img[src]").getAttribute("src"), asset);
-    const attachment = { name: "仕様一覧.txt", mimeType: "text/plain", buffer: Buffer.from("書類検索用 記録QR662") };
+    const attachment = { name: "仕様一覧.pdf", mimeType: "application/pdf", buffer: twoPagePdf() };
     const code = left.locator("pre").filter({ hasText: "const 件数 = 10;" });
     await code.scrollIntoViewIfNeeded();
     const box = await code.boundingBox();
@@ -111,6 +112,10 @@ export async function checkPages(member, { slug, project }, origin, other, rich 
     await linkedFile.waitFor();
     const fileUrl = new URL(await linkedFile.getAttribute("href"),origin).href;
     assert.deepEqual(await (await other.request.get(fileUrl)).body(),attachment.buffer);
+    await other.locator(".page-pane-trigger").click();
+    await other.getByRole("button", {name:"アセット",exact:true}).click();
+    await checkPdfPreview(other, attachment.name);
+    await other.locator(".page-pane-trigger").click();
     const menu = member.locator(".page-actions summary"),
       api = origin + "/api/workspaces/" + slug + "/projects/" + project.id + "/pages/" + pageId + "/";
     const open = async (text) => {

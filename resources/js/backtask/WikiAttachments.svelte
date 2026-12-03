@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { isPreviewDocument } from "../assets/document-preview";
+  import DocumentPreviewButton from "../assets/DocumentPreviewButton.svelte";
   import {apiRequest,getCsrfToken} from "../auth/client";
   import FilePicker from "../assets/FilePicker.svelte";
   import { fileDrop } from "../assets/file-drop";
@@ -31,6 +33,7 @@
   {#each [...page.attachments,...completed.filter(row=>!page.attachments.some(saved=>saved.id===row.id))] as file (file.id)}<div class="wiki-file">
     {#if file.mime_type.startsWith("image/")}<a href={file.url} target="_blank" rel="noreferrer"><img src={file.url} alt={file.name} loading="lazy"/></a>{/if}
     <a href={file.download_url} download={file.name}>{file.name}</a><small>{new Intl.NumberFormat(document.documentElement.lang).format(file.size)} B</small>
+    {#if isPreviewDocument(file.name, file.mime_type)}<DocumentPreviewButton name={file.name} href={file.url} downloadHref={file.download_url}/>{/if}
     {#if page.may_edit}<button aria-label={t("delete")+" "+file.name} onclick={()=>confirm=file.id}>{t("delete")}</button>{/if}
     {#if confirm===file.id}<button disabled={busy} onclick={()=>remove(file.id)}>{t("confirm")}</button><button onclick={()=>confirm=""}>{t("cancel")}</button>{/if}
   </div>{/each}

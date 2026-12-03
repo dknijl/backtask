@@ -776,6 +776,13 @@
     }
   },
   "attachment": {
+    "preview": {
+      "not_found": "Fișierul nu a fost găsit.",
+      "service_unavailable": "Serviciul de conversie a documentelor nu este disponibil.",
+      "offline": "Reconectați-vă la rețea și încercați din nou.",
+      "failed": "Previzualizarea acestui fișier nu a putut fi afișată.",
+      "zoom": "Nivel de zoom"
+    },
     "error": "Fișierul nu a putut fi atașat. Încearcă să încarci din nou.",
     "only_one_file_allowed": "Se poate încărca doar un fișier o dată.",
     "file_size_limit": "Fișierul trebuie să aibă {size}MB sau mai puțin.",

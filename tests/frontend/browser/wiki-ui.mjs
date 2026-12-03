@@ -1,4 +1,5 @@
 import {dropFiles} from "./file-drop.mjs";
+import {checkPdfPreview, twoPagePdf} from "./document-preview.mjs";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { mkdir } from "node:fs/promises";
@@ -119,6 +120,13 @@ test("two Wiki editors use stable links, protected attachments, conflicts, versi
   await downloadLink.waitFor();
   const [download] = await Promise.all([owner.waitForEvent("download"), downloadLink.click()]);
   assert.deepEqual(await downloadBytes(download), png);
+  const pdfName = "Wiki添付文書.pdf";
+  await dropFiles(owner, owner.locator(".wiki-attachments"), [{name:pdfName, mimeType:"application/pdf", buffer:twoPagePdf()}]);
+  await checkPdfPreview(owner, pdfName);
+  const pdfRow = owner.locator(".wiki-file").filter({hasText:pdfName});
+  await pdfRow.getByRole("button", {name:"削除 "+pdfName}).click();
+  await pdfRow.getByRole("button", {name:"確認", exact:true}).click();
+  await pdfRow.waitFor({state:"detached"});
   await edit(owner);
   await body(owner).focus();
   await body(owner).press("ControlOrMeta+End");

@@ -776,6 +776,13 @@
     }
   },
   "attachment": {
+    "preview": {
+      "not_found": "File not found.",
+      "service_unavailable": "The document conversion service is unavailable.",
+      "offline": "Reconnect and try again.",
+      "failed": "This file could not be previewed.",
+      "zoom": "Zoom"
+    },
     "error": "File could not be attached. Try uploading again.",
     "only_one_file_allowed": "Only one file can be uploaded at a time.",
     "file_size_limit": "File must be of {size}MB or less in size.",

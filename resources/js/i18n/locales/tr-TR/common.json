@@ -776,6 +776,13 @@
     }
   },
   "attachment": {
+    "preview": {
+      "not_found": "Dosya bulunamadı.",
+      "service_unavailable": "Belge dönüştürme hizmeti kullanılamıyor.",
+      "offline": "Ağa yeniden bağlanıp tekrar deneyin.",
+      "failed": "Bu dosyanın önizlemesi gösterilemedi.",
+      "zoom": "Yakınlaştırma"
+    },
     "error": "Dosya eklenemedi. Tekrar yüklemeyi deneyin.",
     "only_one_file_allowed": "Aynı anda yalnızca bir dosya yüklenebilir.",
     "file_size_limit": "Dosya boyutu {size}MB veya daha az olmalıdır.",

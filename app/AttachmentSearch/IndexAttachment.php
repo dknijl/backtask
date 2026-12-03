@@ -100,9 +100,16 @@ final readonly class IndexAttachment implements ShouldQueue
             if ($bytes===false) throw new \RuntimeException('Unable to read attachment.');
             if ($bytes>DocumentText::INPUT_LIMIT) return ['oversize',null];
             fflush($tmp);
-            $task=new Process([PHP_BINARY,'-d','memory_limit=128M','-d','display_errors=0','-d','log_errors=0',
-                __DIR__.'/extract.php',stream_get_meta_data($tmp)['uri'],$extension]);
-            $task->setTimeout(10);
+            $path = stream_get_meta_data($tmp)['uri'];
+            $python = config('plane.markitdown_python');
+            if ($python && in_array($extension, ['docx', 'xlsx', 'pptx', 'pdf'], true)) {
+                $task = new Process([$python, '-I', '-B', __DIR__.'/markitdown_extract.py', $path, $extension, (string) DocumentText::TEXT_LIMIT]);
+                $task->setTimeout(25);
+            } else {
+                $task = new Process([PHP_BINARY, '-d', 'memory_limit=128M', '-d', 'display_errors=0', '-d', 'log_errors=0',
+                    __DIR__.'/extract.php', $path, $extension]);
+                $task->setTimeout(10);
+            }
             try { $task->run(); } catch (\Symfony\Component\Process\Exception\ProcessTimedOutException) { return ['unreadable',null]; }
             if (!$task->isSuccessful()) return ['unreadable',null];
             $body=$task->getOutput();

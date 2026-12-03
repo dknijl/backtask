@@ -776,6 +776,13 @@
     }
   },
   "attachment": {
+    "preview": {
+      "not_found": "Berkas tidak ditemukan.",
+      "service_unavailable": "Layanan konversi dokumen tidak tersedia.",
+      "offline": "Sambungkan kembali ke jaringan lalu coba lagi.",
+      "failed": "Pratinjau berkas ini tidak dapat ditampilkan.",
+      "zoom": "Perbesaran"
+    },
     "error": "File tidak dapat dilampirkan. Coba unggah lagi.",
     "only_one_file_allowed": "Hanya satu file yang dapat diunggah pada satu waktu.",
     "file_size_limit": "File harus berukuran {size}MB atau lebih kecil.",

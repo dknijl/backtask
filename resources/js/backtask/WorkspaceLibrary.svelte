@@ -1,4 +1,5 @@
 <script lang="ts">
+  import DocumentPreviewButton from "../assets/DocumentPreviewButton.svelte";
   import {apiRequest} from "../auth/client";
   import {t} from "../surface";
   import {bt} from "./text";
@@ -56,6 +57,9 @@
         {#if row.snippet && section==="search"}<p>{#each highlights(row.snippet,current.get("q")??"") as part}{#if part.match}<mark>{part.text}</mark>{:else}{part.text}{/if}{/each}</p>{/if}
         {#if section==="watching"}<small>{bt("changeType")} · {row.kind==="wiki"?bt("wiki"):change(row.last_change)} · {row.activity_at?.slice(0,10)}</small>{#if row.note}<p class="watch-note">{row.note}</p>{/if}{/if}
       </article><div class="library-row-actions">
+        {#if row.kind==="file" && row.preview_url && row.download_url}
+          <DocumentPreviewButton name={row.title} href={row.preview_url} downloadHref={row.download_url}/>
+        {/if}
         {#if row.kind==="wiki" || (row.kind!=="file" && data.may_star)}<button disabled={working} aria-pressed={!!row.favorite_id} onclick={()=>toggle(row,"star")}>{t(row.favorite_id?"remove_from_favorites":"add_to_favorites")}</button>{/if}
         {#if row.kind==="issue"||row.kind==="wiki"}<button disabled={working} aria-pressed={row.watching} onclick={()=>toggle(row,"watch")}>{t(row.watching?"common.actions.unsubscribe":"common.actions.subscribe")}</button>{/if}
         {#if section==="watching"&&row.kind==="issue"}<button onclick={()=>{noting=row.id;memo=row.note??""}}>{bt("watchNote")}</button>{/if}

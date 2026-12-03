@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { isPreviewDocument } from "../assets/document-preview";
+  import DocumentPreviewButton from "../assets/DocumentPreviewButton.svelte";
   import { t } from "../surface";
   import Versions from "./Versions.svelte";
   import { onMount } from "svelte";
@@ -62,7 +64,12 @@
  {#each headings as heading}<button class="page-outline-row" style:padding-inline-start={(Number(heading.tagName.slice(1))-1)*9+4+"px"} onclick={()=>heading.scrollIntoView({block:"center"})}>{heading.textContent}</button>{:else}<p>{t("page_navigation_pane.tabs.outline.empty_state.title")}</p>{/each}
  {:else if tab==="assets"}
  {#each images as image}<a class="page-asset-row" href={image.src} target="_blank" rel="noopener noreferrer"><img src={image.src} alt=""/>{image.alt||t("formatting_toolbar.image")}</a>{/each}
- {#each attachments as link}<a class="page-asset-row" href={link.href} download>{link.textContent}</a>{/each}
+ {#each attachments as link (link)}
+   {@const name = link.textContent?.trim() || ""}
+   <div class="page-file"><a class="page-asset-row" href={link.href} download>{name}</a>
+     {#if isPreviewDocument(name)}<DocumentPreviewButton {name} href={link.href}/>{/if}
+   </div>
+ {/each}
  {#if !images.length && !attachments.length}<p>{t("page_navigation_pane.tabs.assets.empty_state.title")}</p>{/if}
  {:else}
  <dl>{#each Object.entries(info) as [key,value]}<div><dt>{t("page_navigation_pane.tabs.info.document_info."+key)}</dt><dd>{value}</dd></div>{/each}</dl>

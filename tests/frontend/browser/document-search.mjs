@@ -1,7 +1,7 @@
 // Copyright (c) 2023-present Plane Software, Inc. and contributors
 // SPDX-License-Identifier: AGPL-3.0-only
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 
@@ -43,9 +43,64 @@ export async function checkDocumentSearch(directory, admin, reader, origin, base
     const download = await reader.request.get(url);
     assert.equal(download.status(), 200);
     assert.deepEqual(await download.body(), bytes);
-    files.push({ query, url });
+    files.push({ name, query, url, needle });
   }
   return files;
+}
+
+export async function checkDocumentPreviews(page, origin, slug, files) {
+  assert.equal(files.length, 4, "Real Office and PDF fixtures are required for preview verification");
+  for (const { name, url, needle } of files) {
+    const pdf = name.endsWith(".pdf");
+    await page.setViewportSize(pdf ? { width: 390, height: 844 } : { width: 1280, height: 900 });
+    await page.goto(origin + "/" + slug + "/backtask/search/?kind=file&q=" + encodeURIComponent(needle));
+    const result = page.locator(".library-results li[data-kind=file]").filter({ hasText: name });
+    if (name.endsWith(".docx")) {
+      await page.route(
+        routeUrl => routeUrl.origin === origin && routeUrl.searchParams.get("preview") === "1",
+        route => route.fulfill({ status: 503, body: "" }),
+        { times: 1 }
+      );
+    }
+    await result.getByRole("button", { name: "プレビュー · " + name, exact: true }).click();
+    const dialog = page.getByRole("dialog", { name, exact: true });
+    if (name.endsWith(".docx")) {
+      await dialog.getByRole("alert").waitFor();
+      await dialog.getByRole("link", { name: "ダウンロード" }).waitFor();
+      await dialog.getByRole("button", { name: /再試行/ }).click();
+    }
+    const canvas = dialog.locator('canvas[data-page="1"]');
+    await canvas.waitFor({ timeout: 60000 });
+    const pageText = dialog.locator(".accessible-page-text");
+    const receipt = new RegExp([...needle].join("\\s*"), "u");
+    await pageText.filter({ hasText: receipt }).waitFor({ state: "attached" });
+    assert.ok((await pageText.textContent()).replace(/\s+/gu, "").includes("納品確認書"), name + " preserves the Japanese heading");
+    assert.ok(await canvas.evaluate((element) => {
+      const context = element.getContext("2d");
+      const pixels = context.getImageData(0, 0, element.width, element.height).data;
+      for (let i = 0; i < pixels.length; i += 4) {
+        if (pixels[i + 3] && Math.min(pixels[i], pixels[i + 1], pixels[i + 2]) < 160) return true;
+      }
+      return false;
+    }), name + " painted visible document content");
+    if (process.env.PLANE_TEST_SCREENSHOT_DIR) {
+      await mkdir(process.env.PLANE_TEST_SCREENSHOT_DIR, { recursive: true });
+      await dialog.screenshot({ path: join(process.env.PLANE_TEST_SCREENSHOT_DIR, name + ".png") });
+    }
+    if (pdf) {
+      await dialog.locator('[data-step="next"]').click();
+      await dialog.locator('canvas[data-page="2"]').waitFor();
+      await pageText.filter({ hasText: /Page two/ }).waitFor({ state: "attached" });
+      await dialog.locator('[data-step="previous"]').click();
+      await canvas.waitFor();
+    }
+    await page.keyboard.press("Escape");
+    await dialog.waitFor({ state: "hidden" });
+    const served = await page.request.get(url + "?preview=1");
+    assert.equal(served.status(), 200);
+    assert.match(served.headers()["content-type"], /^application\/pdf/);
+    assert.equal((await served.body()).subarray(0, 5).toString(), "%PDF-");
+  }
 }
 
 export async function checkRevokedDocuments(reader, files) {
@@ -54,5 +109,6 @@ export async function checkRevokedDocuments(reader, files) {
     assert.equal(search.status(), 200);
     assert.deepEqual((await search.json()).results.file, []);
     assert.equal((await reader.request.get(url)).status(), 403);
+    assert.equal((await reader.request.get(url + "?preview=1")).status(), 403);
   }
 }

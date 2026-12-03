@@ -74,6 +74,31 @@ jobs:
           name: native-frontend-modules
           path: ${{ runner.temp }}/vite-modules.json
 
+  attachment-preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - *setup-node
+      - *setup-php
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Open private Office documents and PDFs in Chromium
+        run: |
+          composer install --no-interaction --prefer-dist
+          npm ci
+          npm run build
+          npm exec -- playwright-core install --with-deps chromium
+          python -m venv "$RUNNER_TEMP/markitdown"
+          export PLANE_MARKITDOWN_PYTHON="$RUNNER_TEMP/markitdown/bin/python"
+          "$PLANE_MARKITDOWN_PYTHON" -m pip install 'markitdown[pdf,docx,xlsx,pptx]==0.1.6' python-docx reportlab
+          export PLANE_TEST_DOCUMENT_FIXTURES="$RUNNER_TEMP/documents"
+          "$PLANE_MARKITDOWN_PYTHON" tests/Runtime/fixtures/search_documents.py "$PLANE_TEST_DOCUMENT_FIXTURES"
+          export ONLYOFFICE_PREVIEW_SPOOL="$RUNNER_TEMP/office-spool"
+          ./deployments/onlyoffice/start.sh
+          PLANE_TEST_OFFICE_PREVIEW=1 PLANE_TEST_SUITE=searchHighlight node tests/frontend/browser/sqlite.mjs
+
   backtask:
     runs-on: ubuntu-24.04
     timeout-minutes: 15

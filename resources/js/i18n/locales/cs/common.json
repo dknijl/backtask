@@ -776,6 +776,13 @@
     }
   },
   "attachment": {
+    "preview": {
+      "not_found": "Soubor nebyl nalezen.",
+      "service_unavailable": "Služba pro převod dokumentů není dostupná.",
+      "offline": "Připojte se znovu k síti a opakujte akci.",
+      "failed": "Náhled tohoto souboru se nepodařilo zobrazit.",
+      "zoom": "Přiblížení"
+    },
     "error": "Soubor nelze připojit. Zkuste to prosím znovu.",
     "only_one_file_allowed": "Je možné nahrát pouze jeden soubor najednou.",
     "file_size_limit": "Soubor musí být menší než {size}MB.",

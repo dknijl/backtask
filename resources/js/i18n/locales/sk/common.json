@@ -776,6 +776,13 @@
     }
   },
   "attachment": {
+    "preview": {
+      "not_found": "Súbor sa nenašiel.",
+      "service_unavailable": "Služba na konverziu dokumentov nie je dostupná.",
+      "offline": "Znova sa pripojte k sieti a skúste to ešte raz.",
+      "failed": "Ukážku tohto súboru sa nepodarilo zobraziť.",
+      "zoom": "Priblíženie"
+    },
     "error": "Súbor sa nedá pripojiť. Skúste to prosím znova.",
     "only_one_file_allowed": "Je možné nahrať iba jeden súbor naraz.",
     "file_size_limit": "Súbor musí byť menší ako {size}MB.",

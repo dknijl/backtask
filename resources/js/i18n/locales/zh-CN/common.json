@@ -776,6 +776,13 @@
     }
   },
   "attachment": {
+    "preview": {
+      "not_found": "找不到文件。",
+      "service_unavailable": "文档转换服务不可用。",
+      "offline": "请重新连接网络后再试。",
+      "failed": "无法预览此文件。",
+      "zoom": "缩放"
+    },
     "error": "无法附加文件。请重新上传。",
     "only_one_file_allowed": "一次只能上传一个文件。",
     "file_size_limit": "文件大小必须小于或等于 {size}MB。",

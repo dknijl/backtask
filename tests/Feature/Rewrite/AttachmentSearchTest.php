@@ -158,23 +158,13 @@ final class AttachmentSearchTest extends NativeDatabaseTestCase
         $this->requestAs($owner, 'POST', '/api/workspaces/', ['slug'=>'prefix','name'=>'Prefix'])->assertCreated();
         $project = $this->requestAs($owner, 'POST', $api.'projects/', ['identifier'=>'DOC','name'=>'Docs'])->assertCreated()->json('id');
         $table = DB::table('plane_shared_file_texts');
-        $path = tempnam(sys_get_temp_dir(), 'plane-old-office-');
-        try {
-            foreach (['xlsx', 'pptx'] as $ext) {
-                $zip = new ZipArchive();
-                self::assertTrue($zip->open($path, ZipArchive::OVERWRITE));
-                $zip->addFromString('[Content_Types].xml', '<Types/>');
-                $part = $ext === 'pptx' ? 'ppt/slides/slide' : 'xl/worksheets/sheet';
-                foreach ([1=>'old'.str_repeat(' ', 270000), 2=>'newword'] as $number=>$text) {
-                    $xml = $ext === 'pptx' ? "<slide><p><t>$text</t></p></slide>" : "<sheet><c t='inlineStr'><is><t>$text</t></is></c></sheet>";
-                    $zip->addFromString($part.$number.'.xml', $xml);
-                }
-                $zip->close();
-                $this->call('POST', $api.'projects/'.$project.'/shared-files/', ['kind'=>'file'], $owner[1],
-                    ['file'=>UploadedFile::fake()->createWithContent('spec.'.strtoupper($ext), file_get_contents($path))],
-                    ['HTTP_X_CSRFTOKEN'=>$owner[2], 'HTTP_ACCEPT'=>'application/json'])->assertCreated();
-            }
-        } finally { unlink($path); }
+        // Each document contains 270,000 spaces on its first sheet or slide and the search term on the second.
+        foreach (['xlsx', 'pptx'] as $ext) {
+            $bytes = file_get_contents(base_path('tests/rewrite/fixtures/index-prefix.'.$ext));
+            $this->call('POST', $api.'projects/'.$project.'/shared-files/', ['kind'=>'file'], $owner[1],
+                ['file'=>UploadedFile::fake()->createWithContent('spec.'.strtoupper($ext), $bytes)],
+                ['HTTP_X_CSRFTOKEN'=>$owner[2], 'HTTP_ACCEPT'=>'application/json'])->assertCreated();
+        }
         $this->artisan('queue:work', ['connection'=>'database','--queue'=>'domain','--stop-when-empty'=>true,'--sleep'=>0])->assertSuccessful();
         $table->update(['state'=>'indexed', 'body'=>'old']);
         $migration = require database_path('native-migrations/2026_12_03_000027_refresh_office_text_prefixes.php');

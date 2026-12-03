@@ -7,7 +7,7 @@ import { launchBrowser } from "./engines.mjs";
 import { editorTeam } from "./editor-team.mjs";
 import { openIssueForm } from "./issue-form.mjs";
 import { dropFiles } from "./file-drop.mjs";
-import { checkDocumentSearch, checkRevokedDocuments } from "./document-search.mjs";
+import { checkDocumentPreviews, checkDocumentSearch, checkRevokedDocuments } from "./document-search.mjs";
 
 function luminance(color) {
   const [r, g, b] = color
@@ -146,6 +146,7 @@ test("Reading and editing code follows system colors, and attachment search foll
         headers
       )
     : [];
+  if (process.env.PLANE_TEST_OFFICE_PREVIEW === "1") await checkDocumentPreviews(member, origin, slug, documents);
   const list = await (await admin.request.get(api + "members/")).json();
   const membership = list.find((row) => row.member.id === person.id);
   assert.equal((await admin.request.delete(api + "members/" + membership.id + "/", { headers })).status(), 204);

@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { isPreviewDocument } from "../assets/document-preview";
+  import DocumentPreview from "../assets/DocumentPreview.svelte";
   import { apiRequest, getCsrfToken } from "../auth/client";
   import FilePicker from "../assets/FilePicker.svelte";
   import { fileDrop } from "../assets/file-drop";
@@ -16,6 +18,7 @@
     return apiRequest("web", api+"?"+new URLSearchParams({parent, q:search,order,direction:descending?"desc":"asc"})) as Promise<Directory>;
   });
   let dialog = $state<HTMLDialogElement>();
+  let documentFile = $state<SharedFile | null>(null);
   let action = $state<"folder"|"file"|"edit"|"delete"|"preview">("folder");
   let row = $state<SharedFile|null>(null), name = $state(""), destination = $state(directoryRoot);
   let queued = $state<File[]>([]), uploaded = false, submitting = $state(false), error = $state(""), percent = $state(0);
@@ -27,6 +30,10 @@
     })) as Promise<{issue:Named[];page:Named[]}>;
   });
   function open(which: typeof action, item: SharedFile|null = null) {
+    if (which === "preview" && item && isPreviewDocument(item.name, item.mime_type)) {
+      documentFile = item;
+      return;
+    }
     action = which; row = item; name = item?.name ?? ""; destination = parent; queued = []; uploaded=false;
     relatedIssue = item?.issue?.id ?? ""; relatedPage = item?.page?.id ?? ""; term = ""; error = ""; percent = 0;
     dialog?.showModal();
@@ -106,8 +113,7 @@
     <dialog use:fileDrop={{enabled:mayWrite && !submitting && action==="file",select}} bind:this={dialog} onclose={()=>{if(uploaded){uploaded=false;revision++}}} aria-labelledby="shared-file-heading" oncancel={e=>{if(submitting)e.preventDefault()}}>
       <h2 id="shared-file-heading">{action==="preview" ? row?.name : action==="file" ? label("ファイルをアップロード","Upload file") : action==="folder" ? label("フォルダを作成","New folder") : action==="edit" ? t("edit") : t("delete")}</h2>
       {#if action==="preview" && row}
-        {#if row.preview && row.mime_type==="application/pdf"}<iframe title={row.name} src={api+row.id+"/content/"}></iframe>
-        {:else if row.preview}<img src={api+row.id+"/content/"} alt={row.name}/>
+        {#if row.preview}<img src={api+row.id+"/content/"} alt={row.name}/>
         {:else}<p>{label("この形式はダウンロードして開いてください。","Download this file to open it.")}</p>{/if}
         <footer><a download href={api+row.id+"/content/?download=1"}>{label("ダウンロード","Download")}</a><button onclick={()=>dialog?.close()}>{t("close")}</button></footer>
       {:else}<form onsubmit={submit}>
@@ -127,9 +133,12 @@
           <button class="primary" disabled={submitting || (action==="file" && !queued.length)}>{action==="delete"?t("delete"):action==="file"?label("アップロード","Upload"):t("save")}</button></footer>
       </form>{/if}
     </dialog>
+    {#if documentFile}
+      <DocumentPreview name={documentFile.name} href={api+documentFile.id+"/content/"} downloadHref={api+documentFile.id+"/content/?download=1"} close={()=>documentFile=null}/>
+    {/if}
   {:catch}<p role="alert">{t("something_went_wrong_please_try_again")}</p><button onclick={()=>navigate(directoryRoot)}>{bt("files")}</button><button onclick={()=>revision++}>{t("common.retry")}</button>{/await}
 </section>
 <style>
   .drop-hint{color:var(--txt-secondary);font-size:.8rem}
-  .bt-files{max-width:1150px;padding:28px;margin:auto;color:var(--txt-primary)}header,.tools,nav,.actions,footer,header>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid var(--border-subtle);padding-bottom:18px}h1{font-size:24px;font-weight:650}h2{font-size:18px;font-weight:600;margin-bottom:16px}button,.actions a,footer a,select,input{font:inherit;border:1px solid var(--border-subtle);border-radius:5px;padding:5px 9px;background:var(--bg-surface-1);color:inherit}.primary{background:var(--bg-accent-primary);color:var(--txt-on-color)}nav,.tools{margin:16px 0}nav button,.entry{border:0;padding:2px;color:var(--txt-accent-primary)}.tools small{margin-inline-start:auto}small{font-size:12px;color:var(--txt-secondary)}article{padding:10px 4px;border-bottom:1px solid var(--border-subtle);display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:16px}article>div:first-child{display:grid;justify-items:start}a{color:var(--txt-accent-primary)}.entry{text-align:start;overflow-wrap:anywhere}.actions,.actions a{font-size:12px}dialog{margin:auto;width:min(530px,94vw);max-height:86dvh;overflow:auto;border:1px solid var(--border-subtle);border-radius:10px;padding:20px;background:var(--bg-surface-1);color:inherit}dialog::backdrop{background:#0006}dialog form,dialog label{display:grid;gap:8px}dialog form{gap:14px}dialog img,dialog iframe{display:block;max-width:100%;max-height:60vh;margin:auto}dialog iframe{width:100%;height:56vh}footer{justify-content:flex-end;margin-top:12px}@media(max-width:640px){.bt-files{padding:16px}article{grid-template-columns:minmax(0,1fr) auto}article>small{display:none}}
+  .bt-files{max-width:1150px;padding:28px;margin:auto;color:var(--txt-primary)}header,.tools,nav,.actions,footer,header>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid var(--border-subtle);padding-bottom:18px}h1{font-size:24px;font-weight:650}h2{font-size:18px;font-weight:600;margin-bottom:16px}button,.actions a,footer a,select,input{font:inherit;border:1px solid var(--border-subtle);border-radius:5px;padding:5px 9px;background:var(--bg-surface-1);color:inherit}.primary{background:var(--bg-accent-primary);color:var(--txt-on-color)}nav,.tools{margin:16px 0}nav button,.entry{border:0;padding:2px;color:var(--txt-accent-primary)}.tools small{margin-inline-start:auto}small{font-size:12px;color:var(--txt-secondary)}article{padding:10px 4px;border-bottom:1px solid var(--border-subtle);display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:16px}article>div:first-child{display:grid;justify-items:start}a{color:var(--txt-accent-primary)}.entry{text-align:start;overflow-wrap:anywhere}.actions,.actions a{font-size:12px}dialog{margin:auto;width:min(530px,94vw);max-height:86dvh;overflow:auto;border:1px solid var(--border-subtle);border-radius:10px;padding:20px;background:var(--bg-surface-1);color:inherit}dialog::backdrop{background:#0006}dialog form,dialog label{display:grid;gap:8px}dialog form{gap:14px}dialog img{display:block;max-width:100%;max-height:60vh;margin:auto}footer{justify-content:flex-end;margin-top:12px}@media(max-width:640px){.bt-files{padding:16px}article{grid-template-columns:minmax(0,1fr) auto}article>small{display:none}}
 </style>
