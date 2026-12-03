@@ -1,0 +1,45 @@
+#!/bin/sh
+set -eu
+
+load_secret() {
+    name=$1 plain=$2 path=$3
+    [ -n "$path" ] || return 0
+    if [ -n "$plain" ] || [ ! -r "$path" ]; then
+        echo "Invalid secret source for $name" >&2
+        exit 1
+    fi
+    value=$(cat "$path")
+    export "$name=$value"
+}
+load_secret APP_KEY "${APP_KEY:-}" "${APP_KEY_FILE:-}"
+load_secret DB_PASSWORD "${DB_PASSWORD:-}" "${DB_PASSWORD_FILE:-}"
+load_secret SECRET_KEY "${SECRET_KEY:-}" "${SECRET_KEY_FILE:-}"
+load_secret EMAIL_HOST_PASSWORD "${EMAIL_HOST_PASSWORD:-}" "${EMAIL_HOST_PASSWORD_FILE:-}"
+
+php <<'PHP'
+<?php
+function failConfiguration(string $variable): never
+{
+    fwrite(STDERR, "Invalid Laravel configuration: ".$variable."\n");
+    exit(1);
+}
+
+$key = getenv('APP_KEY') ?: '';
+$decoded = str_starts_with($key, 'base64:') ? base64_decode(substr($key, 7), true) : $key;
+if ($decoded === false || strlen($decoded) !== 32) {
+    failConfiguration('APP_KEY');
+}
+$token = getenv('PLANE_AUTH_BRIDGE_TOKEN') ?: '';
+if (getenv('PLANE_RUNTIME') === 'pilot' && (strlen($token) < 32 || !ctype_graph($token) || $token === $key)) {
+    failConfiguration('PLANE_AUTH_BRIDGE_TOKEN');
+}
+$origin = getenv('ADMIN_BASE_URL') ?: (getenv('WEB_URL') ?: getenv('APP_URL'));
+$parts = parse_url($origin ?: '');
+if (!filter_var($origin, FILTER_VALIDATE_URL) || !$parts || !in_array($parts['scheme'], ['http', 'https'], true)
+    || isset($parts['user']) || isset($parts['pass']) || isset($parts['query']) || isset($parts['fragment'])
+    || !in_array($parts['path'] ?? '', ['', '/'], true)) {
+    failConfiguration('ADMIN_BASE_URL or WEB_URL');
+}
+PHP
+
+exec docker-php-entrypoint "$@"

@@ -1,0 +1,156 @@
+kind,contract,methods_or_trigger,current_source,wave,work_package
+celery_task,plane.bgtasks.analytic_plot_export.analytic_export_task,Workspace analytics CSV export request,apps/api/plane/bgtasks/analytic_plot_export.py,W6,OPS-07
+celery_task,plane.bgtasks.analytic_plot_export.export_analytics_to_csv_email,CSV attachment entry point with no direct producer identified,apps/api/plane/bgtasks/analytic_plot_export.py,W6,OPS-07
+celery_task,plane.bgtasks.cleanup_task.delete_api_logs,Daily API log retention sweep,apps/api/plane/bgtasks/cleanup_task.py,W6,OPS-09
+celery_task,plane.bgtasks.cleanup_task.delete_email_notification_logs,Daily email notification log retention sweep,apps/api/plane/bgtasks/cleanup_task.py,W6,OPS-09
+celery_task,plane.bgtasks.cleanup_task.delete_page_versions,Daily page history retention sweep,apps/api/plane/bgtasks/cleanup_task.py,W5,OPS-06
+celery_task,plane.bgtasks.cleanup_task.delete_issue_description_versions,Daily work-item description history retention sweep,apps/api/plane/bgtasks/cleanup_task.py,W6,OPS-09
+celery_task,plane.bgtasks.cleanup_task.delete_webhook_logs,Daily webhook log retention sweep,apps/api/plane/bgtasks/cleanup_task.py,W6,OPS-09
+celery_task,plane.bgtasks.copy_s3_object.copy_s3_objects_of_description_and_assets,Copy referenced S3 objects when duplicating a page,apps/api/plane/bgtasks/copy_s3_object.py,W5,OPS-06
+celery_task,plane.bgtasks.deletion_task.soft_delete_related_objects,Soft-delete cascade requested,apps/api/plane/bgtasks/deletion_task.py,W6,OPS-09
+celery_task,plane.bgtasks.deletion_task.hard_delete,Daily purge of expired soft-deleted records,apps/api/plane/bgtasks/deletion_task.py,W6,OPS-09
+celery_task,plane.bgtasks.dummy_data_task.create_dummy_data,Operator invokes the create_dummy_data command,apps/api/plane/bgtasks/dummy_data_task.py,W3,OPS-04
+celery_task,plane.bgtasks.email_notification_task.stack_email_notification,Five-minute digest collection under legacy notification ownership,apps/api/plane/bgtasks/email_notification_task.py,W6,OPS-07
+celery_task,plane.bgtasks.email_notification_task.send_email_notification,Individual digest dispatched by stack_email_notification,apps/api/plane/bgtasks/email_notification_task.py,W6,OPS-07
+celery_task,plane.bgtasks.export_task.issue_export_task,Workspace or project issue export request,apps/api/plane/bgtasks/export_task.py,W6,OPS-07
+celery_task,plane.bgtasks.exporter_expired_task.delete_old_s3_link,Daily at 01:30 and 03:45 UTC for expired exports,apps/api/plane/bgtasks/exporter_expired_task.py,W6,OPS-09
+celery_task,plane.bgtasks.file_asset_task.delete_unuploaded_file_asset,Daily sweep for stale incomplete uploads,apps/api/plane/bgtasks/file_asset_task.py,W5,OPS-06
+celery_task,plane.bgtasks.forgot_password_task.forgot_password,Accepted password recovery mail request,apps/api/plane/bgtasks/forgot_password_task.py,W2,OPS-03
+celery_task,plane.bgtasks.issue_activities_task.issue_activity,Work-item or related entity mutation,apps/api/plane/bgtasks/issue_activities_task.py,W4,OPS-05
+celery_task,plane.bgtasks.issue_automation_task.archive_and_close_old_issues,Daily project archive and close policy evaluation,apps/api/plane/bgtasks/issue_automation_task.py,W4,OPS-05
+celery_task,plane.bgtasks.issue_automation_task.unsnooze_expired_intake_issues,Five-minute intake snooze expiry sweep,apps/api/plane/bgtasks/issue_automation_task.py,W4,OPS-05
+celery_task,plane.bgtasks.issue_description_version_sync.sync_issue_description_version,Operator backfill batch or delayed continuation,apps/api/plane/bgtasks/issue_description_version_sync.py,W4,OPS-05
+celery_task,plane.bgtasks.issue_description_version_sync.schedule_issue_description_version,Operator starts the issue description version backfill,apps/api/plane/bgtasks/issue_description_version_sync.py,W4,OPS-05
+celery_task,plane.bgtasks.issue_description_version_task.issue_description_version_task,Issue or intake description written,apps/api/plane/bgtasks/issue_description_version_task.py,W4,OPS-05
+celery_task,plane.bgtasks.issue_version_sync.issue_task,Issue snapshot comparison entry point with no direct producer identified,apps/api/plane/bgtasks/issue_version_sync.py,W4,OPS-05
+celery_task,plane.bgtasks.issue_version_sync.sync_issue_version,Operator backfill batch or delayed continuation,apps/api/plane/bgtasks/issue_version_sync.py,W4,OPS-05
+celery_task,plane.bgtasks.issue_version_sync.schedule_issue_version,Operator starts the issue version backfill,apps/api/plane/bgtasks/issue_version_sync.py,W4,OPS-05
+celery_task,plane.bgtasks.logger_task.process_logs,API request logging middleware,apps/api/plane/bgtasks/logger_task.py,W6,OPS-07
+celery_task,plane.bgtasks.magic_link_code_task.magic_link,Issued sign-in or sign-up code,apps/api/plane/bgtasks/magic_link_code_task.py,W2,OPS-03
+celery_task,plane.bgtasks.notification_task.notifications,Issue activity dispatches notification fanout,apps/api/plane/bgtasks/notification_task.py,W6,OPS-07
+celery_task,plane.bgtasks.page_transaction_task.page_transaction,Page edit or page transaction,apps/api/plane/bgtasks/page_transaction_task.py,W5,OPS-06
+celery_task,plane.bgtasks.page_version_task.track_page_version,Page content updated,apps/api/plane/bgtasks/page_version_task.py,W5,OPS-06
+celery_task,plane.bgtasks.project_add_user_email_task.project_add_user_email,Project membership addition committed,apps/api/plane/bgtasks/project_add_user_email_task.py,W3,OPS-04
+celery_task,plane.bgtasks.project_invitation_task.project_invitation,Project invitation committed,apps/api/plane/bgtasks/project_invitation_task.py,W3,OPS-04
+celery_task,plane.bgtasks.recent_visited_task.recent_visited_task,Visit to a tracked workspace entity,apps/api/plane/bgtasks/recent_visited_task.py,W3,OPS-04
+celery_task,plane.bgtasks.storage_metadata_task.get_asset_object_metadata,File asset upload or metadata update,apps/api/plane/bgtasks/storage_metadata_task.py,W5,OPS-06
+celery_task,plane.bgtasks.user_activation_email_task.user_activation_email,Account activation notice,apps/api/plane/bgtasks/user_activation_email_task.py,W2,OPS-03
+celery_task,plane.bgtasks.user_deactivation_email_task.user_deactivation_email,Account deactivation notice,apps/api/plane/bgtasks/user_deactivation_email_task.py,W2,OPS-03
+celery_task,plane.bgtasks.user_email_update_task.send_email_update_magic_code,Requested email change verification code,apps/api/plane/bgtasks/user_email_update_task.py,W2,OPS-03
+celery_task,plane.bgtasks.user_email_update_task.send_email_update_confirmation,Confirmed account email change,apps/api/plane/bgtasks/user_email_update_task.py,W2,OPS-03
+celery_task,plane.bgtasks.webhook_task.send_webhook_deactivation_email,Delivery failure triggers webhook deactivation,apps/api/plane/bgtasks/webhook_task.py,W6,OPS-08
+celery_task,plane.bgtasks.webhook_task.webhook_send_task,Outbound webhook delivery or retry,apps/api/plane/bgtasks/webhook_task.py,W6,OPS-08
+celery_task,plane.bgtasks.webhook_task.webhook_activity,Model event dispatches subscribed webhooks,apps/api/plane/bgtasks/webhook_task.py,W6,OPS-08
+celery_task,plane.bgtasks.webhook_task.model_activity,Model change converted into webhook events,apps/api/plane/bgtasks/webhook_task.py,W6,OPS-08
+celery_task,plane.bgtasks.work_item_link_task.crawl_work_item_link_title,Work-item URL created or changed,apps/api/plane/bgtasks/work_item_link_task.py,W4,OPS-05
+celery_task,plane.bgtasks.workspace_invitation_task.workspace_invitation,Workspace invitation committed,apps/api/plane/bgtasks/workspace_invitation_task.py,W3,OPS-04
+celery_task,plane.bgtasks.workspace_seed_task.workspace_seed,Workspace created,apps/api/plane/bgtasks/workspace_seed_task.py,W3,OPS-04
+celery_schedule,check-every-five-minutes-to-send-email-notifications,Every 5 minutes UTC / stack_email_notification,apps/api/plane/celery.py,W6,OPS-07
+celery_schedule,check-every-five-minutes-to-unsnooze-intake-issues,Every 5 minutes UTC / unsnooze_expired_intake_issues,apps/api/plane/celery.py,W4,OPS-05
+celery_schedule,check-every-day-to-delete-hard-delete,Daily 00:00 UTC / hard_delete,apps/api/plane/celery.py,W6,OPS-09
+celery_schedule,check-every-day-to-archive-and-close,Daily 01:00 UTC / archive_and_close_old_issues,apps/api/plane/celery.py,W4,OPS-05
+celery_schedule,check-every-day-to-delete_exporter_history,Daily 01:30 UTC / delete_old_s3_link,apps/api/plane/celery.py,W6,OPS-09
+celery_schedule,check-every-day-to-delete-file-asset,Daily 02:00 UTC / delete_unuploaded_file_asset,apps/api/plane/celery.py,W5,OPS-06
+celery_schedule,check-every-day-to-delete-api-logs,Daily 02:30 UTC / delete_api_logs,apps/api/plane/celery.py,W6,OPS-09
+celery_schedule,check-every-day-to-delete-email-notification-logs,Daily 02:45 UTC / delete_email_notification_logs,apps/api/plane/celery.py,W6,OPS-09
+celery_schedule,check-every-day-to-delete-page-versions,Daily 03:00 UTC / delete_page_versions,apps/api/plane/celery.py,W5,OPS-06
+celery_schedule,check-every-day-to-delete-issue-description-versions,Daily 03:15 UTC / delete_issue_description_versions,apps/api/plane/celery.py,W6,OPS-09
+celery_schedule,check-every-day-to-delete-webhook-logs,Daily 03:30 UTC / delete_webhook_logs,apps/api/plane/celery.py,W6,OPS-09
+celery_schedule,check-every-day-to-delete-exporter-history,Daily 03:45 UTC / delete_old_s3_link,apps/api/plane/celery.py,W6,OPS-09
+django_command,changepassword,python manage.py changepassword,apps/api/plane/authentication/operator_commands/management/commands/changepassword.py,W2,OPS-03
+django_command,createsuperuser,python manage.py createsuperuser,apps/api/plane/authentication/operator_commands/management/commands/createsuperuser.py,W2,OPS-03
+django_command,activate_user,python manage.py activate_user,apps/api/plane/db/management/commands/activate_user.py,W2,OPS-03
+django_command,clear_cache,python manage.py clear_cache,apps/api/plane/db/management/commands/clear_cache.py,W1,OPS-01
+django_command,copy_issue_comment_to_description,python manage.py copy_issue_comment_to_description,apps/api/plane/db/management/commands/copy_issue_comment_to_description.py,W4,OPS-05
+django_command,create_bucket,python manage.py create_bucket,apps/api/plane/db/management/commands/create_bucket.py,W1,OPS-01
+django_command,create_dummy_data,python manage.py create_dummy_data,apps/api/plane/db/management/commands/create_dummy_data.py,W3,OPS-04
+django_command,create_instance_admin,python manage.py create_instance_admin,apps/api/plane/db/management/commands/create_instance_admin.py,W2,OPS-03
+django_command,create_project_member,python manage.py create_project_member,apps/api/plane/db/management/commands/create_project_member.py,W3,OPS-04
+django_command,fix_duplicate_sequences,python manage.py fix_duplicate_sequences,apps/api/plane/db/management/commands/fix_duplicate_sequences.py,W4,OPS-05
+django_command,makemigrations,python manage.py makemigrations,apps/api/plane/db/management/commands/makemigrations.py,W1,OPS-01
+django_command,reactivate_workspace_member,python manage.py reactivate_workspace_member,apps/api/plane/db/management/commands/reactivate_workspace_member.py,W3,OPS-04
+django_command,reset_password,python manage.py reset_password,apps/api/plane/db/management/commands/reset_password.py,W2,OPS-03
+django_command,sync_issue_description_version,python manage.py sync_issue_description_version,apps/api/plane/db/management/commands/sync_issue_description_version.py,W4,OPS-05
+django_command,sync_issue_version,python manage.py sync_issue_version,apps/api/plane/db/management/commands/sync_issue_version.py,W4,OPS-05
+django_command,test_email,python manage.py test_email,apps/api/plane/db/management/commands/test_email.py,W6,OPS-07
+django_command,update_bucket,python manage.py update_bucket,apps/api/plane/db/management/commands/update_bucket.py,W1,OPS-01
+django_command,update_deleted_workspace_slug,python manage.py update_deleted_workspace_slug,apps/api/plane/db/management/commands/update_deleted_workspace_slug.py,W3,OPS-04
+django_command,wait_for_db,python manage.py wait_for_db,apps/api/plane/db/management/commands/wait_for_db.py,W1,OPS-01
+django_command,wait_for_migrations,python manage.py wait_for_migrations,apps/api/plane/db/management/commands/wait_for_migrations.py,W1,OPS-01
+django_command,configure_instance,python manage.py configure_instance,apps/api/plane/license/management/commands/configure_instance.py,W2,OPS-03
+django_command,register_instance,python manage.py register_instance,apps/api/plane/license/management/commands/register_instance.py,W2,OPS-03
+laravel_job,SendAuthMail,database queue auth-mail,apps/laravel/app/Mail/SendAuthMail.php,W2,OPS-03
+laravel_job,SendMembershipMail,database queue membership-mail,apps/laravel/app/Mail/SendMembershipMail.php,W3,OPS-04
+laravel_job,SendIssueDigest,database queue digest-mail,apps/laravel/app/Mail/SendIssueDigest.php,W6,OPS-07
+laravel_publisher,plane:publish-account-notices,Publish committed account notices to auth-mail,apps/laravel/app/Console/Commands/PublishAccountNotices.php,W2,OPS-03
+laravel_publisher,plane:publish-membership-mail,Publish committed membership receipts to membership-mail,apps/laravel/app/Console/Commands/PublishMembershipMail.php,W3,OPS-04
+laravel_publisher,plane:publish-issue-digests,Claim eligible email notification logs and publish digest-mail,apps/laravel/app/Console/Commands/PublishIssueDigests.php,W6,OPS-07
+laravel_schedule,plane:publish-account-notices,Every minute,apps/laravel/bootstrap/app.php,W2,OPS-03
+laravel_schedule,plane:publish-membership-mail,Every minute,apps/laravel/bootstrap/app.php,W3,OPS-04
+laravel_schedule,plane:publish-issue-digests,Every 5 minutes when PLANE_NOTIFICATION_DRIVER=laravel,apps/laravel/bootstrap/app.php,W6,OPS-07
+laravel_command,plane:auth-preflight,Operator checks password formats for members or eligible admins,apps/laravel/app/Console/Commands/CredentialInventory.php,W2,OPS-03
+laravel_command,plane:auth-mail-reconcile,Operator records accepted or undelivered SMTP outcome by receipt,apps/laravel/app/Console/Commands/ReconcileAuthMail.php,W2,OPS-03
+laravel_command,plane:membership-mail-reconcile,Operator records accepted or undelivered SMTP outcome by receipt,apps/laravel/app/Console/Commands/ReconcileMembershipMail.php,W3,OPS-04
+laravel_command,plane:digest-mail-reconcile,Operator records accepted or undelivered SMTP outcome by receipt,apps/laravel/app/Console/Commands/ReconcileIssueDigest.php,W6,OPS-07
+queue,celery,RabbitMQ legacy task broker and default Celery worker queue,apps/api/plane/settings/common.py,W8,OPS-10
+queue,auth-mail,Laravel database worker consumes encrypted auth messages,apps/laravel/app/Mail/AuthMailQueue.php,W2,OPS-03
+queue,membership-mail,Laravel database worker consumes membership receipt IDs,apps/laravel/app/Console/Commands/PublishMembershipMail.php,W3,OPS-04
+queue,digest-mail,Laravel database worker consumes digest receipt IDs,apps/laravel/app/Console/Commands/PublishIssueDigests.php,W6,OPS-07
+queue_storage,laravel_mail_jobs,Database queue reserves and retries pending jobs,apps/laravel/config/queue.php,W1,OPS-02
+queue_storage,laravel_mail_failed_jobs,Persist failed Laravel queue jobs for operator review,apps/laravel/config/queue.php,W1,OPS-02
+outbox,Auth mail handoff,Explicit receipt and encrypted job inserted atomically,apps/laravel/app/Mail/AuthMailQueue.php,W2,OPS-03
+outbox,Account lifecycle handoff,Django transaction records pending notice,apps/api/plane/authentication/auth_mail.py,W2,OPS-03
+outbox,Membership handoff,Django transaction records invite or membership delivery,apps/api/plane/bgtasks/membership_mail.py,W3,OPS-04
+outbox,Digest handoff,Laravel claims eligible legacy mail logs and persists digest items,apps/laravel/app/Console/Commands/PublishIssueDigests.php,W6,OPS-07
+scheduler,Persisted Celery Beat entries,Load operator-configured schedules and exclude digest after Laravel handoff,apps/api/plane/utils/beat_scheduler.py,W6,OPS-07
+scheduler,Retired telemetry schedule,Disable historical instance telemetry on upgrade,apps/api/plane/license/migrations/0007_disable_instance_telemetry.py,W8,OPS-10
+process,Django HTTP,Start production API,apps/api/bin/docker-entrypoint-api.sh,W8,OPS-10
+process,Django development HTTP,Start local development API,apps/api/bin/docker-entrypoint-api-local.sh,W1,OPS-01
+process,Django schema migration,Wait for the database and run migrations,apps/api/bin/docker-entrypoint-migrator.sh,W1,OPS-01
+process,Celery worker,Wait for migrations then consume jobs,apps/api/bin/docker-entrypoint-worker.sh,W8,OPS-10
+process,Celery Beat,Wait for migrations then dispatch scheduled work,apps/api/bin/docker-entrypoint-beat.sh,W8,OPS-10
+process,Laravel HTTP and command preflight,Container startup validates configured auth runtime,apps/laravel/docker-entrypoint,W1,OPS-01
+process,Laravel release migrator,Installer runs isolated migrations before authority handoff,deployments/cli/community/install.sh,W1,OPS-01
+process,Laravel queue worker,"php artisan queue:work database --queue=auth-mail,membership-mail,digest-mail --tries=3 --timeout=45",deployments/cli/community/docker-compose.yml,W1,OPS-02
+process,Laravel scheduler,php artisan schedule:work,deployments/cli/community/docker-compose.yml,W1,OPS-02
+process,Live server,Serve collaborative documents and PDF exports,apps/live/src/server.ts,W5,OPS-06
+deployment,Root JS scripts,Build and run pnpm Turbo monorepo tasks,package.json,W1,OPS-01
+deployment,Source initialization,Configure fresh source checkout or preserve installed drivers,setup.sh,W1,OPS-01
+deployment,Source Compose,Start application roles and infrastructure from checkout,docker-compose.yml,W1,OPS-01
+deployment,Local Compose,Host frontend development with containerized infrastructure and API,docker-compose-local.yml,W1,OPS-01
+deployment,Isolated backend test Compose,Launch Django suite with dedicated backing services,docker-compose-test.yml,W1,OPS-01
+deployment,Source Caddy,Wait for Laravel HTTP readiness when a Laravel driver is enabled,apps/proxy/start-source-proxy.sh,W1,OPS-01
+deployment,Local API ingress,Expose local API through Caddy,apps/proxy/Caddyfile.api-local,W1,OPS-01
+deployment,Admin preview ingress,Caddy standalone Svelte Admin preview,apps/admin-svelte/Caddyfile.preview,W2,OPS-03
+deployment,Community CLI image installation,Download release manifests and choose published images or local build,deployments/cli/community/install.sh,W8,OPS-11
+deployment,Community CLI upgrade,Merge existing configuration and update release,deployments/cli/community/install.sh,W8,OPS-11
+deployment,Community CLI backup,Capture database and backing-service data,deployments/cli/community/install.sh,W8,OPS-11
+deployment,Community connected restore,Restore release backup volumes,deployments/cli/community/restore.sh,W8,OPS-11
+deployment,CLI air-gapped restore,Restore a Community backup into an extracted Commercial Air-Gapped installation,deployments/cli/community/restore-airgapped.sh,W8,OPS-11
+deployment,Historical 0.13 to 0.14 migration,Upgrade legacy community installation layout,deployments/cli/community/migration-0.13-0.14.sh,W8,OPS-11
+deployment,Community release Compose,Start tagged application and infrastructure images,deployments/cli/community/docker-compose.yml,W8,OPS-11
+deployment,Community release source build,Build community images from source,deployments/cli/community/build.yml,W8,OPS-11
+deployment,Community ingress,Route public API and frontend requests with Caddy,apps/proxy/Caddyfile.ce,W8,OPS-11
+deployment,Swarm community stack,Deploy staged migrations and selected services on Swarm,deployments/swarm/community/swarm.sh,W8,OPS-12
+deployment,Kubernetes community Helm chart,Install referenced external makeplane/plane-ce chart,deployments/kubernetes/community/README.md,W8,OPS-14
+deployment,Kubernetes feature previews,Build images and deploy external preview chart through Helm,.github/workflows/feature-deployment.yml,W8,OPS-14
+deployment,All-in-one image,Assemble legacy Python backend and Node apps in combined runtime,deployments/aio/community/Dockerfile,W8,OPS-13
+deployment,All-in-one build preparation,Prepare pinned release inputs and bundled configuration,deployments/aio/community/build.sh,W8,OPS-13
+deployment,All-in-one image startup,Configure backing services and start real supervisord,deployments/aio/community/start.sh,W8,OPS-13
+deployment,All-in-one Supervisor,"Manage migrator, Space, API, worker, Beat, Live and Caddy processes",deployments/aio/community/supervisor.conf,W8,OPS-13
+deployment,All-in-one Compose,Declare combined image and companion Laravel roles,deployments/aio/community/compose.yml,W8,OPS-13
+deployment,All-in-one connected launcher,Initialize or start stack and coordinate service handoff,deployments/aio/community/launch.sh,W8,OPS-13
+deployment,All-in-one air-gapped launcher,Use locally preloaded matching images,deployments/aio/community/README.md,W8,OPS-13
+deployment,All-in-one release archive,Package launcher scripts and manifests for a release,deployments/aio/community/package.sh,W8,OPS-13
+deployment,All-in-one ingress,Route combined runtime and selected Laravel authority,apps/proxy/Caddyfile.aio.ce,W8,OPS-13
+deployment,Admin auth ingress selection,Select public Admin session endpoints during transition,apps/proxy/admin-auth.caddy,W8,OPS-10
+deployment,Multiarch image and release publication,"Build, join and publish component images and release artifacts",.github/workflows/build-branch.yml,W8,OPS-15
+deployment,Laravel package verification,"Verify proxy, deployment, Laravel migrations and production runtime",.github/workflows/laravel-packaging.yml,W8,OPS-15
+deployment,Legacy management migration check,Check Django migration graph against generated lockfile,.github/workflows/migration-check.yml,W8,OPS-15
+deployment,Laravel release image,Build the packaged PHP application,apps/laravel/Dockerfile,W8,OPS-15
+deployment,Legacy API release image,"Build Django API, worker, Beat and migrator runtime",apps/api/Dockerfile.api,W8,OPS-15
+deployment,Legacy Web release image,Build Web client assets,apps/web/Dockerfile.web,W8,OPS-15
+deployment,Legacy Space release image,Build Space server and client,apps/space/Dockerfile.space,W8,OPS-15
+deployment,Svelte Admin release image,Build Admin static bundle,apps/admin/Dockerfile.admin,W8,OPS-15
+deployment,Live release image,Build Node collaboration and document services,apps/live/Dockerfile.live,W8,OPS-15
+deployment,Proxy release image,Build Caddy ingress,apps/proxy/Dockerfile.ce,W8,OPS-15

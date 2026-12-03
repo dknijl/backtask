@@ -63,6 +63,8 @@ jobs:
       dh_img_space: ${{ steps.set_env_variables.outputs.DH_IMG_SPACE }}
       dh_img_admin: ${{ steps.set_env_variables.outputs.DH_IMG_ADMIN }}
       dh_img_live: ${{ steps.set_env_variables.outputs.DH_IMG_LIVE }}
+      dh_img_native: ${{ steps.set_env_variables.outputs.DH_IMG_NATIVE }}
+      dh_img_laravel: ${{ steps.set_env_variables.outputs.DH_IMG_LARAVEL }}
       dh_img_backend: ${{ steps.set_env_variables.outputs.DH_IMG_BACKEND }}
       dh_img_proxy: ${{ steps.set_env_variables.outputs.DH_IMG_PROXY }}
       dh_img_aio: ${{ steps.set_env_variables.outputs.DH_IMG_AIO }}
@@ -101,6 +103,8 @@ jobs:
           echo "DH_IMG_SPACE=plane-space" >> $GITHUB_OUTPUT
           echo "DH_IMG_ADMIN=plane-admin" >> $GITHUB_OUTPUT
           echo "DH_IMG_LIVE=plane-live" >> $GITHUB_OUTPUT
+          echo "DH_IMG_NATIVE=plane-native" >> $GITHUB_OUTPUT
+          echo "DH_IMG_LARAVEL=plane-laravel" >> $GITHUB_OUTPUT
           echo "DH_IMG_BACKEND=plane-backend" >> $GITHUB_OUTPUT
           echo "DH_IMG_PROXY=plane-proxy" >> $GITHUB_OUTPUT
           echo "DH_IMG_AIO=plane-aio-community" >> $GITHUB_OUTPUT
@@ -161,7 +165,7 @@ jobs:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 90
     needs: [branch_build_setup]
-    strategy:
+    strategy: &release-architectures
       fail-fast: false
       matrix:
         include: ${{ fromJSON(needs.branch_build_setup.outputs.gh_build_matrix) }}
@@ -212,10 +216,7 @@ jobs:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 90
     needs: [branch_build_setup]
-    strategy:
-      fail-fast: false
-      matrix:
-        include: ${{ fromJSON(needs.branch_build_setup.outputs.gh_build_matrix) }}
+    strategy: *release-architectures
     steps:
       - name: Web Build and Push
         uses: makeplane/actions/build-push@v1.6.0
@@ -263,10 +264,7 @@ jobs:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 90
     needs: [branch_build_setup]
-    strategy:
-      fail-fast: false
-      matrix:
-        include: ${{ fromJSON(needs.branch_build_setup.outputs.gh_build_matrix) }}
+    strategy: *release-architectures
     steps:
       - name: Space Build and Push
         uses: makeplane/actions/build-push@v1.6.0
@@ -314,10 +312,7 @@ jobs:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 90
     needs: [branch_build_setup]
-    strategy:
-      fail-fast: false
-      matrix:
-        include: ${{ fromJSON(needs.branch_build_setup.outputs.gh_build_matrix) }}
+    strategy: *release-architectures
     steps:
       - name: Live Build and Push
         uses: makeplane/actions/build-push@v1.6.0
@@ -365,10 +360,7 @@ jobs:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
     needs: [branch_build_setup]
-    strategy:
-      fail-fast: false
-      matrix:
-        include: ${{ fromJSON(needs.branch_build_setup.outputs.gh_build_matrix) }}
+    strategy: *release-architectures
     steps:
       - name: Backend Build and Push
         uses: makeplane/actions/build-push@v1.6.0
@@ -411,15 +403,109 @@ jobs:
           digest-artifact-pattern: digest-api-*
           expected-platforms: ${{ needs.branch_build_setup.outputs.gh_expected_platforms }}
 
+  branch_build_push_laravel:
+    name: Build-Push Laravel Docker Image (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    needs: [branch_build_setup]
+    strategy: *release-architectures
+    steps:
+      - name: Laravel Build and Push
+        uses: makeplane/actions/build-push@v1.6.0
+        with:
+          build-release: ${{ needs.branch_build_setup.outputs.build_release }}
+          build-prerelease: ${{ needs.branch_build_setup.outputs.build_prerelease }}
+          release-version: ${{ needs.branch_build_setup.outputs.release_version }}
+          dockerhub-username: ${{ secrets.DOCKERHUB_USERNAME }}
+          dockerhub-token: ${{ secrets.DOCKERHUB_TOKEN }}
+          docker-image-owner: makeplane
+          docker-image-name: ${{ needs.branch_build_setup.outputs.dh_img_laravel }}
+          build-context: .
+          dockerfile-path: ./Dockerfile.laravel
+          buildx-driver: docker-container
+          buildx-version: latest
+          buildx-platforms: ${{ matrix.platform }}
+          buildx-endpoint: ""
+          push-by-digest: "true"
+          # Without a per-arch cache ref the two legs overwrite each other's
+          # buildcache tag, since it is not platform-indexed.
+          cache-scope-suffix: -${{ matrix.arch }}
+          digest-artifact-name: digest-laravel-${{ matrix.arch }}
+
+  branch_merge_laravel:
+    name: Merge Laravel Manifest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    needs: [branch_build_setup, branch_build_push_laravel]
+    steps:
+      - name: Merge Laravel Manifest
+        uses: makeplane/actions/merge-manifest@v1.6.0
+        with:
+          build-release: ${{ needs.branch_build_setup.outputs.build_release }}
+          build-prerelease: ${{ needs.branch_build_setup.outputs.build_prerelease }}
+          release-version: ${{ needs.branch_build_setup.outputs.release_version }}
+          dockerhub-username: ${{ secrets.DOCKERHUB_USERNAME }}
+          dockerhub-token: ${{ secrets.DOCKERHUB_TOKEN }}
+          docker-image-owner: makeplane
+          docker-image-name: ${{ needs.branch_build_setup.outputs.dh_img_laravel }}
+          digest-artifact-pattern: digest-laravel-*
+          expected-platforms: ${{ needs.branch_build_setup.outputs.gh_expected_platforms }}
+
+  branch_build_push_native:
+    name: Build-Push Native Docker Image (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    needs: [branch_build_setup]
+    strategy: *release-architectures
+    steps:
+      - name: Native Build and Push
+        uses: makeplane/actions/build-push@v1.6.0
+        with:
+          build-release: ${{ needs.branch_build_setup.outputs.build_release }}
+          build-prerelease: ${{ needs.branch_build_setup.outputs.build_prerelease }}
+          release-version: ${{ needs.branch_build_setup.outputs.release_version }}
+          dockerhub-username: ${{ secrets.DOCKERHUB_USERNAME }}
+          dockerhub-token: ${{ secrets.DOCKERHUB_TOKEN }}
+          docker-image-owner: makeplane
+          docker-image-name: ${{ needs.branch_build_setup.outputs.dh_img_native }}
+          build-context: .
+          dockerfile-path: ./Dockerfile.laravel
+          build-args: PLANE_IMAGE_STAGE=native
+          buildx-driver: docker-container
+          buildx-version: latest
+          buildx-platforms: ${{ matrix.platform }}
+          buildx-endpoint: ""
+          push-by-digest: "true"
+          # Without a per-arch cache ref the two legs overwrite each other's
+          # buildcache tag, since it is not platform-indexed.
+          cache-scope-suffix: -${{ matrix.arch }}
+          digest-artifact-name: digest-native-${{ matrix.arch }}
+
+  branch_merge_native:
+    name: Merge Native Manifest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    needs: [branch_build_setup, branch_build_push_native]
+    steps:
+      - name: Merge Native Manifest
+        uses: makeplane/actions/merge-manifest@v1.6.0
+        with:
+          build-release: ${{ needs.branch_build_setup.outputs.build_release }}
+          build-prerelease: ${{ needs.branch_build_setup.outputs.build_prerelease }}
+          release-version: ${{ needs.branch_build_setup.outputs.release_version }}
+          dockerhub-username: ${{ secrets.DOCKERHUB_USERNAME }}
+          dockerhub-token: ${{ secrets.DOCKERHUB_TOKEN }}
+          docker-image-owner: makeplane
+          docker-image-name: ${{ needs.branch_build_setup.outputs.dh_img_native }}
+          digest-artifact-pattern: digest-native-*
+          expected-platforms: ${{ needs.branch_build_setup.outputs.gh_expected_platforms }}
+
   branch_build_push_proxy:
     name: Build-Push Proxy Docker Image (${{ matrix.arch }})
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
     needs: [branch_build_setup]
-    strategy:
-      fail-fast: false
-      matrix:
-        include: ${{ fromJSON(needs.branch_build_setup.outputs.gh_build_matrix) }}
+    strategy: *release-architectures
     steps:
       - name: Proxy Build and Push
         uses: makeplane/actions/build-push@v1.6.0
@@ -508,10 +594,7 @@ jobs:
     name: Build-Push AIO Docker Image (${{ matrix.arch }})
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 90
-    strategy:
-      fail-fast: false
-      matrix:
-        include: ${{ fromJSON(needs.branch_build_setup.outputs.gh_build_matrix) }}
+    strategy: *release-architectures
     needs:
       - branch_build_setup
       - prepare_aio_assets
@@ -575,6 +658,8 @@ jobs:
       - branch_merge_space
       - branch_merge_live
       - branch_merge_api
+      - branch_merge_laravel
+      - branch_merge_native
       - branch_merge_proxy
     steps:
       - name: Checkout Files
@@ -592,6 +677,7 @@ jobs:
             REL_VERSION=$BRANCH_NAME
           fi
 
+          deployments/laravel/package.sh "$REL_VERSION" plane-native-launcher.tar.gz
           cp ./deployments/cli/community/install.sh deployments/cli/community/setup.sh
           sed -i 's/${APP_RELEASE:-stable}/${APP_RELEASE:-'${REL_VERSION}'}/g' deployments/cli/community/docker-compose.yml
           # sed -i 's/APP_RELEASE=stable/APP_RELEASE='${REL_VERSION}'/g' deployments/cli/community/variables.env
@@ -601,6 +687,7 @@ jobs:
         with:
           name: community-assets
           path: |
+            ./plane-native-launcher.tar.gz
             ./deployments/cli/community/setup.sh
             ./deployments/cli/community/restore.sh
             ./deployments/cli/community/restore-airgapped.sh
@@ -627,6 +714,8 @@ jobs:
         branch_merge_space,
         branch_merge_live,
         branch_merge_api,
+        branch_merge_laravel,
+        branch_merge_native,
         branch_merge_proxy,
       ]
     env:
@@ -637,6 +726,7 @@ jobs:
 
       - name: Update Assets
         run: |
+          deployments/laravel/package.sh "$REL_VERSION" plane-native-launcher.tar.gz
           cp ./deployments/cli/community/install.sh deployments/cli/community/setup.sh
           sed -i 's/${APP_RELEASE:-stable}/${APP_RELEASE:-'${REL_VERSION}'}/g' deployments/cli/community/docker-compose.yml
           # sed -i 's/APP_RELEASE=stable/APP_RELEASE='${REL_VERSION}'/g' deployments/cli/community/variables.env
@@ -654,9 +744,60 @@ jobs:
           prerelease: ${{ env.IS_PRERELEASE }}
           generate_release_notes: true
           files: |
+            ${{ github.workspace }}/plane-native-launcher.tar.gz
             ${{ github.workspace }}/deployments/cli/community/setup.sh
             ${{ github.workspace }}/deployments/cli/community/restore.sh
             ${{ github.workspace }}/deployments/cli/community/restore-airgapped.sh
             ${{ github.workspace }}/deployments/cli/community/docker-compose.yml
             ${{ github.workspace }}/deployments/cli/community/variables.env
             ${{ github.workspace }}/deployments/swarm/community/swarm.sh
+
+  publish_aio_launcher:
+    name: Publish matching AIO launcher
+    if: ${{ needs.branch_build_setup.outputs.build_type == 'Release' && needs.branch_build_setup.outputs.aio_build == 'true' }}
+    needs: [branch_build_setup, publish_release, branch_merge_aio]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - name: Attach the versioned Compose launcher
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.branch_build_setup.outputs.release_version }}
+        run: |
+          deployments/aio/community/package.sh "$RELEASE_TAG" plane-aio-launcher.tar.gz
+          gh release upload "$RELEASE_TAG" plane-aio-launcher.tar.gz --clobber
+
+  publish_native_offline:
+    name: Package native offline installation (${{ matrix.arch }})
+    if: ${{ needs.branch_build_setup.outputs.build_type == 'Release' }}
+    needs: [branch_build_setup, branch_merge_native, publish_release]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    strategy: *release-architectures
+    steps:
+      - uses: actions/checkout@v6
+      - name: Bundle matching native, database and ingress images
+        env:
+          RELEASE_TAG: ${{ needs.branch_build_setup.outputs.release_version }}
+          ARCH: ${{ matrix.arch }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          export PLANE_INSTALL_DIR="$RUNNER_TEMP/native" PLANE_NATIVE_IMAGE="makeplane/plane-native:$RELEASE_TAG"
+          deployments/laravel/manage.sh prepare
+          docker compose --env-file "$PLANE_INSTALL_DIR/native.env" -f deployments/laravel/compose.yml config --images | sort -u > "$RUNNER_TEMP/images"
+          while read -r image; do docker pull "$image"; done < "$RUNNER_TEMP/images"
+          deployments/laravel/manage.sh bundle "$RUNNER_TEMP/plane-native"
+          archive="plane-native-${RELEASE_TAG}-linux-${ARCH}.tar"
+          tar -cf "$archive" -C "$RUNNER_TEMP" plane-native
+          sha256sum "$archive" > "$archive.sha256"
+          gh release upload "$RELEASE_TAG" "$archive" "$archive.sha256"
+          previous="plane-aio-v1.5.1-migration-linux-${ARCH}.tar.gz"
+          docker pull "$(deployments/laravel/aio-upgrade.sh image)"
+          deployments/laravel/aio-upgrade.sh bundle-image "$previous"
+          sha256sum "$previous" > "$previous.sha256"
+          gh release upload "$RELEASE_TAG" "$previous" "$previous.sha256"

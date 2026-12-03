@@ -11,8 +11,13 @@
         reverse_proxy localhost:3005
     }
 	handle /api/* {
+		import admin-auth.caddy
         reverse_proxy localhost:3004
     }
+
+	handle /internal/auth/* {
+		respond 404
+	}
 
 	handle /auth/* {
         reverse_proxy localhost:3004

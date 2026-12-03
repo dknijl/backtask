@@ -1,0 +1,22 @@
+pre.plane-highlighted-code[class] {
+  background: light-dark(#fff, #0a0c10);
+  color: light-dark(#24292f, #e1e4e8);
+  overflow-x: auto;
+  white-space: pre;
+  padding: 0.8rem 1rem;
+  border-radius: 0.375rem;
+}
+[data-theme^="light"] pre.plane-highlighted-code {
+  color-scheme: light;
+}
+[data-theme^="dark"] pre.plane-highlighted-code {
+  color-scheme: dark;
+}
+pre.plane-highlighted-code[class] > code {
+  color: inherit;
+  background: transparent;
+  white-space: inherit;
+}
+pre.plane-highlighted-code[class] > code > span {
+  color: light-dark(var(--code-light, currentColor), var(--code-dark, currentColor));
+}

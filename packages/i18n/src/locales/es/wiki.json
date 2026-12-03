@@ -109,5 +109,21 @@
     "nested_pages_download_banner": {
       "title": "Las páginas anidadas requieren un plan de pago. Mejora para desbloquearlas."
     }
+  },
+  "project_wiki": {
+    "tree": "Árbol de páginas",
+    "tags": "Etiquetas",
+    "trash": "Papelera",
+    "recent": "Vistas recientemente",
+    "conflict": "La página ha cambiado. Compara el borrador con la última versión.",
+    "compare": "Comparar cambios",
+    "continue_draft": "Continuar con el borrador",
+    "discard": "¿Descartar los cambios sin guardar?",
+    "position": "Posición",
+    "compare_from": "Versión anterior",
+    "compare_to": "Versión posterior",
+    "move_children": "Mueve primero las páginas secundarias.",
+    "notify": "Notificar a los miembros del proyecto",
+    "visibility": "Visibilidad"
   }
 }

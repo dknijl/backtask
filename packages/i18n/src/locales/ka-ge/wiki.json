@@ -109,5 +109,21 @@
     "nested_pages_download_banner": {
       "title": "Nested pages require a paid plan. Upgrade to unlock."
     }
+  },
+  "project_wiki": {
+    "tree": "გვერდების ხე",
+    "tags": "ტეგები",
+    "trash": "ურნა",
+    "recent": "ახლახან ნანახი",
+    "conflict": "გვერდი შეიცვალა. შეადარეთ მონახაზი ბოლო ვერსიას.",
+    "compare": "ცვლილებების შედარება",
+    "continue_draft": "მონახაზის რედაქტირების გაგრძელება",
+    "discard": "გაუქმდეს შეუნახავი ცვლილებები?",
+    "position": "პოზიცია",
+    "compare_from": "ძველი ვერსია",
+    "compare_to": "ახალი ვერსია",
+    "move_children": "ჯერ გადაიტანეთ შვილობილი გვერდები.",
+    "notify": "პროექტის წევრების შეტყობინება",
+    "visibility": "ხილვადობა"
   }
 }

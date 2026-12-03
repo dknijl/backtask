@@ -61,6 +61,8 @@ export const ProjectIssuesMobileHeader = observer(function ProjectIssuesMobileHe
     [workspaceSlug, projectId, updateFilters]
   );
 
+  if (currentProjectDetails?.issue_list_panel_enabled) return null;
+
   return (
     <>
       <WorkItemsModal

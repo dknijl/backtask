@@ -63,6 +63,30 @@
     }
   },
   "formatting_toolbar": {
-    "label": "Форматування"
+    "label": "Форматування",
+    "paragraph": "Абзац",
+    "heading": "Заголовок",
+    "bold": "Напівжирний",
+    "italic": "Курсив",
+    "underline": "Підкреслення",
+    "strike": "Закреслення",
+    "code": "Вбудований код",
+    "bulletList": "Маркований список",
+    "orderedList": "Нумерований список",
+    "taskList": "Список завдань",
+    "blockquote": "Цитата",
+    "codeBlock": "Блок коду",
+    "horizontalRule": "Роздільник",
+    "table": "Таблиця",
+    "image": "Зображення",
+    "link": "Посилання",
+    "portrait": "Книжкова",
+    "landscape": "Альбомна",
+    "pageSize": "Розмір паперу",
+    "orientation": "Орієнтація",
+    "calloutComponent": "Виноска",
+    "emoji": "Емодзі",
+    "full_width": "На всю ширину",
+    "sticky_toolbar": "Закріпити панель інструментів"
   }
 }

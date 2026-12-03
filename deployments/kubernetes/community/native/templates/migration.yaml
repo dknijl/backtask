@@ -1,0 +1,28 @@
+{{- range $name, $hook := dict "migrate" "pre-install,pre-upgrade" "preflight" "pre-rollback" }}
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ include "planeNative.name" $ }}-{{ $name }}
+  annotations:
+    helm.sh/hook: {{ $hook | quote }}
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+spec:
+  backoffLimit: 1
+  activeDeadlineSeconds: 600
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      {{- with $.Values.imagePullSecrets }}
+      imagePullSecrets: {{ toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: {{ $name }}
+          {{- include "planeNative.container" $ | nindent 10 }}
+          {{- if eq $name "migrate" }}
+          args: ["php", "artisan", "migrate", "--force", "--seed"]
+          {{- else }}
+          args: ["php", "artisan", "plane:database-preflight"]
+          {{- end }}
+{{- end }}

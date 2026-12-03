@@ -109,5 +109,21 @@
     "nested_pages_download_banner": {
       "title": "İç içe sayfalar ücretli bir plan gerektirir. Açmak için yükseltin."
     }
+  },
+  "project_wiki": {
+    "tree": "Sayfa ağacı",
+    "tags": "Etiketler",
+    "trash": "Çöp kutusu",
+    "recent": "Son görüntülenenler",
+    "conflict": "Sayfa değişti. Taslağı son sürümle karşılaştırın.",
+    "compare": "Değişiklikleri karşılaştır",
+    "continue_draft": "Taslağı düzenlemeye devam et",
+    "discard": "Kaydedilmemiş değişiklikler silinsin mi?",
+    "position": "Sıra",
+    "compare_from": "Önceki sürüm",
+    "compare_to": "Sonraki sürüm",
+    "move_children": "Önce alt sayfaları taşıyın.",
+    "notify": "Proje üyelerine bildir",
+    "visibility": "Görünürlük"
   }
 }

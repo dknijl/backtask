@@ -1,0 +1,9 @@
+:8080 {
+	@socket path /live/collaboration /live/collaboration/
+	handle @socket {
+		reverse_proxy collaboration:3100
+	}
+	handle {
+		reverse_proxy web:8080
+	}
+}

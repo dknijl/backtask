@@ -1,0 +1,28 @@
+{
+  "instance_settings": {
+    "name": "Nome da instância",
+    "id": "ID da instância",
+    "details": "Detalhes da instância",
+    "saved": "Configurações salvas",
+    "authentication": "Autenticação",
+    "images": "Imagens",
+    "menu": "Menu",
+    "back": "Voltar ao Plane",
+    "allow_signup": "Permitir cadastro sem convite",
+    "last_method": "Mantenha pelo menos um método de login ativo.",
+    "restrict": "Somente administradores da instância podem criar espaços de trabalho",
+    "test_email": "Enviar e-mail de teste",
+    "sender": "E-mail do remetente",
+    "host": "Servidor",
+    "port": "Porta",
+    "model": "Modelo",
+    "api_key": "Chave de API",
+    "secret": "Segredo do cliente",
+    "client_id": "ID do cliente",
+    "org_id": "ID da organização",
+    "sync": "Ativar sincronização",
+    "setup": "Configurar o Plane",
+    "company": "Nome da empresa",
+    "load_error": "Não foi possível carregar as configurações."
+  }
+}

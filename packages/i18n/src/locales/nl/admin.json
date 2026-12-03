@@ -1,0 +1,28 @@
+{
+  "instance_settings": {
+    "name": "Instantienaam",
+    "id": "Instantie-ID",
+    "details": "Instantiegegevens",
+    "saved": "Instellingen opgeslagen",
+    "authentication": "Authenticatie",
+    "images": "Afbeeldingen",
+    "menu": "Menu",
+    "back": "Terug naar Plane",
+    "allow_signup": "Registratie zonder uitnodiging toestaan",
+    "last_method": "Laat ten minste één aanmeldmethode ingeschakeld.",
+    "restrict": "Alleen instantiebeheerders mogen werkruimten maken",
+    "test_email": "Testmail verzenden",
+    "sender": "E-mailadres van afzender",
+    "host": "Host",
+    "port": "Poort",
+    "model": "Model",
+    "api_key": "API-sleutel",
+    "secret": "Clientgeheim",
+    "client_id": "Client-ID",
+    "org_id": "Organisatie-ID",
+    "sync": "Synchronisatie inschakelen",
+    "setup": "Plane instellen",
+    "company": "Bedrijfsnaam",
+    "load_error": "Kan instellingen niet laden."
+  }
+}

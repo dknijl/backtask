@@ -1,0 +1,28 @@
+{
+  "instance_settings": {
+    "name": "Name of instance",
+    "id": "Instance ID",
+    "details": "Instance details",
+    "saved": "Settings updated successfully",
+    "authentication": "Authentication",
+    "images": "Images",
+    "menu": "Menu",
+    "back": "Back to Plane",
+    "allow_signup": "Allow registration without an invitation",
+    "last_method": "Keep at least one sign-in method enabled.",
+    "restrict": "Only instance admins can create workspaces",
+    "test_email": "Send test email",
+    "sender": "Sender email address",
+    "host": "Host",
+    "port": "Port",
+    "model": "Model",
+    "api_key": "API key",
+    "secret": "Client secret",
+    "client_id": "Client ID",
+    "org_id": "Organization ID",
+    "sync": "Enable synchronization",
+    "setup": "Set up Plane",
+    "company": "Company name",
+    "load_error": "Unable to load settings."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "instance_settings": {
+    "name": "Tên phiên bản triển khai",
+    "id": "ID phiên bản triển khai",
+    "details": "Chi tiết phiên bản triển khai",
+    "saved": "Đã lưu cài đặt",
+    "authentication": "Xác thực",
+    "images": "Hình ảnh",
+    "menu": "Trình đơn",
+    "back": "Quay lại Plane",
+    "allow_signup": "Cho phép đăng ký mà không cần lời mời",
+    "last_method": "Hãy duy trì ít nhất một phương thức đăng nhập.",
+    "restrict": "Chỉ quản trị viên phiên bản triển khai mới có thể tạo không gian làm việc",
+    "test_email": "Gửi email thử nghiệm",
+    "sender": "Địa chỉ email người gửi",
+    "host": "Máy chủ",
+    "port": "Cổng",
+    "model": "Mô hình",
+    "api_key": "Khóa API",
+    "secret": "Mã bí mật của ứng dụng",
+    "client_id": "ID ứng dụng",
+    "org_id": "ID tổ chức",
+    "sync": "Bật đồng bộ hóa",
+    "setup": "Thiết lập Plane",
+    "company": "Tên công ty",
+    "load_error": "Không thể tải cài đặt."
+  }
+}

@@ -63,6 +63,30 @@
     }
   },
   "formatting_toolbar": {
-    "label": "Formátovanie"
+    "label": "Formátovanie",
+    "paragraph": "Odsek",
+    "heading": "Nadpis",
+    "bold": "Tučné",
+    "italic": "Kurzíva",
+    "underline": "Podčiarknutie",
+    "strike": "Prečiarknutie",
+    "code": "Vložený kód",
+    "bulletList": "Zoznam s odrážkami",
+    "orderedList": "Číslovaný zoznam",
+    "taskList": "Zoznam úloh",
+    "blockquote": "Citácia",
+    "codeBlock": "Blok kódu",
+    "horizontalRule": "Oddeľovač",
+    "table": "Tabuľka",
+    "image": "Obrázok",
+    "link": "Odkaz",
+    "portrait": "Na výšku",
+    "landscape": "Na šírku",
+    "pageSize": "Veľkosť papiera",
+    "orientation": "Orientácia",
+    "calloutComponent": "Zvýraznený blok",
+    "emoji": "Emoji",
+    "full_width": "Celá šírka",
+    "sticky_toolbar": "Pripnúť panel nástrojov"
   }
 }

@@ -9,6 +9,8 @@ import { index, layout, route } from "@react-router/dev/routes";
 
 export default [
   index("./page.tsx"),
+  route("accounts/forgot-password", "./accounts/recovery.tsx", { id: "space-forgot-password" }),
+  route("accounts/reset-password", "./accounts/recovery.tsx", { id: "space-reset-password" }),
   route(":workspaceSlug/:projectId", "./[workspaceSlug]/[projectId]/page.tsx"),
   layout("./issues/[anchor]/layout.tsx", [route("issues/:anchor", "./issues/[anchor]/page.tsx")]),
   // Catch-all route for 404 handling

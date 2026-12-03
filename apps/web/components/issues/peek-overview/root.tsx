@@ -24,8 +24,11 @@ import { useWorkItemProperties } from "@/hooks/use-issue-properties";
 import type { TIssueOperations } from "../issue-detail";
 import { IssueView } from "./view";
 
-export const IssuePeekOverview = observer(function IssuePeekOverview(props: IWorkItemPeekOverview) {
+export const IssuePeekOverview = observer(function IssuePeekOverview(
+  props: IWorkItemPeekOverview & { onClosePanel?: () => void }
+) {
   const {
+    onClosePanel,
     embedIssue = false,
     embedRemoveCurrentNotification,
     is_draft = false,
@@ -60,9 +63,10 @@ export const IssuePeekOverview = observer(function IssuePeekOverview(props: IWor
   const [error, setError] = useState(false);
 
   const removeRoutePeekId = useCallback(() => {
-    setPeekIssue(undefined);
+    if (onClosePanel) onClosePanel();
+    else setPeekIssue(undefined);
     if (embedIssue) embedRemoveCurrentNotification?.();
-  }, [embedIssue, embedRemoveCurrentNotification, setPeekIssue]);
+  }, [embedIssue, embedRemoveCurrentNotification, onClosePanel, setPeekIssue]);
 
   const issueOperations: TIssueOperations = useMemo(
     () => ({
@@ -245,7 +249,8 @@ export const IssuePeekOverview = observer(function IssuePeekOverview(props: IWor
       is_archived={!!peekIssue.isArchived}
       disabled={!isEditable}
       embedIssue={embedIssue}
-      embedRemoveCurrentNotification={embedRemoveCurrentNotification}
+      onDismiss={removeRoutePeekId}
+      withinProject={!!onClosePanel}
       issueOperations={issueOperations}
     />
   );

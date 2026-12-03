@@ -3,13 +3,13 @@
 # See the LICENSE file for details.
 
 # Python imports
-import jwt
-from datetime import datetime
+from secrets import token_urlsafe
 
 # Django imports
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
-from django.conf import settings
+from django.db import transaction
+from django.shortcuts import get_object_or_404
 from django.utils import timezone
 
 # Third Party imports
@@ -26,13 +26,13 @@ from plane.app.serializers import (
 from plane.app.permissions import allow_permission, ROLE
 from plane.db.models import (
     ProjectMember,
-    Workspace,
     ProjectMemberInvite,
     WorkspaceMember,
     Project,
     ProjectUserProperty,
 )
 from plane.db.models.project import ProjectNetwork
+from plane.bgtasks.membership_mail import queue_membership_mail
 from plane.utils.host import base_host
 
 
@@ -67,64 +67,61 @@ class ProjectInvitationsViewset(BaseViewSet):
         return super().destroy(request)
 
     @allow_permission([ROLE.ADMIN])
+    @transaction.atomic
     def create(self, request, slug, project_id):
         emails = request.data.get("emails", [])
 
-        # Check if email is provided
-        if not emails:
+        if not isinstance(emails, list) or not emails:
             return Response({"error": "Emails are required"}, status=status.HTTP_400_BAD_REQUEST)
 
-        for email in emails:
-            workspace_role = WorkspaceMember.objects.filter(
-                workspace__slug=slug, member__email=email.get("email"), is_active=True
-            ).role
-
-            if workspace_role in [5, 20] and workspace_role != email.get("role", 5):
-                return Response({"error": "You cannot invite a user with different role than workspace role"})
-
-        workspace = Workspace.objects.get(slug=slug)
-
-        project_invitations = []
-        for email in emails:
+        roles = {}
+        for item in emails:
+            if not isinstance(item, dict) or not isinstance(item.get("email"), str):
+                return Response({"error": "A valid email is required"}, status=status.HTTP_400_BAD_REQUEST)
+            address = item["email"].strip().lower()
             try:
-                validate_email(email.get("email"))
-                project_invitations.append(
-                    ProjectMemberInvite(
-                        email=email.get("email").strip().lower(),
-                        project_id=project_id,
-                        workspace_id=workspace.id,
-                        token=jwt.encode(
-                            {"email": email, "timestamp": datetime.now().timestamp()},
-                            settings.SECRET_KEY,
-                            algorithm="HS256",
-                        ),
-                        role=email.get("role", 5),
-                        created_by=request.user,
-                    )
-                )
+                validate_email(address)
             except ValidationError:
+                return Response({"error": "A valid email is required"}, status=status.HTTP_400_BAD_REQUEST)
+            role = item.get("role", ROLE.GUEST.value)
+            if role not in (ROLE.GUEST.value, ROLE.MEMBER.value, ROLE.ADMIN.value):
+                return Response({"error": "Invalid project role"}, status=status.HTTP_400_BAD_REQUEST)
+            roles[address] = role
+
+        project = get_object_or_404(Project.objects.select_for_update(), pk=project_id, workspace__slug=slug)
+        workspace_roles = WorkspaceMember.objects.filter(
+            workspace_id=project.workspace_id, member__email__in=roles, is_active=True
+        ).values_list("member__email", "role")
+        for address, role in workspace_roles:
+            if role in (ROLE.GUEST.value, ROLE.ADMIN.value) and roles[address.lower()] != role:
                 return Response(
-                    {
-                        "error": f"Invalid email - {email} provided a valid email address is required to send the invite"  # noqa: E501
-                    },
+                    {"error": "You cannot invite a user with different role than workspace role"},
                     status=status.HTTP_400_BAD_REQUEST,
                 )
 
-        # Create workspace member invite
-        project_invitations = ProjectMemberInvite.objects.bulk_create(
-            project_invitations, batch_size=10, ignore_conflicts=True
-        )
-        current_site = base_host(request=request, is_app=True)
-
-        # Send invitations
-        for invitation in project_invitations:
-            project_invitations.delay(
-                invitation.email,
-                project_id,
-                invitation.token,
-                current_site,
-                request.user.email,
+        pending = set(
+            ProjectMemberInvite.objects.filter(project=project, responded_at__isnull=True, email__in=roles).values_list(
+                "email", flat=True
             )
+        )
+        project_invitations = ProjectMemberInvite.objects.bulk_create(
+            [
+                ProjectMemberInvite(
+                    email=address,
+                    workspace_id=project.workspace_id,
+                    project=project,
+                    token=token_urlsafe(32),
+                    role=role,
+                    created_by=request.user,
+                )
+                for address, role in roles.items()
+                if address not in pending
+            ],
+            batch_size=10,
+        )
+        queue_membership_mail(
+            "project_invite", project_invitations, request.user, base_host(request=request, is_app=True)
+        )
 
         return Response({"message": "Email sent successfully"}, status=status.HTTP_200_OK)
 
@@ -204,8 +201,11 @@ class UserProjectInvitationsViewset(BaseViewSet):
 class ProjectJoinEndpoint(BaseAPIView):
     permission_classes = [AllowAny]
 
+    @transaction.atomic
     def post(self, request, slug, project_id, pk):
-        project_invite = ProjectMemberInvite.objects.get(pk=pk, project_id=project_id, workspace__slug=slug)
+        project_invite = get_object_or_404(
+            ProjectMemberInvite.objects.select_for_update(), pk=pk, project_id=project_id, workspace__slug=slug
+        )
 
         token = request.data.get("token", "")
 
@@ -300,6 +300,6 @@ class ProjectJoinEndpoint(BaseAPIView):
         )
 
     def get(self, request, slug, project_id, pk):
-        project_invitation = ProjectMemberInvite.objects.get(workspace__slug=slug, project_id=project_id, pk=pk)
+        project_invitation = get_object_or_404(ProjectMemberInvite, workspace__slug=slug, project_id=project_id, pk=pk)
         serializer = ProjectMemberInvitePublicSerializer(project_invitation)
         return Response(serializer.data, status=status.HTTP_200_OK)

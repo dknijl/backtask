@@ -1,0 +1,15 @@
+# Set the release image, application origin, existing Secret and private asset claim at install.
+image: ""
+imagePullPolicy: IfNotPresent
+imagePullSecrets: []
+appUrl: ""
+existingSecret: ""
+assetClaim: ""
+# Set assetDisk to s3 and supply the S3 settings in existingSecret to use object storage.
+assetDisk: local
+ingress:
+  enabled: false
+  className: ""
+  tlsSecret: ""
+  annotations: {}
+resources: {}

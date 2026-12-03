@@ -2,6 +2,10 @@
 
 The Plane Community All-In-One Docker image packages all Plane services into a single container for easy deployment and testing. This image includes web interface, API server, background workers, live server, and more.
 
+## Native AIO
+
+Use `./launch.sh native prepare` and `./launch.sh native start` to run the native AIO with external PostgreSQL. The application container runs Laravel HTTP and collaboration, a database worker and its scheduler. The versioned native launcher includes the v1.5.1 migration helper. See the [native installation and previous-release upgrade instructions](../../laravel/README.md#aio-with-external-postgresql) for copying the original database and file store, configuring the new instance, offline operation and rollback.
+
 ## What's Included
 
 The AIO image contains the following services:
@@ -49,7 +53,31 @@ You must provide these environment variables:
 
 ## Quick Start
 
-### Basic Usage
+### Fresh installation with Laravel
+
+Download `plane-aio-launcher.tar.gz` from the matching Plane release that publishes the AIO image, or use `deployments/aio/community` from the checkout that built your images. Run these commands in a dedicated installation directory.
+
+```bash
+tar -xzf plane-aio-launcher.tar.gz
+./plane-aio/launch.sh prepare
+```
+
+Edit the generated `plane.env`. Set `DOMAIN_NAME`, `DATABASE_URL`, `REDIS_URL`, `AMQP_URL`, and the S3 settings listed above. The launcher generates persistent Django, Live, Laravel and bridge secrets. Keep this file private and back it up with PostgreSQL. For a site behind HTTPS set `APP_PROTOCOL=https`; for Caddy-managed certificates also set `SITE_ADDRESS` to your domain. If the external origin includes a custom port, set `PLANE_AIO_PUBLIC_URL` to the complete origin. The host ports are `LISTEN_HTTP_PORT` and `LISTEN_HTTPS_PORT`.
+
+```bash
+./plane-aio/launch.sh start
+./plane-aio/launch.sh status
+```
+
+The launcher runs the Laravel migration and waits for private HTTP readiness. For either Laravel mail role it starts the queue worker, switches AIO to the selected drivers, then starts the scheduler. Reverting both mail roles stops the outgoing scheduler before Celery Beat takes over. The launcher publishes the last committed receipts and leaves the old delivery worker running. Stop that worker after its queued and failed deliveries have been reconciled. Only the AIO proxy publishes ports. AIO runs its usual Django migrations and application processes. On air-gapped hosts preload the matching `plane-aio-community` and `plane-laravel` image tags. `PLANE_AIO_IMAGE` and `PLANE_LARAVEL_IMAGE` can select repository names in a private registry. `APP_RELEASE` selects the common tag.
+
+Use Admin for SMTP settings or set `SKIP_ENV_VAR=0` and the `EMAIL_*` variables in `plane.env` to use an on-premises relay. SMTP-free installations retain password login and operator password reset. Run `./plane-aio/launch.sh stop` to stop the services while retaining data. `PLANE_AIO_ENV_FILE` selects an alternate configuration path. Keep the installation directory or `COMPOSE_PROJECT_NAME` stable so Compose reuses the same volumes.
+
+### Existing installations
+
+Direct image deployments continue using their configured backends. Moving one to Compose requires its existing external-service configuration, Django/Live keys and volumes. Preserve the existing driver settings while doing so. To transfer an authority, rehearse the data and session handoff from the release runbook, then select the desired `PLANE_*_DRIVER` values in that file. `prepare` fills missing Laravel keys after an explicit opt-in. Restore previously issued keys from backup when recovering an installation that has already issued Laravel sessions or encrypted jobs.
+
+### Direct image usage
 
 ```bash
 docker run --name plane-aio --rm -it \

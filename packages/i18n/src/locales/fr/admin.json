@@ -1,0 +1,28 @@
+{
+  "instance_settings": {
+    "name": "Nom de l’instance",
+    "id": "ID de l’instance",
+    "details": "Détails de l’instance",
+    "saved": "Paramètres enregistrés",
+    "authentication": "Authentification",
+    "images": "Images",
+    "menu": "Menu",
+    "back": "Revenir à Plane",
+    "allow_signup": "Autoriser les inscriptions sans invitation",
+    "last_method": "Gardez au moins une méthode de connexion activée.",
+    "restrict": "Réserver la création d’espaces de travail aux administrateurs de l’instance",
+    "test_email": "Envoyer un e-mail de test",
+    "sender": "Adresse de l’expéditeur",
+    "host": "Hôte",
+    "port": "Port",
+    "model": "Modèle",
+    "api_key": "Clé API",
+    "secret": "Secret client",
+    "client_id": "ID client",
+    "org_id": "ID de l’organisation",
+    "sync": "Activer la synchronisation",
+    "setup": "Configurer Plane",
+    "company": "Nom de l’entreprise",
+    "load_error": "Impossible de charger les paramètres."
+  }
+}

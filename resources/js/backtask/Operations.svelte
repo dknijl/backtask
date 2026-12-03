@@ -1,0 +1,52 @@
+<script lang="ts">
+  import {apiRequest} from "../auth/client";import {t} from "../surface";import {byteSize,label} from "./files";
+  let {slug}:{slug:string}=$props();
+  type Notice={id:string;title:string;body:string;published:boolean;starts_at:string|null;ends_at:string|null};
+  type Policy={digest_enabled:boolean;workdays:number[];holidays:string[]};
+  type Audit={data:{id:string;actor:string;actor_id:string;action:string;target_id:string|null;status:number;created_at:string}[];last_page:number};
+  type Usage={bytes:Record<string,number>;total:number;wiki_imports:{source:string;imported:number}[];database:string;asset_storage:string};
+  const labels = [label("お知らせ","Announcements"),label("メール・稼働日","Mail and working days"),label("監査履歴","Audit history"),label("データ保守","Storage and recovery")];
+  const api=$derived("/api/workspaces/"+encodeURIComponent(slug)+"/backtask-operations/");
+  let tab=$state(0),revision=$state(0),busy=$state(false),error=$state(""),success=$state("");
+  let activeId=$state(""),title=$state(""),body=$state(""),published=$state(false),start=$state(""),end=$state("");
+  let notify=$state(true),days=$state<number[]>([]),holidays=$state("");
+  let actor=$state(""),action=$state(""),result=$state(""),from=$state(""),to=$state(""),page=$state(1),filter=$state("");
+  let modal=$state<HTMLDialogElement>();
+  const notices=$derived.by(()=>{void revision;return tab===0?apiRequest("web",api+"announcements/?manage=1") as Promise<Notice[]>:Promise.resolve([])});
+  const policy=$derived.by(()=>{void revision;return tab===1?apiRequest("web",api+"policy/") as Promise<Policy>:null});
+  const entries=$derived.by(()=>{void revision;return tab===2?apiRequest("web",api+"audit/?page="+page+"&"+filter) as Promise<Audit>:null});
+  const storage=$derived.by(()=>{void revision;return tab===3?apiRequest("web",api+"storage/") as Promise<Usage>:null});
+  function localDate(value:string|null){if(!value)return "";const d=new Date(value);return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16)}
+  function edit(row?:Notice){activeId=row?.id??"";title=row?.title??"";body=row?.body??"";published=!!row?.published;start=localDate(row?.starts_at??null);end=localDate(row?.ends_at??null);error="";modal?.showModal()}
+  function loadPolicy(row:Policy){notify=!!row.digest_enabled;days=[...row.workdays];holidays=row.holidays.join("\n");}
+  function loadPolicyForm(_element:HTMLElement,row:Policy) {loadPolicy(row);return {update:loadPolicy}}
+  async function save(path:string,method:string,data:Record<string,unknown>){if(busy)return;busy=true;error="";success="";try{await apiRequest("web",api+path,method,data);modal?.close();revision++;success=t("instance_settings.saved")}catch{error=t("something_went_wrong_please_try_again")}finally{busy=false}}
+  function submitNotice(e:SubmitEvent){e.preventDefault();if(start&&end&&new Date(end)<=new Date(start)){error=label("掲載終了は開始より後にしてください。","End must follow start.");return}
+    return save("announcements/"+(activeId?activeId+"/":""),activeId?"PATCH":"POST",{title,body,published,starts_at:start?new Date(start).toISOString():null,ends_at:end?new Date(end).toISOString():null})}
+  function filters(e:SubmitEvent){e.preventDefault();const p=new URLSearchParams();for(const [k,v] of Object.entries({actor,action,result,from:from?new Date(from).toISOString():"",to:to?new Date(to).toISOString():""}))if(v)p.set(k,v);filter=p.toString();page=1}
+</script>
+<section class="bt-ops"><h1>{label("ワークスペース運用管理","Workspace administration")}</h1>
+<nav aria-label={t("settings")}>{#each labels as caption,i}<button class:chosen={tab===i} onclick={()=>{tab=i;error="";success=""}}>{caption}</button>{/each}</nav>
+{#if tab===0}<header><h2>{labels[0]}</h2><button onclick={()=>edit()}>{label("お知らせを作成","Create announcement")}</button></header>
+{#await notices then rows}{#each rows as row}<article><div><strong>{row.title}</strong><small>{row.published?label("公開","Published"):label("非公開","Unpublished")}{row.starts_at?" · "+new Date(row.starts_at).toLocaleString():""}{row.ends_at?" — "+new Date(row.ends_at).toLocaleString():""}</small></div><button onclick={()=>edit(row)}>{t("edit")}</button></article>{:else}<p>{label("お知らせはありません。","No announcements.")}</p>{/each}{:catch}<button onclick={()=>revision++}>{t("common.retry")}</button>{/await}
+<dialog bind:this={modal} aria-label={labels[0]}><form onsubmit={submitNotice}><label>{t("title")}<input required maxlength="180" bind:value={title}/></label><label>{label("本文","Message")}<textarea required maxlength="10000" bind:value={body}></textarea></label>
+<label>{label("掲載開始","Start")}<input type="datetime-local" bind:value={start}/></label><label>{label("掲載終了","End")}<input type="datetime-local" bind:value={end}/></label><label class="check"><input type="checkbox" bind:checked={published}/>{label("ダッシュボードに公開","Publish on dashboard")}</label>
+{#if error}<p role="alert">{error}</p>{/if}<footer><button type="button" onclick={()=>modal?.close()}>{t("cancel")}</button><button disabled={busy}>{t("save")}</button></footer></form></dialog>
+{:else if tab===1 && policy}{#await policy then options}<section class="policy" use:loadPolicyForm={options}>
+<form onsubmit={e=>{e.preventDefault();void save("policy/","PATCH",{digest_enabled:notify,workdays:days,holidays:holidays.split(/\s+/).filter(Boolean)})}}>
+<label class="check"><input type="checkbox" bind:checked={notify}/>{label("課題更新の通知メールを許可","Allow work item digest email")}</label><small>{label("個人の通知設定も適用されます。本人確認と招待のメールは個別に送信されます。","Personal notification preferences still apply. Account verification and invitation emails are sent separately.")}</small>
+<fieldset><legend>{label("稼働曜日","Working weekdays")}</legend>{#each [0,1,2,3,4,5,6] as day}<label class="check"><input type="checkbox" value={day} bind:group={days}/>{new Intl.DateTimeFormat(document.documentElement.lang,{weekday:"short",timeZone:"UTC"}).format(new Date(Date.UTC(2026,0,4+day)))}</label>{/each}</fieldset>
+<label>{label("休業日（1行に1日、YYYY-MM-DD）","Holidays (YYYY-MM-DD, one per line)")}<textarea bind:value={holidays}></textarea></label><button disabled={busy||!days.length}>{t("save_changes")}</button></form></section>
+{:catch}<button onclick={()=>revision++}>{t("common.retry")}</button>{/await}
+{:else if tab===2}<form class="audit-filter" onsubmit={filters}><label>{label("操作者ID","Actor ID")}<input bind:value={actor}/></label><label>{label("操作","Action")}<input bind:value={action}/></label><label>{label("結果","Result")}<select bind:value={result}><option value="">—</option><option value="success">{t("success")}</option><option value="failure">{label("失敗","Failure")}</option></select></label><label>{label("開始","From")}<input type="datetime-local" bind:value={from}/></label><label>{label("終了","Until")}<input type="datetime-local" bind:value={to}/></label><button>{t("search")}</button><a download href={api+"audit/?format=csv&"+filter}>CSV</a></form>
+{#if entries}{#await entries then logs}<div class="entries">{#each logs.data as e}<article><div><time>{e.created_at}</time><strong>{e.action}</strong><small>{e.target_id??""}</small></div><button title={e.actor_id} onclick={()=>actor=e.actor_id}>{e.actor}</button><span>{e.status}</span></article>{:else}<p>{label("該当する管理イベントはありません。","No matching administration events.")}</p>{/each}</div>
+<footer><button disabled={page<=1} onclick={()=>page--}>←</button>{page} / {logs.last_page}<button disabled={page>=logs.last_page} onclick={()=>page++}>→</button></footer>{:catch}<p role="alert">{t("something_went_wrong_please_try_again")}</p>{/await}{/if}
+{:else if tab===3 && storage}{#await storage then usage}<h2>{label("参照可能なプロジェクトの使用容量","Storage in accessible projects")} · {byteSize(usage.total)}</h2><dl>{#each [[label("共有ファイル","Shared files"),"files"],[label("Wiki添付","Wiki attachments"),"wiki"],[label("課題添付","Issue attachments"),"issues"]] as [name,key]}<dt>{name}</dt><dd>{byteSize(usage.bytes[key]??0)}</dd>{/each}</dl>
+<h2>{label("バックアップと復旧","Backup and recovery")}</h2>
+{#if usage.database==="sqlite"}<p>{label("サーバーを停止し、ローカルデータディレクトリ全体をコピーしてください。標準は storage/framework/plane です。データベース、アプリキー、ローカル添付が含まれます。","Stop the server and copy the entire local data directory, normally storage/framework/plane. It contains the database, generated app key and local uploads.")}</p>
+{:else}<p>{label("書き込みを停止し、PostgreSQLの一貫したバックアップと添付のスナップショットを同じ時点で保存してください。","Pause writes and take consistent PostgreSQL and asset snapshots at the same point in time.")}</p>{/if}
+<p>{label("環境変数のAPP_KEYを使う場合はそのキーを別途保管してください。復旧は別のディレクトリで行い、ログインと添付の取得を確認します。","Back up an externally supplied APP_KEY separately. Restore into an independent installation and check sign-in and file downloads.")}</p>{#if usage.asset_storage==="s3"}<p>{label("オブジェクトストレージのデータとバージョンも同じ時点で保管してください。","Include the corresponding object storage data and versions.")}</p>{/if}
+<h2>{label("Wikiインポート結果","Wiki import results")}</h2>{#each usage.wiki_imports as row}<p>{row.source} · {row.imported}</p>{:else}<p>{label("インポート履歴はありません。","No imported pages.")}</p>{/each}
+{:catch}<button onclick={()=>revision++}>{t("common.retry")}</button>{/await}{/if}
+{#if error && !modal?.open}<p role="alert">{error}</p>{/if}<p role="status">{success}</p></section>
+<style>.bt-ops{max-width:1000px;margin:auto;padding:26px;display:grid;gap:16px}.bt-ops h1{font-size:24px;font-weight:650}.bt-ops h2{font-size:16px;font-weight:600}nav,header,footer,fieldset,.audit-filter{display:flex;gap:8px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}.chosen{box-shadow:inset 0 -2px var(--bt-accent,#247455)}button,a,input,textarea,select{font:inherit;border-radius:5px;border:1px solid var(--border-subtle);padding:5px 9px;color:inherit;background:var(--bg-surface-1)}.bt-ops article{display:flex;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--border-subtle)}article div{flex:1;min-width:0;overflow-wrap:anywhere}small,time{font-size:12px;color:var(--txt-secondary);display:block}label,form{display:grid;gap:7px}form{gap:13px}label.check{display:flex;align-items:center;gap:5px}footer{justify-content:flex-end}dialog{margin:auto;padding:20px;background:var(--bg-surface-1);color:inherit;width:min(470px,92vw);max-height:84dvh;overflow:auto;border-radius:10px}dialog::backdrop{background:#0006}.audit-filter{align-items:end}.audit-filter input{max-width:185px}dl{display:grid;grid-template-columns:1fr auto;gap:8px}.policy button{justify-self:start}@media(max-width:600px){.bt-ops{padding:16px}}</style>

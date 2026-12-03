@@ -109,5 +109,21 @@
     "nested_pages_download_banner": {
       "title": "Paginile imbricate necesită un plan plătit. Actualizează pentru a debloca."
     }
+  },
+  "project_wiki": {
+    "tree": "Arbore de pagini",
+    "tags": "Etichete",
+    "trash": "Coș de gunoi",
+    "recent": "Vizualizate recent",
+    "conflict": "Pagina s-a schimbat. Compară schița cu ultima versiune.",
+    "compare": "Compară modificările",
+    "continue_draft": "Continuă editarea schiței",
+    "discard": "Renunți la modificările nesalvate?",
+    "position": "Poziție",
+    "compare_from": "Versiune anterioară",
+    "compare_to": "Versiune ulterioară",
+    "move_children": "Mută mai întâi paginile subordonate.",
+    "notify": "Notifică membrii proiectului",
+    "visibility": "Vizibilitate"
   }
 }

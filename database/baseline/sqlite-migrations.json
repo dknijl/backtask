@@ -1,0 +1,208 @@
+{
+  "2026_12_02_000001_create_admin_session_tables": {
+    "laravel_admin_cache": "b504f803f4b21c528220265f958fba9eeedb326ef69bf0bd1a215a5aac39f18d",
+    "laravel_admin_cache_expiration_index": "5dfc60f7151f72f7c874b0751bf0eea3dbec174392c1248f16d8c4e3a1b88ac4",
+    "laravel_admin_cache_locks": "eda02b6c8579f9c3c30516b44ce9f9a9ed8b63c440d5b0431c3a252ba50269e0",
+    "laravel_admin_cache_locks_expiration_index": "4999ec5f245405ca75e2ed5e132a52e989c042e808587e479eb63a70301f74dc",
+    "laravel_admin_sessions": "4163e890dca758e403ba6d8fb976c519237651d3114bad1819d18d1846504da1",
+    "laravel_admin_sessions_last_activity_index": "5dddfaedbeb5ea97a4aae8e26eef54748015fd0896c6cf361991c0383a816492",
+    "laravel_admin_sessions_user_id_index": "07f308732b609d0a93b82f224c7931879f565f4da90585360ce3bb1529b67d31"
+  },
+  "2026_12_02_000002_create_member_sessions": {
+    "laravel_member_sessions": "631d6c5d47d6edba6cbd1ad2f3c033498bd270faacf6498ae5461e3266265952",
+    "laravel_member_sessions_last_activity_index": "d4608d0e75e3dcf56789448799c7b2283f557f0a10d188de38f8bd293ad4f450"
+  },
+  "2026_12_02_000003_create_password_reset_tokens": {
+    "laravel_password_reset_tokens": "f852492810d750aa1dfc5c6c3b82714b94527837c6081135b3fcb80009ef7e47"
+  },
+  "2026_12_02_000004_track_password_reset_dispatch": {
+    "laravel_password_reset_tokens": "d88086528268ffa5a84f5aac5dfce624a87120957a4df97740f242df6c18fda0"
+  },
+  "2026_12_02_000005_create_magic_challenges": {
+    "laravel_magic_challenges": "4f703e5d1153bc46174e66e9f33fa618cb0a04a6e187d100a5315c09bc7b20cc",
+    "laravel_magic_challenges_expires_at_index": "4c91074a038f884ac67fe5bed6c98834c817d133fe3527660b2e747fd764732d"
+  },
+  "2026_12_02_000006_create_email_changes": {
+    "laravel_email_changes": "f16c82d57dd254c44027af39e7a0abe32fc055389972d8a50b2171c8aa6f4ebd",
+    "laravel_email_changes_expires_at_index": "2b03fe0ef622412d577ae776bd263195a5752ff0d5ce7c6890f0a91e2e7e3bc1"
+  },
+  "2026_12_02_000007_create_oauth_flows": {
+    "laravel_oauth_flows": "e2ba16205552b69d61d77eff3699bc0649084553984daa4ec68a42ea57cce23a",
+    "laravel_oauth_flows_expires_at_index": "aa86ff54bfaa17b2d77b8f853997019f0dc295207c68c8e2e7dea0def64a5545"
+  },
+  "2026_12_02_000010_create_mail_queue": {
+    "laravel_mail_deliveries": "08a508b70f54ed4daa9c43a80b9770f828216e1f9af5eb2b6091bef2ebe8ccdf",
+    "laravel_mail_deliveries_expires_at_index": "a5bec1bdf2220c158bc2bab4c47f968b0657d54d77e3677b4c0714f0efd93be4",
+    "laravel_mail_failed_jobs": "4ea7eb098876c92cdb07dd9961c207df816bb0ad155173c7f6ebea6de45cb6e0",
+    "laravel_mail_failed_jobs_uuid_unique": "f92082c66b3e6038cbf5cb5485d02f97119588574dd22e259e3a14f5ca56b8e7",
+    "laravel_mail_jobs": "f1fca48eb532471f528f7f717c5c5984dc08dc6c5a23664026e7f4dc948fc700",
+    "laravel_mail_jobs_queue_index": "ea0c6378b87d840eb45dbeecd4a4a1cf1cdadbbbef2837acf67a5dc116e86af8"
+  },
+  "2026_12_02_000011_create_membership_deliveries": {
+    "laravel_membership_deliveries": "8fc79767769d36d2fb91b8707a956f79e8ef5763edf11df526d0bbf7733bcbb6",
+    "laravel_membership_deliveries_state_created_at_index": "9f2fcf5c12e8dfde825125ae13d2d5376955d725929182ad66d8678395b3dc2d"
+  },
+  "2026_12_02_000012_create_account_notices": {
+    "laravel_account_notices": "90af39fed1fefee18c84455053b62c1d48a9e0e9879faf7654ad0326d52caa46",
+    "laravel_account_notices_created_at_index": "916ee6acbf3f08a0373f5699387461298de279ee614a6b3e9520326ca9e16f1b",
+    "laravel_mail_deliveries": "7233747a83d747c73993374ed8d0b68f8e7caeb379001521ee9cc992564c58f9"
+  },
+  "2026_12_02_000013_create_digest_deliveries": {
+    "laravel_digest_deliveries": "e1ecbd9b6c95c103e676167099476c45038311004b4bff5987fbcc5717c39044",
+    "laravel_digest_deliveries_finished_at_index": "4157841774e994470cb566cf97f00e98fc877f21ff504356b6523fb14915dcd8",
+    "laravel_digest_items": "ee48ed0fef83b7c085f687e1f1dca614cb2dbf9e9676d469028d5d196a3d0cdb",
+    "laravel_digest_items_digest_id_index": "2c5ee263ddd362129128d3d5b4226dbae0be96c2c376be9679cddacb017bde2e"
+  },
+  "2026_12_03_000001_create_domain_delivery_tables": {
+    "laravel_project_webhook_deliveries": "3ca4f4b7ec8e1f0629619b890874d745c2c6b99e56d57d52686df2ba131d0d70",
+    "laravel_project_webhook_deliveries_webhook_id_project_id_unique": "760cfc70809d13d4adb23241d24c9e29623e6942c0abba34b8efbe36d3e87198",
+    "laravel_workspace_seeds": "4e24b0231f21e2ceabb93dedcec9b5f767bd49b6dd086f602af84d3af1a3203c"
+  },
+  "2026_12_03_000002_create_domain_webhook_deliveries": {
+    "laravel_domain_webhook_deliveries": "9659ac618cff77768e08945a1293ca773ddc24ad6e8eb185643e4f3c4f47545a"
+  },
+  "2026_12_03_000010_create_backtask_workspace_modes": {
+    "backtask_workspace_modes": "3aa98c6e2a5b5f42cdf732f1a4ac3e5a2d4b09638f69c1009807922a1e579f7d"
+  },
+  "2026_12_03_000011_create_backtask_wiki": {
+    "backtask_wiki_attachments": "02bda3d9d6dfdebd42a0bc8a305676946a7d8eae79e2108df88902d506c174de",
+    "backtask_wiki_attachments_page_id_index": "290a61b3eaea0946ab5e160ddfa951dc71496560a0806be3c17fefe0df284b55",
+    "backtask_wiki_deliveries": "f3e2720befb90feeb03d2b5b68c47aa2aeb87253d143875616f265e17c089278",
+    "backtask_wiki_deliveries_page_id_user_id_version_unique": "8586697080e21a3b348590d783de0c27f6745271cec7d3d199704739f063021f",
+    "backtask_wiki_imports": "362fa08997fdf1d037e6fc0ded06a35f7a8f94b922e4e2f5affc3b47a3ad6f59",
+    "backtask_wiki_pages": "00bcecf785625f55c90fc62e78592fd1b02b9b089f30f4a089785da561e81b94",
+    "backtask_wiki_pages_workspace_id_project_id_parent_id_index": "26cdd17b03852cd23ca429bcc0bea88a907743166de3516cd5749e93532d6f43",
+    "backtask_wiki_preferences": "376021fbc595fdcd231a5730264a2db46c7cb4c307f00647998f3547594c0c53",
+    "backtask_wiki_versions": "cbd5291eaadce8a2c7612b107cc8c57038bb35d92601a30c55800df97a180ebb"
+  },
+  "2026_12_03_000012_create_backtask_shared_files": {
+    "backtask_shared_files": "979059eed6839807e4e1eb80b1a70fad495a260d718d719fe2e66b9fe671c165",
+    "backtask_shared_files_project_id_parent_id_name_key_unique": "679a4b7c83cdf0345f36eacc2ec706df664c831e31380fbb989a71e52b890e60"
+  },
+  "2026_12_03_000013_create_backtask_teams": {
+    "backtask_team_grants": "04f85f61bb76aa7b94375a413f0744f5a8c59828233396973fa1b3da1cf09436",
+    "backtask_team_members": "2cadb82af7d7fad196e2547521b9e07d320be57061bdaa745570f6d0e94624bf",
+    "backtask_team_projects": "ebc15e23b095607d820f1efc2a4f2b3b3004ee9bbf00ab6b6912b49e919ff829",
+    "backtask_teams": "daa4ed54b9a7a93ee0344ce80eb4bcc8827b2f1d23360e5b1c00335a5108f4c7",
+    "backtask_teams_workspace_id_name_key_unique": "fc50c7d75bc9921ef50bb012cdcf45afc54a98ebc0335e3290d003ad8205934e"
+  },
+  "2026_12_03_000014_create_backtask_batches": {
+    "backtask_batch_rows": "207b29d581abe483ad0a187538a8b8dda715f4eda105ded45044ccce8186d73c",
+    "backtask_batch_rows_batch_id_fingerprint_index": "b1d21bc15794cedf2ebef295abd2d225cef949243de017c9305d775e2e5ccb8f",
+    "backtask_batches": "0df2f73d6acf467f34c87dbc916e8d00382778b66850a5530c6c081efc73fb0c"
+  },
+  "2026_12_03_000015_create_backtask_issue_attributes": {
+    "backtask_categories": "786b2e01a77e5c9c5724c50d98c22ae7e273c3eb6812348e644cf550a7b6ed59",
+    "backtask_categories_project_id_name_unique": "74ec50d5bbfbeaa5a0a4f828a99d85dbc5e2f7895b3694daf2a52c2724e7ecd9",
+    "backtask_draft_categories": "93f5cd7753a5329acb898d6e32056c655c637993808369a7b250db4f49181f00",
+    "backtask_draft_versions": "76862823765cf3de6874913ee0dbe7f43c078c3dafed8ccad3557b1672f5d451",
+    "backtask_issue_categories": "8768f7a5b18d3d233652b19e3722ffe52e2390260c1829fd533886c76a3f38ae",
+    "backtask_issue_versions": "5ec0d84246961c61b0e49526f6bb6608ca74ea28304df07b64b346792eac0ca3",
+    "backtask_type_settings": "e48c05aeef3e2db2c40ac86f9b4af59a144d40cc332f008ea635bace87fa50b9",
+    "backtask_versions": "67f7d25398a3c2ce9c12ad420410146bbc3b3b4d631ddbe98ad5c0e366f35c9e",
+    "backtask_versions_project_id_name_unique": "098a9ef0bcd4be6864d3f59ce7a9a0d94dfe28e4ac73d39a7bb82258d8402c83"
+  },
+  "2026_12_03_000017_create_backtask_operations": {
+    "backtask_audit_events": "61354695af0d5e9f9e37e0a3d3709e090d605c5a93f2eb5e162d3f35ae1b2ec6",
+    "backtask_audit_events_workspace_id_created_at_index": "c635f8963913dbbf9b7caa35ff1a7ec8d419afe19cc3ecb2cf1bdda9ac7a2e1e",
+    "backtask_calendar_subscriptions": "e3577314a643fd21faa37a962aa319458d1717b2289c4eb086a5ea556bdd53db",
+    "backtask_calendar_subscriptions_workspace_id_user_id_unique": "2580f99202b5b544e1525a332ed8d580d6b5269516b411bae9479bc467317c64",
+    "backtask_notices": "0e5665b227afd962954544123507de0366cf92375c01052a9fff8ed9328f3162",
+    "backtask_notices_workspace_id_published_index": "b3473bff744ddf575762a9a6d8d51efbdfed8e5f8c0b5ed982480b14921cb53e",
+    "backtask_workspace_policies": "a3dd0daf4e21e3fb514b7c764a42a75cabe5fbe5fc9643d043ab617fbe682ded"
+  },
+  "2026_12_03_000018_create_backtask_custom_fields": {
+    "backtask_custom_draft_values": "6cebfdf573be2162e21e19e268d20c4996f5e95195ae6d97d03a0c3c2080e7ea",
+    "backtask_custom_fields": "4491cf37ca95b8b1e1994d5c0b70b3d8425135403ec399da4bc7e6fb0a73256a",
+    "backtask_custom_fields_project_id_name_unique": "fb849d2177762ae003d9f31799ef5aed01136a5dfe6ea48e677c3fcc5ebfc5d4",
+    "backtask_custom_issue_values": "55d83c5366ead77bc2cbe433a2eaa04981a77f23ae9727c34d8caf61d81a9e0c"
+  },
+  "2026_12_03_000019_create_backtask_project_configuration": {
+    "backtask_project_config_backups": "f3774aca1412301bba0e5e8defedb34f973e11cef32860dec26c27de2b8ea899",
+    "backtask_project_display": "22f1633b20b93565dd2438f56292181837e9d3245f92cb30008b2819832f54a8"
+  },
+  "2026_12_03_000019_create_backtask_watch_notes": {
+    "backtask_watch_notes": "88921812999e68e4ed5fe9186fcb19b8363a33e32fb12dc03c6627936cdc2f6b"
+  },
+  "2026_12_03_000020_create_backtask_issue_recoveries": {
+    "backtask_issue_recoveries": "65c0c38131e6b1b22f9e58521750b7f30d3347a2d2f114ca1d13491051f7ff57"
+  },
+  "2026_12_03_000021_create_backtask_mailboxes": {
+    "backtask_inbound_mail_logs": "830a2f2bd2cf44f88e494f20e56f35ee3ac9c6cea48f0040f6a12b1f1888bf2e",
+    "backtask_inbound_mail_logs_mailbox_id_accepted_key_unique": "4feb3fd0a035184d1fa07edd726127b5a99be8dbe6b90748c9e0b0f38545b567",
+    "backtask_inbound_mail_logs_mailbox_id_created_at_index": "f3c944f4697b08a336723b7f23c4fcafb2927f5020ab53e59875a971467590de",
+    "backtask_mailboxes": "a5a9b35fdbcf23df6051f1965d0cdfecde86f9f132688fd38655b124e9a889fc",
+    "backtask_mailboxes_address_unique": "3f31645024c77ee904a474e4c83ceb2ca31122d29d5573f84ac01cab796512dc"
+  },
+  "2026_12_03_000022_add_account_and_workspace_preferences": {
+    "backtask_project_text_rules": "d838b070320ef34286547c93471a45c498742403a98e01e8b4fa1b9c618d60d7",
+    "backtask_workspace_preferences": "e593ebb4838fab7b8208d34c776c5e3586f91eb9886b29b7fabb39bf04cf31e6",
+    "plane_digest_preferences": "e0bd7cb7a97a99127c758b3085f3d608f73d74d7446f45776e6f708b7175118e",
+    "project_member_invites": "7c073c9e1ff88ceb7b82d4650cd533c694452daabef9993d497ae3c0a0abbe53",
+    "workspace_member_invites": "84acd04ceb4e77be23f1631ff25d7b2edef46110300f391338b7c677971bf94e"
+  },
+  "2026_12_03_000023_create_draft_recipients": {
+    "native_draft_recipients": "005af57cf59e9577c75d94cbb59122f5dfa1088c5b076fb979a7147889894b1b"
+  },
+  "2026_12_03_000024_index_attachment_contents": {
+    "plane_issue_file_texts": "be4de7b6a73682232cee01dc0d8bedec90c4f68ee413733f08e01a8e43bd8176",
+    "plane_shared_file_texts": "b98567846761252b89f34087c14c9a680ebfc97faa40cf9b68dabb369b0927bd",
+    "plane_wiki_file_texts": "bcb3d07e9309e73de4c0c500f6f8bcae62ef2465b34c9984c14bdf637ba585a7"
+  },
+  "2026_12_03_000025_index_document_attachments": {
+    "plane_document_file_texts": "0aee335e0bf4a091a1aba4bb33b52286ce3ff32c4e541821ba12938f55220c0f"
+  },
+  "2026_12_03_000026_cache_sqlite_attachment_search_text": {
+    "invalidate_plane_document_file_texts_folded_body": "6bb35b503925c1a50efcef260ba793b3a27cc19dcb11099eb0517946d5a4c0ec",
+    "invalidate_plane_issue_file_texts_folded_body": "5f1dc5423cde9f96f5249a231a65387c35ee76042fb885d11df92d31a187683e",
+    "invalidate_plane_shared_file_texts_folded_body": "49000b7418a1796c396da0ed6e090da9dada2107a42876e067ce2e0d1c89d87d",
+    "invalidate_plane_wiki_file_texts_folded_body": "c5a2e514d18a21fb51642b6014091b4e31bb0fd7b66106d6dbfa1b1fac87a797",
+    "plane_document_file_texts": "c5a5716545f6f5370bb7ea517699dfd4a73240cbc5a51211ee792efe206cc4e2",
+    "plane_issue_file_texts": "f87fafac726a6a7b9357408ae72ee93f2ad2cda793beb8a1736b11822f918528",
+    "plane_shared_file_texts": "261c35eb18c6e159944c7648104a5c357e43a789253b314e864fb3b53ddcfe2e",
+    "plane_wiki_file_texts": "498ba22b989fff0c68d72513673c8f26f4529c92e9022cc148a8e755d0a21517"
+  },
+  "2026_12_03_000027_refresh_office_text_prefixes": {},
+  "2026_12_03_000028_index_sqlite_attachment_trigrams": {
+    "plane_attachment_search_capabilities": "bac631c11623de29cb9f3541960eb8e56b169d111c6b188b88abd956fa7c5668",
+    "plane_attachment_search_dirty": "4e62300c9ba9b4d1ff589ab4b7dd3bb1c7c7c8ca82be9120d35d1224c276bcd1",
+    "plane_attachment_search_keys": "df4ccc12ff75573261f02b4872beccd3c847e80959172e13ee6ff4ef1ee4b7a8",
+    "plane_attachment_search_terms": "2f65741438a6da08509386d10103514e73d5fe88853c6be0b3af4df25dc127b4",
+    "plane_attachment_search_terms_config": "e6e9dc61d5c3104b40731104765da2d7a3cf68a64a9e5ab0cdf543ac06715d24",
+    "plane_attachment_search_terms_data": "6e6116c460199422fbb7dbace5cff49f63ed392715ecc6e81abe4efe542e1dc6",
+    "plane_attachment_search_terms_docsize": "bd11aee8f05aac3694ac6ff8e62d125e171248a05bd1b8000da9fcb68c891ce4",
+    "plane_attachment_search_terms_idx": "cbfe5f459143069d8092c4178729600ffdc37bbbc42d8b3ea92d2ebc3d0761c4",
+    "plane_search_src_document_delete": "846a0bdbdd8746b3b9ce4d337b5a6c5d85d6e71930005e6058059f01e1637b32",
+    "plane_search_src_document_insert": "3927c9f526a3a0e01447e758be5c94821252e3045347ff7a64efe9a0e8f7fc46",
+    "plane_search_src_document_old_id": "aa591014c860b28994ac0475f564c29426f3c02be01a1287530d1d82b2b1074f",
+    "plane_search_src_document_update": "4c4bb6180d144b3e9374b1a4de9fdb237bd6e5bbd36db6a413ab7200b8bebc07",
+    "plane_search_src_issue_delete": "b4b7481f9a5d1d29be8646d436e737da523ac1a9603a251f5953046eb05a5cb7",
+    "plane_search_src_issue_insert": "37529c4f823c0371b02ba0cb966339cef008bd4a22e9429f9c0f7e25b631fad3",
+    "plane_search_src_issue_old_id": "904685f891984ae9471c1605b072e15eae66efc9e7e0f26f42366827e89dd810",
+    "plane_search_src_issue_update": "84a7dba31f06c0a77fdd69ab4eba39f4a84fc35d8eaa5e776e904efedf294612",
+    "plane_search_src_shared_delete": "f28882ebe9e5e00322f9e083954fe22c4383788db256753ccbaa8f37df27114d",
+    "plane_search_src_shared_insert": "d6c3bbd14f3515ee6faf415aef78d3602998dbc93a6c679bfc26fa7fa1aff197",
+    "plane_search_src_shared_old_id": "d522c6094fcec5204d77e25b7ac6b16f4e49280343b55a136e7560b86c94d748",
+    "plane_search_src_shared_update": "fc975cb8c3c16b37cbf080e17d568f51d43c9700b710454f3cbf059046350843",
+    "plane_search_src_wiki_delete": "180dbdbc69c446c2dad42c997dfc3b592b43f8562ae5b4f86435ab30379bf923",
+    "plane_search_src_wiki_insert": "6c779f9d6a81cff52ab1f5aa152894eba31dbdfc1fa492a1728f79251c93fd0f",
+    "plane_search_src_wiki_old_id": "eb1b50baf82e88a4c1fc8b0c49718f12ab0a5a4e2305d13051782d8687a6eff5",
+    "plane_search_src_wiki_update": "61c721a8a878e758fa7a87593b750c89fc2195b591d709002307b015dbd17242",
+    "plane_search_txt_document_delete": "f6bd9d256e75cd33fe3694c707e82bde9606dbf16badae182416d7e0f5e36001",
+    "plane_search_txt_document_insert": "edbb1bd9f73237506fff084ac4c20cb1a39d4b47cdb2a0913c91da0fc74b8ae7",
+    "plane_search_txt_document_old_id": "5d1df615a22d434cebac7b2106985e84f302bbafc6d8ad020a4966b3b7e26175",
+    "plane_search_txt_document_update": "5ac775180b3d360dd08164e2ab90c1a827f7bf4399885ba357c1484bceb10410",
+    "plane_search_txt_issue_delete": "cf318c1d7bbfb86b2ba5d67f75bc47ccc30e617862c62430ec6504be382fe21d",
+    "plane_search_txt_issue_insert": "0ef0848ae792aa9cc259fc3f8ba3996d5137d13030d5d9957e86828c12d53d40",
+    "plane_search_txt_issue_old_id": "e806df0b4c12477f6f0e42c53e4692fe5a5dda3cc72a06ede940827eb2fb2856",
+    "plane_search_txt_issue_update": "60789bc21b29bbc51a27c15c734980ac9716f3e9bb97251ba8c02d60afa6d789",
+    "plane_search_txt_shared_delete": "a428aaab72589eaa198933eff90221b898a4ef11c36cbc5ed7b9899fc541dbd3",
+    "plane_search_txt_shared_insert": "4e59cff62b31c71b9bbaa14da8ba1f26e4c3924adaedefec47368340e4aabd11",
+    "plane_search_txt_shared_old_id": "f83cf2b4f7a1f0250855572e7078636f49325871eb47d47e380cb1b987971ee0",
+    "plane_search_txt_shared_update": "71089c7868d71bccdb5f32ece519812d84c1ea0ee314f604cb612b03d404c71c",
+    "plane_search_txt_wiki_delete": "289ea4581b8c059e9a8a5db69b217fab76630ae70cb66560d5964d92edf9a039",
+    "plane_search_txt_wiki_insert": "d6cd1f0cf7e062a02564d64c4bf1275925cf43a8f13a57319a05a541e19c03ea",
+    "plane_search_txt_wiki_old_id": "ca96f0e11b08efebe9b998aa35aef8482eb004c3cc9cc0d8f2cdac453eb93ba2",
+    "plane_search_txt_wiki_update": "549b64bdd7c7648accec91909163dc6edbde095f781aa21074a67750a39847bb"
+  }
+}

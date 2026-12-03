@@ -5,6 +5,8 @@
  */
 
 import { useState } from "react";
+import { useTranslation } from "@plane/i18n";
+import { ja } from "react-day-picker/locale/ja";
 import { format } from "date-fns";
 import { Calendar } from "@makeplane/propel/components/calendar";
 import type { DateSelectCommonProps } from "./date-select-shell";
@@ -24,10 +26,12 @@ export type DateSelectProps = DateSelectCommonProps & {
  * `formatToken` — this block owns only the picker.
  */
 export function DateSelect(props: DateSelectProps) {
+  const { currentLocale } = useTranslation();
+  const locale = currentLocale === "ja" ? ja : undefined;
   const {
     value,
     onChange,
-    formatToken = DEFAULT_DATE_FORMAT_TOKEN,
+    formatToken = locale ? "yyyy/MM/dd" : DEFAULT_DATE_FORMAT_TOKEN,
     minDate,
     maxDate,
     weekStartsOn,
@@ -39,7 +43,7 @@ export function DateSelect(props: DateSelectProps) {
   // states
   const [isOpen, setIsOpen] = useState(props.defaultOpen ?? false);
   // derived values
-  const formatted = value ? format(value, formatToken) : "";
+  const formatted = value ? format(value, formatToken, { locale }) : "";
   const disabledMatchers = buildDisabledMatchers(minDate, maxDate);
 
   const handleOpenChange = (open: boolean) => {
@@ -62,6 +66,7 @@ export function DateSelect(props: DateSelectProps) {
       }}
     >
       <Calendar
+        locale={locale}
         mode="single"
         selected={value ?? undefined}
         defaultMonth={value ?? defaultMonth}

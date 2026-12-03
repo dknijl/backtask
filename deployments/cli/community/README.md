@@ -118,6 +118,10 @@ The script also accepts the action as an argument, so you can skip the menu: `./
 
 #### Docker Swarm
 
+Use the matching release’s `swarm.sh` on a Swarm manager and run `./swarm.sh deploy`. A fresh installer-generated `plane-app/plane.env` selects Laravel and generates separate persistent keys. Keep the existing `plane.env` and stack name on upgrades. A previous Django/Celery installation retains its drivers until an operator selects Laravel and sets positive `LARAVEL_REPLICAS`, `LARAVEL_AUTH_MAIL_WORKER_REPLICAS` and `LARAVEL_SCHEDULER_REPLICAS` for the selected roles. Use HTTPS and `SESSION_SECURE_COOKIE=true` on production domains.
+
+The manager starts the bundled database when present, runs a single Laravel migration task, then waits for the private HTTP service and selected workers before updating public services. It tracks tasks across nodes. A failed migration returns nonzero and keeps the current ingress deployment. Inspect `docker service ps <stack>_laravel-migrator` and `docker service logs <stack>_laravel-migrator`, fix the database or image configuration, then rerun `deploy`. A Swarm config named `<stack>_laravel_rollout_lock` serializes installers. If the manager process was killed, confirm there is no active installer or migration task before removing that stale config. `PLANE_SWARM_TIMEOUT` controls the readiness timeout in seconds. Swarm's host-mode port publication requires the configured ports to be available on the nodes hosting the proxy.
+
 ```bash
 Select an Action you want to perform:
    1) Deploy Stack

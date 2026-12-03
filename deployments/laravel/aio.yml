@@ -1,0 +1,43 @@
+services:
+  plane:
+    image: ${PLANE_NATIVE_IMAGE:-plane-native:local}
+    environment:
+      APP_ENV: production
+      APP_KEY: ${APP_KEY:?Set an application key}
+      APP_URL: ${APP_URL:-http://127.0.0.1:8000}
+      SECRET_KEY: ${SECRET_KEY:-}
+      DB_CONNECTION: pgsql
+      DB_URL: ${DATABASE_URL:?Set DATABASE_URL for the external PostgreSQL database}
+      PLANE_ADOPT_DATABASE: ${PLANE_ADOPT_DATABASE:-false}
+      PLANE_CONNECTIONS_PER_IP: ${PLANE_CONNECTIONS_PER_IP:-128}
+      PLANE_WORKER_DRAIN_SECONDS: 50
+      PLANE_ASSET_DISK: ${PLANE_ASSET_DISK:-local}
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-}
+      AWS_SESSION_TOKEN: ${AWS_SESSION_TOKEN:-}
+      AWS_REGION: ${AWS_REGION:-us-east-1}
+      AWS_S3_BUCKET_NAME: ${AWS_S3_BUCKET_NAME:-}
+      AWS_S3_ENDPOINT_URL: ${AWS_S3_ENDPOINT_URL:-}
+      SKIP_ENV_VAR: ${SKIP_ENV_VAR:-1}
+      EMAIL_HOST: ${EMAIL_HOST:-}
+      EMAIL_PORT: ${EMAIL_PORT:-587}
+      EMAIL_FROM: ${EMAIL_FROM:-}
+      EMAIL_USE_TLS: ${EMAIL_USE_TLS:-1}
+      EMAIL_USE_SSL: ${EMAIL_USE_SSL:-0}
+      EMAIL_HOST_USER: ${EMAIL_HOST_USER:-}
+      EMAIL_HOST_PASSWORD: ${EMAIL_HOST_PASSWORD:-}
+    command: ["plane-native-aio"]
+    stop_grace_period: 65s
+    ports:
+      - "${PLANE_BIND_ADDRESS:-127.0.0.1}:${PLANE_PORT:-8000}:8080"
+    volumes:
+      - assets:/var/www/plane/storage/framework/plane/assets
+    restart: unless-stopped
+
+volumes:
+  assets:
+
+networks:
+  default:
+    name: ${PLANE_AIO_NETWORK:-${COMPOSE_PROJECT_NAME}_default}
+    external: ${PLANE_AIO_EXTERNAL_NETWORK:-false}

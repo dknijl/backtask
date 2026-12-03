@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+# Keep ingress closed until migration completes. Forward signals even during first start.
+php artisan migrate --force --seed &
+migration=$!
+trap 'kill -TERM "$migration" 2>/dev/null || :; wait "$migration" || :; exit 143' INT TERM
+wait "$migration"
+trap - INT TERM
+exec php artisan serve --host=0.0.0.0 --port=8080 --no-reload

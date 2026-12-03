@@ -63,6 +63,30 @@
     }
   },
   "formatting_toolbar": {
-    "label": "Formatting"
+    "label": "Formatting",
+    "paragraph": "Paragraph",
+    "heading": "Heading",
+    "bold": "Bold",
+    "italic": "Italic",
+    "underline": "Underline",
+    "strike": "Strikethrough",
+    "code": "Inline code",
+    "bulletList": "Bullet list",
+    "orderedList": "Numbered list",
+    "taskList": "Checklist",
+    "blockquote": "Quote",
+    "codeBlock": "Code block",
+    "horizontalRule": "Divider",
+    "table": "Table",
+    "image": "Image",
+    "link": "Link",
+    "portrait": "Portrait",
+    "landscape": "Landscape",
+    "pageSize": "Paper size",
+    "orientation": "Orientation",
+    "calloutComponent": "Callout",
+    "emoji": "Emoji",
+    "full_width": "Full width",
+    "sticky_toolbar": "Sticky toolbar"
   }
 }

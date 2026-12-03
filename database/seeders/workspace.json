@@ -1,0 +1,879 @@
+{
+  "users": {
+    "defaults": {},
+    "rows": [
+      {
+        "id": "@users.1",
+        "email": "@bot_email",
+        "token": "@bot_token",
+        "avatar": "",
+        "is_bot": true,
+        "bot_type": "WORKSPACE_SEED",
+        "is_staff": false,
+        "password": "@bot_password",
+        "username": "@bot_username",
+        "is_active": true,
+        "last_name": "",
+        "first_name": "Plane",
+        "is_managed": false,
+        "date_joined": "@now",
+        "last_active": "@now",
+        "display_name": "Plane",
+        "is_superuser": false,
+        "last_location": "",
+        "last_login_ip": "",
+        "user_timezone": "UTC",
+        "is_email_valid": false,
+        "last_logout_ip": "",
+        "created_location": "",
+        "is_email_verified": false,
+        "last_login_medium": "email",
+        "last_login_uagent": "",
+        "is_password_autoset": true,
+        "is_password_expired": false,
+        "is_password_reset_required": false
+      }
+    ]
+  },
+  "workspace_members": {
+    "defaults": {},
+    "rows": [
+      {
+        "id": "@workspace_members.1",
+        "role": 20,
+        "tips": {},
+        "is_active": true,
+        "member_id": "@users.1",
+        "view_props": {
+          "filters": {
+            "state": null,
+            "labels": null,
+            "priority": null,
+            "assignees": null,
+            "created_by": null,
+            "start_date": null,
+            "subscriber": null,
+            "state_group": null,
+            "target_date": null
+          },
+          "display_filters": {
+            "type": null,
+            "layout": "list",
+            "group_by": null,
+            "order_by": "-created_at",
+            "sub_issue": true,
+            "show_empty_groups": true,
+            "calendar_date_range": ""
+          },
+          "display_properties": {
+            "key": true,
+            "link": true,
+            "state": true,
+            "labels": true,
+            "assignee": true,
+            "due_date": true,
+            "estimate": true,
+            "priority": true,
+            "created_on": true,
+            "start_date": true,
+            "updated_on": true,
+            "sub_issue_count": true,
+            "attachment_count": true
+          }
+        },
+        "issue_props": {
+          "created": true,
+          "assigned": true,
+          "all_issues": true,
+          "subscribed": true
+        },
+        "company_role": "",
+        "workspace_id": "@workspace",
+        "default_props": {
+          "filters": {
+            "state": null,
+            "labels": null,
+            "priority": null,
+            "assignees": null,
+            "created_by": null,
+            "start_date": null,
+            "subscriber": null,
+            "state_group": null,
+            "target_date": null
+          },
+          "display_filters": {
+            "type": null,
+            "layout": "list",
+            "group_by": null,
+            "order_by": "-created_at",
+            "sub_issue": true,
+            "show_empty_groups": true,
+            "calendar_date_range": ""
+          },
+          "display_properties": {
+            "key": true,
+            "link": true,
+            "state": true,
+            "labels": true,
+            "assignee": true,
+            "due_date": true,
+            "estimate": true,
+            "priority": true,
+            "created_on": true,
+            "start_date": true,
+            "updated_on": true,
+            "sub_issue_count": true,
+            "attachment_count": true
+          }
+        },
+        "explored_features": {},
+        "getting_started_checklist": {}
+      }
+    ]
+  },
+  "projects": {
+    "defaults": {},
+    "rows": [
+      {
+        "id": "@projects.1",
+        "name": "@project_name",
+        "network": 2,
+        "close_in": 0,
+        "timezone": "@project_timezone",
+        "page_view": true,
+        "archive_in": 0,
+        "cycle_view": true,
+        "identifier": "@project_identifier",
+        "logo_props": {
+          "emoji": {
+            "url": "https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f447.png",
+            "value": "128071"
+          },
+          "in_use": "emoji"
+        },
+        "cover_image": "https://images.unsplash.com/photo-1691230995681-480d86cbc135?auto=format&fit=crop&q=80&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&w=870&q=80",
+        "description": "Welcome to the Plane Demo Project! This project throws you into the driver’s seat of Plane, work management software. Through curated work items, you’ll uncover key features, pick up best practices, and see how Plane can streamline your team’s workflow. Whether you’re a startup hungry to scale or an enterprise sharpening efficiency, this demo is your launchpad to mastering Plane. Jump in and see what it can do!",
+        "intake_view": false,
+        "module_view": true,
+        "workspace_id": "@workspace",
+        "created_by_id": "@users.1",
+        "issue_views_view": true,
+        "is_issue_type_enabled": false,
+        "guest_view_all_features": false,
+        "is_time_tracking_enabled": false,
+        "issue_list_panel_enabled": false
+      }
+    ]
+  },
+  "project_members": {
+    "defaults": {},
+    "rows": [
+      {
+        "id": "@project_members.1",
+        "role": 20,
+        "is_active": true,
+        "member_id": "@member",
+        "project_id": "@projects.1",
+        "sort_order": 65535,
+        "view_props": {
+          "filters": {
+            "state": null,
+            "labels": null,
+            "priority": null,
+            "assignees": null,
+            "created_by": null,
+            "start_date": null,
+            "subscriber": null,
+            "state_group": null,
+            "target_date": null
+          },
+          "display_filters": {
+            "type": null,
+            "layout": "list",
+            "group_by": null,
+            "order_by": "-created_at",
+            "sub_issue": true,
+            "show_empty_groups": true,
+            "calendar_date_range": ""
+          }
+        },
+        "preferences": {
+          "pages": {
+            "block_display": true
+          },
+          "navigation": {
+            "default_tab": "work_items",
+            "hide_in_more_menu": []
+          }
+        },
+        "workspace_id": "@workspace",
+        "created_by_id": "@users.1",
+        "default_props": {
+          "filters": {
+            "state": null,
+            "labels": null,
+            "priority": null,
+            "assignees": null,
+            "created_by": null,
+            "start_date": null,
+            "subscriber": null,
+            "state_group": null,
+            "target_date": null
+          },
+          "display_filters": {
+            "type": null,
+            "layout": "list",
+            "group_by": null,
+            "order_by": "-created_at",
+            "sub_issue": true,
+            "show_empty_groups": true,
+            "calendar_date_range": ""
+          }
+        }
+      }
+    ]
+  },
+  "project_user_properties": {
+    "defaults": {},
+    "rows": [
+      {
+        "id": "@project_user_properties.1",
+        "filters": {
+          "state": null,
+          "labels": null,
+          "priority": null,
+          "assignees": null,
+          "created_by": null,
+          "start_date": null,
+          "subscriber": null,
+          "state_group": null,
+          "target_date": null
+        },
+        "user_id": "@member",
+        "project_id": "@projects.1",
+        "sort_order": 65535,
+        "preferences": {
+          "pages": {
+            "block_display": true
+          },
+          "navigation": {
+            "default_tab": "work_items",
+            "hide_in_more_menu": []
+          }
+        },
+        "rich_filters": {},
+        "workspace_id": "@workspace",
+        "created_by_id": "@users.1",
+        "display_filters": {
+          "layout": "list",
+          "calendar": {
+            "layout": "month",
+            "show_weekends": false
+          },
+          "group_by": "state",
+          "order_by": "sort_order",
+          "sub_issue": true,
+          "sub_group_by": null,
+          "show_empty_groups": true
+        },
+        "display_properties": {
+          "key": true,
+          "link": true,
+          "cycle": false,
+          "state": true,
+          "labels": false,
+          "modules": false,
+          "assignee": true,
+          "due_date": false,
+          "estimate": true,
+          "priority": true,
+          "created_on": true,
+          "issue_type": true,
+          "start_date": false,
+          "updated_on": true,
+          "customer_count": true,
+          "sub_issue_count": false,
+          "attachment_count": false,
+          "customer_request_count": true
+        }
+      }
+    ]
+  },
+  "states": {
+    "defaults": {
+      "slug": "",
+      "is_triage": false,
+      "project_id": "@projects.1",
+      "description": "",
+      "workspace_id": "@workspace",
+      "created_by_id": "@users.1"
+    },
+    "rows": [
+      {
+        "id": "@states.1",
+        "name": "未対応",
+        "color": "#A3A3A3",
+        "group": "backlog",
+        "default": true,
+        "sequence": 15000
+      },
+      {
+        "id": "@states.2",
+        "name": "未着手",
+        "color": "#3A3A3A",
+        "group": "unstarted",
+        "default": false,
+        "sequence": 30000
+      },
+      {
+        "id": "@states.3",
+        "name": "進行中",
+        "color": "#F59E0B",
+        "group": "started",
+        "default": false,
+        "sequence": 45000
+      },
+      {
+        "id": "@states.4",
+        "name": "完了",
+        "color": "#16A34A",
+        "group": "completed",
+        "default": false,
+        "sequence": 60000
+      },
+      {
+        "id": "@states.5",
+        "name": "中止",
+        "color": "#EF4444",
+        "group": "cancelled",
+        "default": false,
+        "sequence": 75000
+      }
+    ]
+  },
+  "labels": {
+    "defaults": {
+      "project_id": "@projects.1",
+      "description": "",
+      "workspace_id": "@workspace",
+      "created_by_id": "@users.1"
+    },
+    "rows": [
+      {
+        "id": "@labels.1",
+        "name": "admin",
+        "color": "#0693e3",
+        "sort_order": 85535
+      },
+      {
+        "id": "@labels.2",
+        "name": "concepts",
+        "color": "#9900ef",
+        "sort_order": 95535
+      }
+    ]
+  },
+  "cycles": {
+    "defaults": {
+      "version": 1,
+      "timezone": "UTC",
+      "logo_props": {},
+      "project_id": "@projects.1",
+      "view_props": {},
+      "description": "",
+      "owned_by_id": "@users.1",
+      "workspace_id": "@workspace",
+      "created_by_id": "@users.1",
+      "progress_snapshot": {}
+    },
+    "rows": [
+      {
+        "id": "@cycles.1",
+        "name": "Cycle 1: Getting Started with Plane",
+        "end_date": "@day+14",
+        "sort_order": 1,
+        "start_date": "@day+0"
+      },
+      {
+        "id": "@cycles.2",
+        "name": "Cycle 2: Collaboration & Customization",
+        "end_date": "@day+29",
+        "sort_order": -9999,
+        "start_date": "@day+15"
+      }
+    ]
+  },
+  "modules": {
+    "defaults": {
+      "logo_props": {},
+      "project_id": "@projects.1",
+      "view_props": {},
+      "workspace_id": "@workspace",
+      "created_by_id": "@users.1"
+    },
+    "rows": [
+      {
+        "id": "@modules.1",
+        "name": "Core Workflow (System)",
+        "status": "planned",
+        "sort_order": 1,
+        "start_date": "@day+0",
+        "description": "Manage, visualize, and track your work items across views.",
+        "target_date": "@day+14"
+      },
+      {
+        "id": "@modules.2",
+        "name": "Onboarding Flow (Feature)",
+        "status": "backlog",
+        "sort_order": -9999,
+        "start_date": "@day+2",
+        "description": "Everything about getting started - creating a project, inviting teammates.",
+        "target_date": "@day+16"
+      },
+      {
+        "id": "@modules.3",
+        "name": "Workspace Setup (Area)",
+        "status": "in-progress",
+        "sort_order": -19999,
+        "start_date": "@day+4",
+        "description": "The personalization layer - settings, labels, automations.",
+        "target_date": "@day+18"
+      }
+    ]
+  },
+  "issues": {
+    "defaults": {
+      "is_draft": false,
+      "project_id": "@projects.1",
+      "workspace_id": "@workspace",
+      "created_by_id": "@users.1",
+      "description_json": {}
+    },
+    "rows": [
+      {
+        "id": "@issues.1",
+        "name": "Welcome to Plane 👋",
+        "priority": "urgent",
+        "state_id": "@states.4",
+        "sort_order": 1000,
+        "sequence_id": 1,
+        "completed_at": "@now",
+        "description_html": "<p class=\"editor-paragraph-block\">Hey there! This demo project is your playground to get hands-on with Plane. We've set this up so you can click around and see how everything works without worrying about breaking anything.</p><p class=\"editor-paragraph-block\">Each work item is designed to make you familiar with the basics of using Plane. Just follow along card by card at your own pace.</p><p class=\"editor-paragraph-block\">First thing to try</p><ol class=\"list-decimal pl-7 space-y-(--list-spacing-y) tight\" data-tight=\"true\"><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Look in the <strong>Properties</strong> section below where it says <strong>State: Todo</strong>.</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Click on it and change it to <strong>Done</strong> from the dropdown. Alternatively, you can drag and drop the card to the Done column.</p></li></ol>",
+        "description_stripped": "Hey there! This demo project is your playground to get hands-on with Plane. We've set this up so you can click around and see how everything works without worrying about breaking anything.Each work item is designed to make you familiar with the basics of using Plane. Just follow along card by card at your own pace.First thing to tryLook in the Properties section below where it says State: Todo.Click on it and change it to Done from the dropdown. Alternatively, you can drag and drop the card to the Done column."
+      },
+      {
+        "id": "@issues.2",
+        "name": "1. Create Projects 🎯",
+        "priority": "high",
+        "state_id": "@states.2",
+        "sort_order": 2000,
+        "sequence_id": 2,
+        "description_html": "<p class=\"editor-paragraph-block\"><br>A Project in Plane is where all your work comes together. Think of it as a base that organizes your work items and everything else your team needs to get things done.</p><div data-emoji-unicode=\"128204\" data-emoji-url=\"https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f4cc.png\" data-logo-in-use=\"emoji\" data-background=\"light-blue\" data-block-type=\"callout-component\"><p class=\"editor-paragraph-block\"><strong>Note: </strong>This tutorial is already set up as a Project, and these cards you're reading are work items within it!</p><p class=\"editor-paragraph-block\">We're showing you how to create a new project just so you'll know exactly what to do when you're ready to start your own real one.</p></div><ol class=\"list-decimal pl-7 space-y-(--list-spacing-y) tight\" data-tight=\"true\"><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Look over at the left sidebar and find where it says <strong>Projects.</strong></p><image-component src=\"https://media.docs.plane.so/seed_assets/21.png\" width=\"395px\" height=\"362px\" id=\"7cb0d276-8686-4c8e-9f00-06a18140964d\" aspectratio=\"1.0900243309002433\"></image-component></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Hover your mouse there and you'll see a little <strong>+</strong> icon pop up - go ahead and click it!</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">A modal opens where you can give your project a name and other details.</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Notice the Access type<strong> </strong>options? <strong>Public</strong> means anyone (except Guest users) can see and join it, while <strong>Private</strong> keeps it just for those you invite.</p><div data-icon-color=\"#6d7b8a\" data-icon-name=\"Info\" data-emoji-unicode=\"128161\" data-emoji-url=\"https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f4a1.png\" data-logo-in-use=\"emoji\" data-background=\"green\" data-block-type=\"callout-component\"><p class=\"editor-paragraph-block\"><strong>Tip:</strong> You can also quickly create a new project by using the keyboard shortcut <strong>P</strong> from anywhere in Plane!</p></div></li></ol>",
+        "description_stripped": "A Project in Plane is where all your work comes together. Think of it as a base that organizes your work items and everything else your team needs to get things done.Note: This tutorial is already set up as a Project, and these cards you're reading are work items within it!We're showing you how to create a new project just so you'll know exactly what to do when you're ready to start your own real one.Look over at the left sidebar and find where it says Projects.Hover your mouse there and you'll see a little + icon pop up - go ahead and click it!A modal opens where you can give your project a name and other details.Notice the Access type options? Public means anyone (except Guest users) can see and join it, while Private keeps it just for those you invite.Tip: You can also quickly create a new project by using the keyboard shortcut P from anywhere in Plane!"
+      },
+      {
+        "id": "@issues.3",
+        "name": "2. Invite your team 🤜🤛",
+        "priority": "high",
+        "state_id": "@states.1",
+        "sort_order": 3000,
+        "sequence_id": 3,
+        "description_html": "<p class=\"editor-paragraph-block\">Let's get your teammates on board!</p><p class=\"editor-paragraph-block\">First, you'll need to invite them to your workspace before they can join specific projects:</p><ol class=\"list-decimal pl-7 space-y-(--list-spacing-y) tight\" data-tight=\"true\"><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Click on your workspace name in the top-left corner, then select <strong>Settings</strong> from the dropdown.<br></p><image-component src=\"https://media.docs.plane.so/seed_assets/31.png\" width=\"395px\" height=\"367px\" id=\"26b0f613-b9d8-48b8-a10d-1a75501f19e0\" aspectratio=\"1.074766355140187\"></image-component></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Head over to the <strong>Members</strong> tab - this is your user management hub. Click <strong>Add member</strong> on the top right.<br></p><image-component src=\"https://media.docs.plane.so/seed_assets/32.png\" width=\"1144.380859375px\" height=\"206.3244316692872px\" id=\"7c64e9b0-4f6d-4958-917d-f77119cd48bd\" aspectratio=\"5.546511627906977\"></image-component></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Enter your teammate's email address. Select a role for them (Admin, Member or Guest) that determines what they can do in the workspace.</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Your team member will get an email invite. Once they've joined your workspace, you can add them to specific projects.</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">To do this, go to your project's <strong>Settings</strong> page.</p><image-component src=\"https://media.docs.plane.so/seed_assets/33.png\" width=\"1119.380859375px\" height=\"329.9601265352615px\" id=\"3029c693-19fc-458e-9f5c-fdf3511dd2b6\" aspectratio=\"3.39247311827957\"></image-component></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Find the <strong>Members</strong> section, select your teammate, and assign them a project role - this controls what they can do within just this project.</p></li></ol><p class=\"editor-paragraph-block\"><br>That's it!</p><div class=\"py-4 border-strong-1\" data-type=\"horizontalRule\"><div></div></div><p class=\"editor-paragraph-block\">To learn more about user management, see <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" class=\"text-custom-primary-300 underline underline-offset-[3px] hover:text-custom-primary-500 transition-colors cursor-pointer\" href=\"https://docs.plane.so/core-concepts/workspaces/members\">Manage users and roles</a>.</p>",
+        "description_stripped": "Let's get your teammates on board!First, you'll need to invite them to your workspace before they can join specific projects:Click on your workspace name in the top-left corner, then select Settings from the dropdown.Head over to the Members tab - this is your user management hub. Click Add member on the top right.Enter your teammate's email address. Select a role for them (Admin, Member or Guest) that determines what they can do in the workspace.Your team member will get an email invite. Once they've joined your workspace, you can add them to specific projects.To do this, go to your project's Settings page.Find the Members section, select your teammate, and assign them a project role - this controls what they can do within just this project.That's it!To learn more about user management, see Manage users and roles."
+      },
+      {
+        "id": "@issues.4",
+        "name": "3. Create and assign Work Items ✏️",
+        "priority": "high",
+        "state_id": "@states.3",
+        "sort_order": 4000,
+        "sequence_id": 4,
+        "description_html": "<p class=\"editor-paragraph-block\">A work item is the fundamental building block of your project. Think of these as the actionable tasks that move your project forward.</p><p class=\"editor-paragraph-block\">Ready to add something to your project's to-do list? Here's how:</p><ol class=\"list-decimal pl-7 space-y-(--list-spacing-y) tight\" data-tight=\"true\"><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Click the <strong>Add work item</strong> button in the top-right corner of the Work Items page.</p><image-component src=\"https://media.docs.plane.so/seed_assets/41.png\" width=\"1085.380859375px\" height=\"482.53758375605696px\" id=\"ba055bc3-4162-4750-9ad4-9434fc0e7121\" aspectratio=\"2.249318801089918\"></image-component></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Give your task a clear title and add any details in the description.</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Set up the essentials:</p><ul class=\"list-disc pl-7 space-y-(--list-spacing-y) tight\" data-tight=\"true\"><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Assign it to a team member (or yourself!)</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Choose a priority level</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Add start and due dates if there's a timeline</p></li></ul></li></ol><div data-emoji-unicode=\"128161\" data-emoji-url=\"https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f4a1.png\" data-logo-in-use=\"emoji\" data-background=\"green\" data-block-type=\"callout-component\"><p class=\"editor-paragraph-block\"><strong>Tip:</strong> Save time by using the keyboard shortcut <strong>C</strong> from anywhere in your project to quickly create a new work item!</p></div><div class=\"py-4 border-strong-1\" data-type=\"horizontalRule\"><div></div></div><p class=\"editor-paragraph-block\">Want to dive deeper into all the things you can do with work items? Check out our <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" class=\"text-custom-primary-300 underline underline-offset-[3px] hover:text-custom-primary-500 transition-colors cursor-pointer\" href=\"https://docs.plane.so/core-concepts/issues/overview\">documentation</a>.</p>",
+        "description_stripped": "A work item is the fundamental building block of your project. Think of these as the actionable tasks that move your project forward.Ready to add something to your project's to-do list? Here's how:Click the Add work item button in the top-right corner of the Work Items page.Give your task a clear title and add any details in the description.Set up the essentials:Assign it to a team member (or yourself!)Choose a priority levelAdd start and due dates if there's a timelineTip: Save time by using the keyboard shortcut C from anywhere in your project to quickly create a new work item!Want to dive deeper into all the things you can do with work items? Check out our documentation."
+      },
+      {
+        "id": "@issues.5",
+        "name": "4. Visualize your work 🔮",
+        "priority": "none",
+        "state_id": "@states.3",
+        "sort_order": 14000,
+        "sequence_id": 5,
+        "description_html": "<p class=\"editor-paragraph-block\">Plane offers multiple ways to look at your work items depending on what you need to see. Let's explore how to change views and customize them!</p><image-component src=\"https://media.docs.plane.so/seed_assets/51.png\" aspectratio=\"4.489130434782608\"></image-component><h2 class=\"editor-heading-block\">Switch between layouts</h2><ol class=\"list-decimal pl-7 space-y-(--list-spacing-y) tight\" data-tight=\"true\"><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Look at the top toolbar in your project. You'll see several layout icons.</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Click any of these icons to instantly switch between layouts.</p></li></ol><div data-emoji-unicode=\"128161\" data-emoji-url=\"https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f4a1.png\" data-logo-in-use=\"emoji\" data-background=\"green\" data-block-type=\"callout-component\"><p class=\"editor-paragraph-block\"><strong>Tip:</strong> Different layouts work best for different needs. Try Board view for tracking progress, Calendar for deadline management, and Gantt for timeline planning! See <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" class=\"text-custom-primary-300 underline underline-offset-[3px] hover:text-custom-primary-500 transition-colors cursor-pointer\" href=\"https://docs.plane.so/core-concepts/issues/layouts\"><strong>Layouts</strong></a> for more info.</p></div><h2 class=\"editor-heading-block\">Filter and display options</h2><p class=\"editor-paragraph-block\">Need to focus on specific work?</p><ol class=\"list-decimal pl-7 space-y-(--list-spacing-y) tight\" data-tight=\"true\"><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Click the <strong>Filters</strong> dropdown in the toolbar. Select criteria and choose which items to show.</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Click the <strong>Display</strong> dropdown to tailor how the information appears in your layout</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Created the perfect setup? Save it for later by clicking the the <strong>Save View</strong> button.</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Access saved views anytime from the <strong>Views</strong> section in your sidebar.</p></li></ol>",
+        "description_stripped": "Plane offers multiple ways to look at your work items depending on what you need to see. Let's explore how to change views and customize them!Switch between layoutsLook at the top toolbar in your project. You'll see several layout icons.Click any of these icons to instantly switch between layouts.Tip: Different layouts work best for different needs. Try Board view for tracking progress, Calendar for deadline management, and Gantt for timeline planning! See Layouts for more info.Filter and display optionsNeed to focus on specific work?Click the Filters dropdown in the toolbar. Select criteria and choose which items to show.Click the Display dropdown to tailor how the information appears in your layoutCreated the perfect setup? Save it for later by clicking the the Save View button.Access saved views anytime from the Views section in your sidebar."
+      },
+      {
+        "id": "@issues.6",
+        "name": "5. Use Cycles to time box tasks 🗓️",
+        "priority": "low",
+        "state_id": "@states.1",
+        "sort_order": 13000,
+        "sequence_id": 6,
+        "description_html": "<p class=\"editor-paragraph-block\">A Cycle in Plane is like a sprint - a dedicated timeframe where your team focuses on completing specific work items. It helps you break down your project into manageable chunks with clear start and end dates so everyone knows what to work on and when it needs to be done.</p><h2 class=\"editor-heading-block\"><strong>Setup Cycles</strong></h2><ol class=\"list-decimal pl-7 space-y-(--list-spacing-y) tight\" data-tight=\"true\"><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Go to the <strong>Cycles</strong> section in your project (you can find it in the left sidebar)</p><image-component src=\"https://media.docs.plane.so/seed_assets/61.png\" width=\"1144.380859375px\" height=\"341.8747850334119px\" id=\"9c3aea94-703a-4d4c-8c39-4201e994711d\" aspectratio=\"3.3473684210526318\"></image-component></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Click the <strong>Add cycle </strong>button in the top-right corner</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Enter details and set the start and end dates for your cycle.</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Click <strong>Create cycle</strong> and you're ready to go!</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Add existing work items to the Cycle or create new ones.</p></li></ol><div data-emoji-unicode=\"128161\" data-emoji-url=\"https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f4a1.png\" data-logo-in-use=\"emoji\" data-background=\"green\" data-block-type=\"callout-component\"><p class=\"editor-paragraph-block\"><strong>Tip:</strong> To create a new Cycle quickly, just press <code class=\"rounded bg-layer-1 px-[6px] py-[1.5px] font-mono font-medium text-orange-500 border-[0.5px] border-subtle-1\" spellcheck=\"false\">Q</code> from anywhere in your project!</p></div><div class=\"py-4 border-strong-1\" data-type=\"horizontalRule\"><div></div></div><p class=\"editor-paragraph-block\">Want to learn more?</p><ul class=\"list-disc pl-7 space-y-(--list-spacing-y) tight\" data-tight=\"true\"><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Starting and stopping cycles</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Transferring work items between cycles</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Tracking progress with charts</p></li></ul><p class=\"editor-paragraph-block\">Check out our <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" class=\"text-custom-primary-300 underline underline-offset-[3px] hover:text-custom-primary-500 transition-colors cursor-pointer\" href=\"https://docs.plane.so/core-concepts/cycles\">detailed documentation</a> for everything you need to know!</p>",
+        "description_stripped": "A Cycle in Plane is like a sprint - a dedicated timeframe where your team focuses on completing specific work items. It helps you break down your project into manageable chunks with clear start and end dates so everyone knows what to work on and when it needs to be done.Setup CyclesGo to the Cycles section in your project (you can find it in the left sidebar)Click the Add cycle button in the top-right cornerEnter details and set the start and end dates for your cycle.Click Create cycle and you're ready to go!Add existing work items to the Cycle or create new ones.Tip: To create a new Cycle quickly, just press Q from anywhere in your project!Want to learn more?Starting and stopping cyclesTransferring work items between cyclesTracking progress with chartsCheck out our detailed documentation for everything you need to know!"
+      },
+      {
+        "id": "@issues.7",
+        "name": "6. Customize your settings ⚙️",
+        "priority": "none",
+        "state_id": "@states.1",
+        "sort_order": 23000,
+        "sequence_id": 7,
+        "description_html": "<p class=\"editor-paragraph-block\">Now that you're getting familiar with Plane, let's explore how you can customize settings to make it work just right for you and your team!</p><h2 class=\"editor-heading-block\">Workspace settings</h2><p class=\"editor-paragraph-block\">Remember those workspace settings we mentioned when inviting team members? There's a lot more you can do there:</p><ul class=\"list-disc pl-7 space-y-(--list-spacing-y) tight\" data-tight=\"true\"><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Invite and manage workspace members</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Upgrade plans and manage billing</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Import data from other tools</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Export your data</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Manage integrations</p></li></ul><h2 class=\"editor-heading-block\">Project Settings</h2><p class=\"editor-paragraph-block\">Each project has its own settings where you can:</p><ul class=\"list-disc pl-7 space-y-(--list-spacing-y) tight\" data-tight=\"true\"><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Change project details and visibility</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Invite specific members to just this project</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Customize your workflow States (like adding a \"Testing\" state)</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Create and organize Labels</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Enable or disable features you need (or don't need)</p></li></ul><h2 class=\"editor-heading-block\">Your Profile Settings</h2><p class=\"editor-paragraph-block\">You can also customize your own personal experience! Click on your profile icon in the top-right corner to find:</p><ul class=\"list-disc pl-7 space-y-(--list-spacing-y) tight\" data-tight=\"true\"><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Profile settings (update your name, photo, etc.)</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Choose your timezone and preferred language for the interface</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Email notification preferences (what you want to be alerted about)</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Appearance settings (light/dark mode)<br></p></li></ul><p class=\"editor-paragraph-block\">Taking a few minutes to set things up just the way you like will make your everyday Plane experience much smoother!</p><div data-emoji-unicode=\"128278\" data-emoji-url=\"https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f516.png\" data-logo-in-use=\"emoji\" data-background=\"green\" data-block-type=\"callout-component\"><p class=\"editor-paragraph-block\"><strong>Note:</strong> Some settings are only available to workspace or project admins. If you don't see certain options, you might need admin access.</p></div><p class=\"editor-paragraph-block\"></p><div class=\"py-4 border-strong-1\" data-type=\"horizontalRule\"><div></div></div><p class=\"editor-paragraph-block\"></p>",
+        "description_stripped": "Now that you're getting familiar with Plane, let's explore how you can customize settings to make it work just right for you and your team!Workspace settingsRemember those workspace settings we mentioned when inviting team members? There's a lot more you can do there:Invite and manage workspace membersUpgrade plans and manage billingImport data from other toolsExport your dataManage integrationsProject SettingsEach project has its own settings where you can:Change project details and visibilityInvite specific members to just this projectCustomize your workflow States (like adding a \"Testing\" state)Create and organize LabelsEnable or disable features you need (or don't need)Your Profile SettingsYou can also customize your own personal experience! Click on your profile icon in the top-right corner to find:Profile settings (update your name, photo, etc.)Choose your timezone and preferred language for the interfaceEmail notification preferences (what you want to be alerted about)Appearance settings (light/dark mode)Taking a few minutes to set things up just the way you like will make your everyday Plane experience much smoother!Note: Some settings are only available to workspace or project admins. If you don't see certain options, you might need admin access."
+      }
+    ]
+  },
+  "issue_sequences": {
+    "defaults": {
+      "deleted": false,
+      "project_id": "@projects.1",
+      "workspace_id": "@workspace"
+    },
+    "rows": [
+      {
+        "id": "@issue_sequences.1",
+        "issue_id": "@issues.1",
+        "sequence": 1
+      },
+      {
+        "id": "@issue_sequences.2",
+        "issue_id": "@issues.1",
+        "sequence": 1
+      },
+      {
+        "id": "@issue_sequences.3",
+        "issue_id": "@issues.2",
+        "sequence": 2
+      },
+      {
+        "id": "@issue_sequences.4",
+        "issue_id": "@issues.2",
+        "sequence": 1
+      },
+      {
+        "id": "@issue_sequences.5",
+        "issue_id": "@issues.3",
+        "sequence": 3
+      },
+      {
+        "id": "@issue_sequences.6",
+        "issue_id": "@issues.3",
+        "sequence": 1
+      },
+      {
+        "id": "@issue_sequences.7",
+        "issue_id": "@issues.4",
+        "sequence": 4
+      },
+      {
+        "id": "@issue_sequences.8",
+        "issue_id": "@issues.4",
+        "sequence": 1
+      },
+      {
+        "id": "@issue_sequences.9",
+        "issue_id": "@issues.5",
+        "sequence": 5
+      },
+      {
+        "id": "@issue_sequences.10",
+        "issue_id": "@issues.5",
+        "sequence": 1
+      },
+      {
+        "id": "@issue_sequences.11",
+        "issue_id": "@issues.6",
+        "sequence": 6
+      },
+      {
+        "id": "@issue_sequences.12",
+        "issue_id": "@issues.6",
+        "sequence": 1
+      },
+      {
+        "id": "@issue_sequences.13",
+        "issue_id": "@issues.7",
+        "sequence": 7
+      },
+      {
+        "id": "@issue_sequences.14",
+        "issue_id": "@issues.7",
+        "sequence": 1
+      }
+    ]
+  },
+  "issue_activities": {
+    "defaults": {
+      "verb": "created",
+      "epoch": "@epoch",
+      "comment": "created the issue",
+      "actor_id": "@users.1",
+      "project_id": "@projects.1",
+      "attachments": "{}",
+      "workspace_id": "@workspace"
+    },
+    "rows": [
+      {
+        "id": "@issue_activities.1",
+        "issue_id": "@issues.1"
+      },
+      {
+        "id": "@issue_activities.2",
+        "issue_id": "@issues.2"
+      },
+      {
+        "id": "@issue_activities.3",
+        "issue_id": "@issues.3"
+      },
+      {
+        "id": "@issue_activities.4",
+        "issue_id": "@issues.4"
+      },
+      {
+        "id": "@issue_activities.5",
+        "issue_id": "@issues.5"
+      },
+      {
+        "id": "@issue_activities.6",
+        "issue_id": "@issues.6"
+      },
+      {
+        "id": "@issue_activities.7",
+        "issue_id": "@issues.7"
+      }
+    ]
+  },
+  "issue_labels": {
+    "defaults": {
+      "label_id": "@labels.2",
+      "project_id": "@projects.1",
+      "workspace_id": "@workspace"
+    },
+    "rows": [
+      {
+        "id": "@issue_labels.1",
+        "issue_id": "@issues.2"
+      },
+      {
+        "id": "@issue_labels.2",
+        "issue_id": "@issues.4"
+      },
+      {
+        "id": "@issue_labels.3",
+        "issue_id": "@issues.6"
+      }
+    ]
+  },
+  "cycle_issues": {
+    "defaults": {
+      "project_id": "@projects.1",
+      "workspace_id": "@workspace"
+    },
+    "rows": [
+      {
+        "id": "@cycle_issues.1",
+        "cycle_id": "@cycles.1",
+        "issue_id": "@issues.1"
+      },
+      {
+        "id": "@cycle_issues.2",
+        "cycle_id": "@cycles.1",
+        "issue_id": "@issues.2"
+      },
+      {
+        "id": "@cycle_issues.3",
+        "cycle_id": "@cycles.1",
+        "issue_id": "@issues.3"
+      },
+      {
+        "id": "@cycle_issues.4",
+        "cycle_id": "@cycles.1",
+        "issue_id": "@issues.4"
+      },
+      {
+        "id": "@cycle_issues.5",
+        "cycle_id": "@cycles.2",
+        "issue_id": "@issues.5"
+      },
+      {
+        "id": "@cycle_issues.6",
+        "cycle_id": "@cycles.2",
+        "issue_id": "@issues.6"
+      },
+      {
+        "id": "@cycle_issues.7",
+        "cycle_id": "@cycles.2",
+        "issue_id": "@issues.7"
+      }
+    ]
+  },
+  "module_issues": {
+    "defaults": {
+      "project_id": "@projects.1",
+      "workspace_id": "@workspace"
+    },
+    "rows": [
+      {
+        "id": "@module_issues.1",
+        "issue_id": "@issues.1",
+        "module_id": "@modules.1"
+      },
+      {
+        "id": "@module_issues.2",
+        "issue_id": "@issues.2",
+        "module_id": "@modules.1"
+      },
+      {
+        "id": "@module_issues.3",
+        "issue_id": "@issues.3",
+        "module_id": "@modules.1"
+      },
+      {
+        "id": "@module_issues.4",
+        "issue_id": "@issues.3",
+        "module_id": "@modules.2"
+      },
+      {
+        "id": "@module_issues.5",
+        "issue_id": "@issues.4",
+        "module_id": "@modules.1"
+      },
+      {
+        "id": "@module_issues.6",
+        "issue_id": "@issues.4",
+        "module_id": "@modules.2"
+      },
+      {
+        "id": "@module_issues.7",
+        "issue_id": "@issues.5",
+        "module_id": "@modules.2"
+      },
+      {
+        "id": "@module_issues.8",
+        "issue_id": "@issues.6",
+        "module_id": "@modules.2"
+      },
+      {
+        "id": "@module_issues.9",
+        "issue_id": "@issues.6",
+        "module_id": "@modules.3"
+      },
+      {
+        "id": "@module_issues.10",
+        "issue_id": "@issues.7",
+        "module_id": "@modules.2"
+      },
+      {
+        "id": "@module_issues.11",
+        "issue_id": "@issues.7",
+        "module_id": "@modules.3"
+      }
+    ]
+  },
+  "issue_views": {
+    "defaults": {},
+    "rows": [
+      {
+        "id": "@issue_views.1",
+        "name": "Project Urgent Tasks",
+        "query": {},
+        "access": 1,
+        "filters": {},
+        "is_locked": false,
+        "logo_props": {},
+        "project_id": "@projects.1",
+        "sort_order": 75535,
+        "description": "Project Urgent Tasks",
+        "owned_by_id": "@users.1",
+        "rich_filters": {
+          "priority__in": "urgent"
+        },
+        "workspace_id": "@workspace",
+        "created_by_id": "@users.1",
+        "display_filters": {
+          "layout": "list",
+          "calendar": {
+            "layout": "month",
+            "show_weekends": false
+          },
+          "group_by": "state",
+          "order_by": "sort_order",
+          "sub_issue": false,
+          "sub_group_by": null,
+          "show_empty_groups": false
+        },
+        "display_properties": {
+          "key": true,
+          "link": true,
+          "cycle": true,
+          "state": true,
+          "labels": true,
+          "modules": true,
+          "assignee": true,
+          "due_date": true,
+          "estimate": true,
+          "priority": true,
+          "created_on": true,
+          "issue_type": true,
+          "start_date": true,
+          "updated_on": true,
+          "customer_count": true,
+          "sub_issue_count": true,
+          "attachment_count": true,
+          "customer_request_count": true
+        }
+      }
+    ]
+  },
+  "pages": {
+    "defaults": {
+      "color": "",
+      "is_global": false,
+      "is_locked": false,
+      "logo_props": {},
+      "sort_order": 65535,
+      "view_props": {
+        "full_width": false
+      },
+      "owned_by_id": "@users.1",
+      "workspace_id": "@workspace",
+      "created_by_id": "@users.1",
+      "updated_by_id": "@users.1",
+      "description_json": {}
+    },
+    "rows": [
+      {
+        "id": "@pages.1",
+        "name": "Project Design Spec",
+        "access": 0,
+        "description_html": "<p xmlns=\"http://www.w3.org/1999/xhtml\" class=\"editor-paragraph-block\">Welcome to your <strong>Project Pages</strong> — the documentation hub for this specific project.<br />Each project in Plane can have its own Wiki space where you track <strong>plans, specs, updates, and learnings</strong> — all connected to your issues and modules.</p><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"py-4 border-strong-1\" data-type=\"horizontalRule\"><div></div></div><h2 xmlns=\"http://www.w3.org/1999/xhtml\" class=\"editor-heading-block\"><span data-name=\"compass\" data-type=\"emoji\">🧭</span> Project Summary</h2><table xmlns=\"http://www.w3.org/1999/xhtml\"><tbody><tr style=\"\"><th colspan=\"1\" rowspan=\"1\" colwidth=\"150\" background=\"none\" hidecontent=\"false\" class=\"\" style=\"background-color: none;\"><p class=\"editor-paragraph-block\">Field</p></th><th colspan=\"1\" rowspan=\"1\" colwidth=\"666\" background=\"none\" hidecontent=\"false\" class=\"\" style=\"background-color: none;\"><p class=\"editor-paragraph-block\">Details</p></th></tr><tr style=\"\"><td colspan=\"1\" rowspan=\"1\" colwidth=\"150\" hidecontent=\"false\" class=\"\" style=\"\"><p class=\"editor-paragraph-block\"><strong>Project Name</strong></p></td><td colspan=\"1\" rowspan=\"1\" colwidth=\"666\" hidecontent=\"false\" class=\"\" style=\"\"><p class=\"editor-paragraph-block\"><span data-name=\"pencil\" data-type=\"emoji\">✏</span> Add your project name</p></td></tr><tr style=\"\"><td colspan=\"1\" rowspan=\"1\" colwidth=\"150\" hidecontent=\"false\" class=\"\" style=\"\"><p class=\"editor-paragraph-block\"><strong>Owner</strong></p></td><td colspan=\"1\" rowspan=\"1\" colwidth=\"666\" hidecontent=\"false\" class=\"\" style=\"\"><p class=\"editor-paragraph-block\">Add project owner(s)</p></td></tr><tr style=\"\"><td colspan=\"1\" rowspan=\"1\" colwidth=\"150\" hidecontent=\"false\" class=\"\" style=\"\"><p class=\"editor-paragraph-block\"><strong>Status</strong></p></td><td colspan=\"1\" rowspan=\"1\" colwidth=\"666\" hidecontent=\"false\" class=\"\" style=\"\"><p class=\"editor-paragraph-block\"><span data-name=\"green_circle\" data-type=\"emoji\">🟢</span> Active / <span data-name=\"yellow_circle\" data-type=\"emoji\">🟡</span> In Progress / <span data-name=\"red_circle\" data-type=\"emoji\">🔴</span> Blocked</p></td></tr><tr style=\"\"><td colspan=\"1\" rowspan=\"1\" colwidth=\"150\" hidecontent=\"false\" class=\"\" style=\"\"><p class=\"editor-paragraph-block\"><strong>Start Date</strong></p></td><td colspan=\"1\" rowspan=\"1\" colwidth=\"666\" hidecontent=\"false\" class=\"\" style=\"\"><p class=\"editor-paragraph-block\">—</p></td></tr><tr style=\"\"><td colspan=\"1\" rowspan=\"1\" colwidth=\"150\" hidecontent=\"false\" class=\"\" style=\"\"><p class=\"editor-paragraph-block\"><strong>Target Release</strong></p></td><td colspan=\"1\" rowspan=\"1\" colwidth=\"666\" hidecontent=\"false\" class=\"\" style=\"\"><p class=\"editor-paragraph-block\">—</p></td></tr><tr style=\"\"><td colspan=\"1\" rowspan=\"1\" colwidth=\"150\" hidecontent=\"false\" class=\"\" style=\"\"><p class=\"editor-paragraph-block\"><strong>Linked Modules</strong></p></td><td colspan=\"1\" rowspan=\"1\" colwidth=\"666\" hidecontent=\"false\" class=\"\" style=\"\"><p class=\"editor-paragraph-block\">Engineering, Security</p></td></tr><tr style=\"\"><td colspan=\"1\" rowspan=\"1\" colwidth=\"150\" hidecontent=\"false\" class=\"\" style=\"\"><p class=\"editor-paragraph-block\"><strong>Cycle(s)</strong></p></td><td colspan=\"1\" rowspan=\"1\" colwidth=\"666\" hidecontent=\"false\" class=\"\" style=\"\"><p class=\"editor-paragraph-block\">Cycle 1, Cycle 2</p></td></tr></tbody></table><blockquote xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"editor-paragraph-block\"><span data-name=\"jigsaw\" data-type=\"emoji\">🧩</span> Use tables to summarize key project metadata or links.</p></blockquote><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"py-4 border-strong-1\" data-type=\"horizontalRule\"><div></div></div><h2 xmlns=\"http://www.w3.org/1999/xhtml\" class=\"editor-heading-block\"><span data-name=\"bullseye\" data-type=\"emoji\">🎯</span> Goals &amp; Objectives</h2><h3 xmlns=\"http://www.w3.org/1999/xhtml\" class=\"editor-heading-block\"><span data-name=\"bullseye\" data-type=\"emoji\">🎯</span> Primary Goals</h3><ul xmlns=\"http://www.w3.org/1999/xhtml\" class=\"list-disc pl-7 space-y-(--list-spacing-y)\"><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Deliver MVP with all core features</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Validate feature adoption with early users</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Prepare launch plan for v1 release</p></li></ul><h3 xmlns=\"http://www.w3.org/1999/xhtml\" class=\"editor-heading-block\"><span data-name=\"gear\" data-type=\"emoji\">⚙</span> Success Metrics</h3><table xmlns=\"http://www.w3.org/1999/xhtml\"><tbody><tr style=\"\"><th colspan=\"1\" rowspan=\"1\" colwidth=\"150\" background=\"none\" hidecontent=\"false\" class=\"\" style=\"background-color: none;\"><p class=\"editor-paragraph-block\">Metric</p></th><th colspan=\"1\" rowspan=\"1\" colwidth=\"150\" background=\"none\" hidecontent=\"false\" class=\"\" style=\"background-color: none;\"><p class=\"editor-paragraph-block\">Target</p></th><th colspan=\"1\" rowspan=\"1\" colwidth=\"150\" background=\"none\" hidecontent=\"false\" class=\"\" style=\"background-color: none;\"><p class=\"editor-paragraph-block\">Owner</p></th></tr><tr style=\"\"><td colspan=\"1\" rowspan=\"1\" colwidth=\"150\" hidecontent=\"false\" class=\"\" style=\"\"><p class=\"editor-paragraph-block\">User adoption</p></td><td colspan=\"1\" rowspan=\"1\" colwidth=\"150\" hidecontent=\"false\" class=\"\" style=\"\"><p class=\"editor-paragraph-block\">100 active users</p></td><td colspan=\"1\" rowspan=\"1\" colwidth=\"150\" hidecontent=\"false\" class=\"\" style=\"\"><p class=\"editor-paragraph-block\">Growth</p></td></tr><tr style=\"\"><td colspan=\"1\" rowspan=\"1\" colwidth=\"150\" hidecontent=\"false\" class=\"\" style=\"\"><p class=\"editor-paragraph-block\">Performance</p></td><td colspan=\"1\" rowspan=\"1\" colwidth=\"150\" hidecontent=\"false\" class=\"\" style=\"\"><p class=\"editor-paragraph-block\">&lt; 200ms latency</p></td><td colspan=\"1\" rowspan=\"1\" colwidth=\"150\" hidecontent=\"false\" class=\"\" style=\"\"><p class=\"editor-paragraph-block\">Backend</p></td></tr><tr style=\"\"><td colspan=\"1\" rowspan=\"1\" colwidth=\"150\" hidecontent=\"false\" class=\"\" style=\"\"><p class=\"editor-paragraph-block\">Design feedback</p></td><td colspan=\"1\" rowspan=\"1\" colwidth=\"150\" hidecontent=\"false\" class=\"\" style=\"\"><p class=\"editor-paragraph-block\">≥ 8/10 average rating</p></td><td colspan=\"1\" rowspan=\"1\" colwidth=\"150\" hidecontent=\"false\" class=\"\" style=\"\"><p class=\"editor-paragraph-block\">Design</p></td></tr></tbody></table><blockquote xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"editor-paragraph-block\"><span data-name=\"chart_increasing\" data-type=\"emoji\">📈</span> Define measurable outcomes and track progress alongside issues.</p></blockquote><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"py-4 border-strong-1\" data-type=\"horizontalRule\"><div></div></div><h2 xmlns=\"http://www.w3.org/1999/xhtml\" class=\"editor-heading-block\"><span data-name=\"jigsaw\" data-type=\"emoji\">🧩</span> Scope &amp; Deliverables</h2><table xmlns=\"http://www.w3.org/1999/xhtml\"><tbody><tr style=\"\"><th colspan=\"1\" rowspan=\"1\" colwidth=\"150\" background=\"none\" hidecontent=\"false\" class=\"\" style=\"background-color: none;\"><p class=\"editor-paragraph-block\">Deliverable</p></th><th colspan=\"1\" rowspan=\"1\" colwidth=\"150\" background=\"none\" hidecontent=\"false\" class=\"\" style=\"background-color: none;\"><p class=\"editor-paragraph-block\">Owner</p></th><th colspan=\"1\" rowspan=\"1\" colwidth=\"150\" background=\"none\" hidecontent=\"false\" class=\"\" style=\"background-color: none;\"><p class=\"editor-paragraph-block\">Status</p></th></tr><tr style=\"\"><td colspan=\"1\" rowspan=\"1\" colwidth=\"150\" hidecontent=\"false\" class=\"\" style=\"\"><p class=\"editor-paragraph-block\">Authentication flow</p></td><td colspan=\"1\" rowspan=\"1\" colwidth=\"150\" hidecontent=\"false\" class=\"\" style=\"\"><p class=\"editor-paragraph-block\">Backend</p></td><td colspan=\"1\" rowspan=\"1\" colwidth=\"150\" hidecontent=\"false\" class=\"\" style=\"\"><p class=\"editor-paragraph-block\"><span data-name=\"check_mark_button\" data-type=\"emoji\">✅</span> Done</p></td></tr><tr style=\"\"><td colspan=\"1\" rowspan=\"1\" colwidth=\"150\" hidecontent=\"false\" class=\"\" style=\"\"><p class=\"editor-paragraph-block\">Issue board UI</p></td><td colspan=\"1\" rowspan=\"1\" colwidth=\"150\" hidecontent=\"false\" class=\"\" style=\"\"><p class=\"editor-paragraph-block\">Frontend</p></td><td colspan=\"1\" rowspan=\"1\" colwidth=\"150\" hidecontent=\"false\" class=\"\" style=\"\"><p class=\"editor-paragraph-block\"><span data-name=\"building_construction\" data-type=\"emoji\">🏗</span> In Progress</p></td></tr><tr style=\"\"><td colspan=\"1\" rowspan=\"1\" colwidth=\"150\" hidecontent=\"false\" class=\"\" style=\"\"><p class=\"editor-paragraph-block\">API integration</p></td><td colspan=\"1\" rowspan=\"1\" colwidth=\"150\" hidecontent=\"false\" class=\"\" style=\"\"><p class=\"editor-paragraph-block\">Backend</p></td><td colspan=\"1\" rowspan=\"1\" colwidth=\"150\" hidecontent=\"false\" class=\"\" style=\"\"><p class=\"editor-paragraph-block\"><span data-name=\"hourglass_flowing_sand\" data-type=\"emoji\">⏳</span> Pending</p></td></tr><tr style=\"\"><td colspan=\"1\" rowspan=\"1\" colwidth=\"150\" hidecontent=\"false\" class=\"\" style=\"\"><p class=\"editor-paragraph-block\">Documentation</p></td><td colspan=\"1\" rowspan=\"1\" colwidth=\"150\" hidecontent=\"false\" class=\"\" style=\"\"><p class=\"editor-paragraph-block\">PM</p></td><td colspan=\"1\" rowspan=\"1\" colwidth=\"150\" hidecontent=\"false\" class=\"\" style=\"\"><p class=\"editor-paragraph-block\"><span data-name=\"memo\" data-type=\"emoji\">📝</span> Drafting</p></td></tr></tbody></table><blockquote xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"editor-paragraph-block\"><span data-name=\"jigsaw\" data-type=\"emoji\">🧩</span> Use tables or checklists to track scope and ownership.</p></blockquote><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"py-4 border-strong-1\" data-type=\"horizontalRule\"><div></div></div><h2 xmlns=\"http://www.w3.org/1999/xhtml\" class=\"editor-heading-block\"><span data-name=\"bricks\" data-type=\"emoji\">🧱</span> Architecture or System Design</h2><p xmlns=\"http://www.w3.org/1999/xhtml\" class=\"editor-paragraph-block\">Use this section for <strong>technical deep dives</strong> or diagrams.</p><pre xmlns=\"http://www.w3.org/1999/xhtml\"><code class=\"language-bash\">Frontend → GraphQL → Backend → PostgreSQL\nRedis for caching | RabbitMQ for background jobs</code></pre><p xmlns=\"http://www.w3.org/1999/xhtml\" class=\"editor-paragraph-block\"></p>",
+        "description_stripped": "Welcome to your Project Pages — the documentation hub for this specific project.Each project in Plane can have its own Wiki space where you track plans, specs, updates, and learnings — all connected to your issues and modules.🧭 Project SummaryFieldDetailsProject Name✏ Add your project nameOwnerAdd project owner(s)Status🟢 Active / 🟡 In Progress / 🔴 BlockedStart Date—Target Release—Linked ModulesEngineering, SecurityCycle(s)Cycle 1, Cycle 2🧩 Use tables to summarize key project metadata or links.🎯 Goals & Objectives🎯 Primary GoalsDeliver MVP with all core featuresValidate feature adoption with early usersPrepare launch plan for v1 release⚙ Success MetricsMetricTargetOwnerUser adoption100 active usersGrowthPerformance< 200ms latencyBackendDesign feedback≥ 8/10 average ratingDesign📈 Define measurable outcomes and track progress alongside issues.🧩 Scope & DeliverablesDeliverableOwnerStatusAuthentication flowBackend✅ DoneIssue board UIFrontend🏗 In ProgressAPI integrationBackend⏳ PendingDocumentationPM📝 Drafting🧩 Use tables or checklists to track scope and ownership.🧱 Architecture or System DesignUse this section for technical deep dives or diagrams.Frontend → GraphQL → Backend → PostgreSQL\nRedis for caching | RabbitMQ for background jobs"
+      },
+      {
+        "id": "@pages.2",
+        "name": "Project Draft proposal",
+        "access": 1,
+        "description_html": "<p xmlns=\"http://www.w3.org/1999/xhtml\" class=\"editor-paragraph-block\">This is your <strong>Project Draft area</strong> — a private space inside the project where you can experiment, outline ideas, or prepare content before sharing it on the public Project Page.</p><p xmlns=\"http://www.w3.org/1999/xhtml\" class=\"editor-paragraph-block\">It’s visible only to you (and collaborators you explicitly share with).</p><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"py-4 border-strong-1\" data-type=\"horizontalRule\"><div></div></div><h2 xmlns=\"http://www.w3.org/1999/xhtml\" class=\"editor-heading-block\"><span data-name=\"writing_hand\" data-type=\"emoji\">✍</span> Current Work in Progress</h2><p xmlns=\"http://www.w3.org/1999/xhtml\" class=\"editor-paragraph-block\"></p><blockquote xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"editor-paragraph-block\"><span data-name=\"speech_balloon\" data-type=\"emoji\">💬</span> Use this section to jot down raw ideas, rough notes, or specs that aren’t ready yet.</p></blockquote><ul xmlns=\"http://www.w3.org/1999/xhtml\" class=\"not-prose pl-2 space-y-2\" data-type=\"taskList\"><li class=\"flex\" data-checked=\"false\" data-type=\"taskItem\"><label><input type=\"checkbox\" /><span></span></label><div><p class=\"editor-paragraph-block\"> Outline project summary and goals</p></div></li><li class=\"flex\" data-checked=\"false\" data-type=\"taskItem\"><label><input type=\"checkbox\" /><span></span></label><div><p class=\"editor-paragraph-block\"> Draft new feature spec</p></div></li><li class=\"flex\" data-checked=\"false\" data-type=\"taskItem\"><label><input type=\"checkbox\" /><span></span></label><div><p class=\"editor-paragraph-block\"> Review dependency list</p></div></li><li class=\"flex\" data-checked=\"false\" data-type=\"taskItem\"><label><input type=\"checkbox\" /><span></span></label><div><p class=\"editor-paragraph-block\"> Collect team feedback for next iteration</p></div></li></ul><blockquote xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"editor-paragraph-block\"><span data-name=\"check_mark_button\" data-type=\"emoji\">✅</span> Tip: Turn these items into actionable issues when finalized.</p></blockquote><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"py-4 border-strong-1\" data-type=\"horizontalRule\"><div></div></div><h2 xmlns=\"http://www.w3.org/1999/xhtml\" class=\"editor-heading-block\"><span data-name=\"bricks\" data-type=\"emoji\">🧱</span> Prototype Commands (if technical)</h2><p xmlns=\"http://www.w3.org/1999/xhtml\" class=\"editor-paragraph-block\">You can also use <strong>code blocks</strong> to store snippets, scripts, or notes:</p><pre xmlns=\"http://www.w3.org/1999/xhtml\"><code class=\"language-bash\"># Rebuild Docker containers\ndocker compose build backend frontend</code></pre><p xmlns=\"http://www.w3.org/1999/xhtml\" class=\"editor-paragraph-block\"></p>",
+        "description_stripped": "This is your Project Draft area — a private space inside the project where you can experiment, outline ideas, or prepare content before sharing it on the public Project Page.It’s visible only to you (and collaborators you explicitly share with).✍ Current Work in Progress💬 Use this section to jot down raw ideas, rough notes, or specs that aren’t ready yet. Outline project summary and goals Draft new feature spec Review dependency list Collect team feedback for next iteration✅ Tip: Turn these items into actionable issues when finalized.🧱 Prototype Commands (if technical)You can also use code blocks to store snippets, scripts, or notes:# Rebuild Docker containers\ndocker compose build backend frontend"
+      }
+    ]
+  },
+  "project_pages": {
+    "defaults": {
+      "project_id": "@projects.1",
+      "workspace_id": "@workspace",
+      "created_by_id": "@users.1",
+      "updated_by_id": "@users.1"
+    },
+    "rows": [
+      {
+        "id": "@project_pages.1",
+        "page_id": "@pages.1"
+      },
+      {
+        "id": "@project_pages.2",
+        "page_id": "@pages.2"
+      }
+    ]
+  }
+}

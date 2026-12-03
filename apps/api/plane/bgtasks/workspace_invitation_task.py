@@ -4,6 +4,7 @@
 
 # Python imports
 import logging
+from urllib.parse import urlencode
 
 # Third party imports
 from celery import shared_task
@@ -25,12 +26,13 @@ def workspace_invitation(email, workspace_id, token, current_site, inviter):
         user = User.objects.get(email=inviter)
 
         workspace = Workspace.objects.get(pk=workspace_id)
-        workspace_member_invite = WorkspaceMemberInvite.objects.get(token=token, email=email)
+        workspace_member_invite = WorkspaceMemberInvite.objects.get(
+            workspace_id=workspace_id, token=token, email=email, responded_at__isnull=True
+        )
 
         # Relative link
-        relative_link = (
-            f"/workspace-invitations/?invitation_id={workspace_member_invite.id}&slug={workspace.slug}&token={token}"  # noqa: E501
-        )
+        query = urlencode({"invitation_id": workspace_member_invite.id, "slug": workspace.slug})
+        relative_link = f"/workspace-invitations/?{query}#{urlencode({'token': token})}"
 
         # The complete url including the domain
         abs_url = str(current_site) + relative_link
@@ -59,7 +61,7 @@ def workspace_invitation(email, workspace_id, token, current_site, inviter):
 
         text_content = generate_plain_text_from_html(html_content)
 
-        workspace_member_invite.message = text_content
+        workspace_member_invite.message = subject
         workspace_member_invite.save()
 
         connection = get_connection(

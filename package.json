@@ -6,7 +6,7 @@
   "license": "AGPL-3.0",
   "repository": "https://github.com/makeplane/plane.git",
   "scripts": {
-    "build": "turbo run build",
+    "build": "vite build",
     "dev": "turbo run dev --concurrency=18",
     "start": "turbo run start",
     "clean": "turbo run clean && rm -rf .turbo && rm -rf .next && rm -rf node_modules && rm -rf dist",
@@ -18,15 +18,43 @@
     "check:format": "turbo run check:format",
     "check:types": "turbo run check:types",
     "prepare": "husky",
-    "doctor": "npx react-doctor@latest"
+    "doctor": "npx react-doctor@latest",
+    "build:legacy": "turbo run build",
+    "check:frontend": "svelte-check --config ./vite.config.ts --tsconfig ./tsconfig.frontend.json",
+    "test:frontend": "node --test tests/frontend/*.test.mjs",
+    "test:frontend:browser": "node --test tests/frontend/browser/*.test.mjs",
+    "pretest:frontend:sqlite": "npm run build",
+    "test:frontend:sqlite": "node tests/frontend/browser/sqlite.mjs"
   },
   "devDependencies": {
-    "husky": "catalog:",
-    "lint-staged": "catalog:",
-    "oxfmt": "catalog:",
-    "oxlint": "catalog:",
-    "react-doctor": "^0.9.22",
-    "turbo": "catalog:"
+    "@fontsource-variable/inter": "5.2.8",
+    "@hocuspocus/provider": "3.4.4",
+    "@sveltejs/vite-plugin-svelte": "7.3.2",
+    "@tiptap/pm": "3.31.3",
+    "@tiptap/y-tiptap": "3.0.9",
+    "@types/chroma-js": "3.1.2",
+    "@types/markdown-it": "14.1.2",
+    "@types/node": "22.12.0",
+    "husky": "9.1.7",
+    "i18next": "25.10.9",
+    "i18next-icu": "2.4.3",
+    "i18next-resources-to-backend": "1.2.1",
+    "intl-messageformat": "10.7.16",
+    "laravel-vite-plugin": "3.2.1",
+    "lint-staged": "16.2.7",
+    "markdown-it": "14.3.3",
+    "oxfmt": "0.35.0",
+    "oxlint": "1.51.0",
+    "playwright-core": "1.65.0",
+    "prosemirror-markdown": "1.13.4",
+    "shiki": "4.6.0",
+    "svelte": "5.59.2",
+    "svelte-check": "4.7.9",
+    "turbo": "2.10.11",
+    "typescript": "5.8.3",
+    "vite": "8.2.4",
+    "y-indexeddb": "9.0.12",
+    "yjs": "13.6.27"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx,cjs,mjs,cts,mts,json,css,md}": [
@@ -39,5 +67,10 @@
   "engines": {
     "node": ">=22.22.0"
   },
-  "packageManager": "pnpm@11.10.0+sha512.0b7f8b98060031904c017e3a41eb187a16d40eeb829b95c4f8cb03681761fc4ab53dd219115b9b447f4dce1a05a214764461e7d3703392a9f32f9511ce8c86c8"
+  "packageManager": "pnpm@11.10.0+sha512.0b7f8b98060031904c017e3a41eb187a16d40eeb829b95c4f8cb03681761fc4ab53dd219115b9b447f4dce1a05a214764461e7d3703392a9f32f9511ce8c86c8",
+  "type": "module",
+  "dependencies": {
+    "chroma-js": "3.2.0",
+    "emojibase-data": "17.0.0"
+  }
 }

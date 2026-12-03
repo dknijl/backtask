@@ -10,6 +10,8 @@ from bs4 import BeautifulSoup
 
 # Third party imports
 from celery import shared_task
+from django.conf import settings
+from django.db import transaction
 from django.core.mail import EmailMultiAlternatives, get_connection
 from django.template.loader import render_to_string
 
@@ -45,44 +47,28 @@ def release_lock(lock_id):
 
 @shared_task
 def stack_email_notification():
-    # get all email notifications
-    email_notifications = EmailNotificationLog.objects.filter(processed_at__isnull=True).order_by("receiver").values()
-
-    # Create the below format for each of the issues
-    # {"issue_id" : { "actor_id1": [ { data }, { data } ], "actor_id2": [ { data }, { data } ] }}
-
-    # Convert to unique receivers list
-    receivers = list(set([str(notification.get("receiver_id")) for notification in email_notifications]))
-    processed_notifications = []
-    emails_to_send = []
-    # Loop through all the issues to create the emails
-    for receiver_id in receivers:
-        # Notification triggered for the receiver
-        receiver_notifications = [
-            notification for notification in email_notifications if str(notification.get("receiver_id")) == receiver_id
-        ]
-        # create payload for all issues
-        payload = {}
-        # log ids per issue, so each email only marks its own logs as sent
-        email_notification_ids = {}
-        for receiver_notification in receiver_notifications:
-            issue_id = receiver_notification.get("entity_identifier")
-            payload.setdefault(issue_id, {}).setdefault(str(receiver_notification.get("triggered_by_id")), []).append(
-                receiver_notification.get("data")
-            )
-            # append processed notifications
-            processed_notifications.append(receiver_notification.get("id"))
-            email_notification_ids.setdefault(issue_id, []).append(receiver_notification.get("id"))
-
-        for issue_id, notification_data in payload.items():
-            emails_to_send.append((issue_id, notification_data, receiver_id, email_notification_ids[issue_id]))
-
-    # Mark the logs processed before dispatching, so this update never races the
-    # send tasks' `sent_at` updates on the same rows
-    EmailNotificationLog.objects.filter(pk__in=processed_notifications).update(processed_at=timezone.now())
+    if settings.PLANE_NOTIFICATION_DRIVER == "laravel":
+        return
+    # A handoff or overlapping ticks cannot claim an already processed log. Previously dispatched
+    # send_email_notification messages still drain even after Laravel becomes the producer.
+    with transaction.atomic():
+        pending = (
+            EmailNotificationLog.objects.select_for_update()
+            .filter(processed_at__isnull=True, sent_at__isnull=True)
+            .order_by("receiver_id", "entity_identifier", "id")
+            .values("id", "receiver_id", "entity_identifier", "triggered_by_id", "data")
+        )
+        groups = {}
+        for event in pending:
+            key = (str(event["receiver_id"]), event["entity_identifier"])
+            changes, ids = groups.setdefault(key, ({}, []))
+            changes.setdefault(str(event["triggered_by_id"]), []).append(event["data"])
+            ids.append(event["id"])
+        for changes, ids in groups.values():
+            EmailNotificationLog.objects.filter(pk__in=ids).update(processed_at=timezone.now())
 
     # Create emails for all the issues
-    for issue_id, notification_data, receiver_id, ids in emails_to_send:
+    for (receiver_id, issue_id), (notification_data, ids) in groups.items():
         send_email_notification.delay(
             issue_id=issue_id,
             notification_data=notification_data,

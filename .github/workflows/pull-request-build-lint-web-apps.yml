@@ -27,25 +27,30 @@ jobs:
       TURBO_SCM_BASE: ${{ github.event.pull_request.base.sha }}
       TURBO_SCM_HEAD: ${{ github.sha }}
     steps:
-      - name: Checkout code
+      - &checkout-history
+        name: Checkout code
         uses: actions/checkout@v6
         with:
           fetch-depth: 50
           filter: blob:none
 
-      - name: Set up Node.js
+      - &setup-node
+        name: Set up Node.js
         uses: actions/setup-node@v6
         with:
           node-version-file: .node-version
 
-      - name: Enable Corepack and pnpm
+      - &enable-pnpm
+        name: Enable Corepack and pnpm
         run: corepack enable pnpm
 
-      - name: Get pnpm store directory
+      - &find-pnpm-store
+        name: Get pnpm store directory
         shell: bash
         run: echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
 
-      - name: Cache pnpm store
+      - &cache-pnpm
+        name: Cache pnpm store
         uses: actions/cache@v5
         with:
           path: ${{ env.STORE_PATH }}
@@ -53,7 +58,8 @@ jobs:
           restore-keys: |
             pnpm-store-${{ runner.os }}-
 
-      - name: Install dependencies
+      - &install-dependencies
+        name: Install dependencies
         run: pnpm install --frozen-lockfile
 
       - name: Check formatting
@@ -72,31 +78,11 @@ jobs:
       TURBO_SCM_HEAD: ${{ github.sha }}
       NODE_OPTIONS: "--max-old-space-size=4096"
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v6
-        with:
-          fetch-depth: 50
-          filter: blob:none
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v6
-        with:
-          node-version-file: .node-version
-
-      - name: Enable Corepack and pnpm
-        run: corepack enable pnpm
-
-      - name: Get pnpm store directory
-        shell: bash
-        run: echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
-
-      - name: Cache pnpm store
-        uses: actions/cache@v5
-        with:
-          path: ${{ env.STORE_PATH }}
-          key: pnpm-store-${{ runner.os }}-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            pnpm-store-${{ runner.os }}-
+      - *checkout-history
+      - *setup-node
+      - *enable-pnpm
+      - *find-pnpm-store
+      - *cache-pnpm
 
       - name: Restore Turbo cache
         uses: actions/cache/restore@v5
@@ -107,8 +93,7 @@ jobs:
             turbo-${{ runner.os }}-${{ github.event.pull_request.base.sha }}-
             turbo-${{ runner.os }}-
 
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+      - *install-dependencies
 
       - name: Build packages
         run: pnpm turbo run build --affected
@@ -131,34 +116,12 @@ jobs:
       TURBO_SCM_BASE: ${{ github.event.pull_request.base.sha }}
       TURBO_SCM_HEAD: ${{ github.sha }}
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v6
-        with:
-          fetch-depth: 50
-          filter: blob:none
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v6
-        with:
-          node-version-file: .node-version
-
-      - name: Enable Corepack and pnpm
-        run: corepack enable pnpm
-
-      - name: Get pnpm store directory
-        shell: bash
-        run: echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
-
-      - name: Cache pnpm store
-        uses: actions/cache@v5
-        with:
-          path: ${{ env.STORE_PATH }}
-          key: pnpm-store-${{ runner.os }}-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            pnpm-store-${{ runner.os }}-
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+      - *checkout-history
+      - *setup-node
+      - *enable-pnpm
+      - *find-pnpm-store
+      - *cache-pnpm
+      - *install-dependencies
 
       - name: Run check:lint
         run: pnpm turbo run check:lint --affected
@@ -174,31 +137,11 @@ jobs:
       TURBO_SCM_HEAD: ${{ github.sha }}
       NODE_OPTIONS: "--max-old-space-size=4096"
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v6
-        with:
-          fetch-depth: 50
-          filter: blob:none
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v6
-        with:
-          node-version-file: .node-version
-
-      - name: Enable Corepack and pnpm
-        run: corepack enable pnpm
-
-      - name: Get pnpm store directory
-        shell: bash
-        run: echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
-
-      - name: Cache pnpm store
-        uses: actions/cache@v5
-        with:
-          path: ${{ env.STORE_PATH }}
-          key: pnpm-store-${{ runner.os }}-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            pnpm-store-${{ runner.os }}-
+      - *checkout-history
+      - *setup-node
+      - *enable-pnpm
+      - *find-pnpm-store
+      - *cache-pnpm
 
       - name: Restore Turbo cache
         uses: actions/cache/restore@v5
@@ -206,8 +149,7 @@ jobs:
           path: .turbo
           key: turbo-${{ runner.os }}-${{ github.event.pull_request.base.sha }}-${{ github.sha }}
 
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+      - *install-dependencies
 
       - name: Run check:types
         run: pnpm turbo run check:types --affected

@@ -1,0 +1,101 @@
+kind,contract,methods_or_trigger,current_source,wave,work_package
+web_route,/,GET localized sign-in or authenticated landing,apps/web/app/(home)/page.tsx,W2,FE-02
+web_route,/sign-up,GET localized registration,apps/web/app/(all)/sign-up/page.tsx,W2,FE-02
+web_route,/accounts/forgot-password,GET,apps/web/app/(all)/accounts/forgot-password/page.tsx,W2,FE-02
+web_route,/accounts/reset-password,GET,apps/web/app/(all)/accounts/reset-password/page.tsx,W2,FE-02
+web_route,/accounts/set-password,GET,apps/web/app/(all)/accounts/set-password/page.tsx,W2,FE-02
+web_route,/create-workspace,GET,apps/web/app/(all)/create-workspace/page.tsx,W3,FE-04
+web_route,/onboarding,GET,apps/web/app/(all)/onboarding/page.tsx,W3,FE-04
+web_route,/invitations,GET,apps/web/app/(all)/invitations/page.tsx,W3,FE-04
+web_route,/project-invitations,GET,apps/web/app/(all)/project-invitations/page.tsx,W3,FE-04
+web_route,/workspace-invitations,GET,apps/web/app/(all)/workspace-invitations/page.tsx,W3,FE-04
+web_route,/:workspaceSlug,GET,apps/web/app/(all)/[workspaceSlug]/(projects)/page.tsx,W3,FE-05
+web_route,/:workspaceSlug/active-cycles,GET,apps/web/app/(all)/[workspaceSlug]/(projects)/active-cycles/page.tsx,W4,FE-07
+web_route,/:workspaceSlug/analytics/:tabId,GET,apps/web/app/(all)/[workspaceSlug]/(projects)/analytics/[tabId]/page.tsx,W6,FE-13
+web_route,/:workspaceSlug/browse/:workItem,GET,apps/web/app/(all)/[workspaceSlug]/(projects)/browse/[workItem]/page.tsx,W4,FE-06
+web_route,/:workspaceSlug/drafts,GET,apps/web/app/(all)/[workspaceSlug]/(projects)/drafts/page.tsx,W4,FE-06
+web_route,/:workspaceSlug/notifications,GET,apps/web/app/(all)/[workspaceSlug]/(projects)/notifications/page.tsx,W6,FE-14
+web_route,/:workspaceSlug/profile/:userId,GET,apps/web/app/(all)/[workspaceSlug]/(projects)/profile/[userId]/page.tsx,W3,FE-05
+web_route,/:workspaceSlug/profile/:userId/:profileViewId,GET,apps/web/app/(all)/[workspaceSlug]/(projects)/profile/[userId]/[profileViewId]/page.tsx,W3,FE-05
+web_route,/:workspaceSlug/profile/:userId/activity,GET,apps/web/app/(all)/[workspaceSlug]/(projects)/profile/[userId]/activity/page.tsx,W3,FE-05
+web_route,/:workspaceSlug/stickies,GET,apps/web/app/(all)/[workspaceSlug]/(projects)/stickies/page.tsx,W5,FE-10
+web_route,/:workspaceSlug/workspace-views,GET,apps/web/app/(all)/[workspaceSlug]/(projects)/workspace-views/page.tsx,W4,FE-08
+web_route,/:workspaceSlug/workspace-views/:globalViewId,GET,apps/web/app/(all)/[workspaceSlug]/(projects)/workspace-views/[globalViewId]/page.tsx,W4,FE-08
+web_route,/:workspaceSlug/projects/archives,GET,apps/web/app/(all)/[workspaceSlug]/(projects)/projects/(detail)/archives/page.tsx,W3,FE-05
+web_route,/:workspaceSlug/projects,GET,apps/web/app/(all)/[workspaceSlug]/(projects)/projects/(list)/page.tsx,W3,FE-05
+web_route,/:workspaceSlug/projects/:projectId/issues,GET,apps/web/app/(all)/[workspaceSlug]/(projects)/projects/(detail)/[projectId]/issues/(list)/page.tsx,W4,FE-06
+web_route,/:workspaceSlug/projects/:projectId/issues/:issueId,GET lookup and redirect to /:workspaceSlug/browse/<project identifier>-<sequence ID> when the work item resolves,apps/web/app/(all)/[workspaceSlug]/(projects)/projects/(detail)/[projectId]/issues/(detail)/[issueId]/page.tsx,W4,FE-06
+web_route,/:workspaceSlug/projects/:projectId/cycles/:cycleId,GET,apps/web/app/(all)/[workspaceSlug]/(projects)/projects/(detail)/[projectId]/cycles/(detail)/[cycleId]/page.tsx,W4,FE-07
+web_route,/:workspaceSlug/projects/:projectId/cycles,GET,apps/web/app/(all)/[workspaceSlug]/(projects)/projects/(detail)/[projectId]/cycles/(list)/page.tsx,W4,FE-07
+web_route,/:workspaceSlug/projects/:projectId/modules/:moduleId,GET,apps/web/app/(all)/[workspaceSlug]/(projects)/projects/(detail)/[projectId]/modules/(detail)/[moduleId]/page.tsx,W4,FE-07
+web_route,/:workspaceSlug/projects/:projectId/modules,GET,apps/web/app/(all)/[workspaceSlug]/(projects)/projects/(detail)/[projectId]/modules/(list)/page.tsx,W4,FE-07
+web_route,/:workspaceSlug/projects/:projectId/views/:viewId,GET,apps/web/app/(all)/[workspaceSlug]/(projects)/projects/(detail)/[projectId]/views/(detail)/[viewId]/page.tsx,W4,FE-08
+web_route,/:workspaceSlug/projects/:projectId/views,GET,apps/web/app/(all)/[workspaceSlug]/(projects)/projects/(detail)/[projectId]/views/(list)/page.tsx,W4,FE-08
+web_route,/:workspaceSlug/projects/:projectId/pages/:pageId,GET,apps/web/app/(all)/[workspaceSlug]/(projects)/projects/(detail)/[projectId]/pages/(detail)/[pageId]/page.tsx,W5,FE-10
+web_route,/:workspaceSlug/projects/:projectId/pages,GET,apps/web/app/(all)/[workspaceSlug]/(projects)/projects/(detail)/[projectId]/pages/(list)/page.tsx,W5,FE-10
+web_route,/:workspaceSlug/projects/:projectId/intake,GET,apps/web/app/(all)/[workspaceSlug]/(projects)/projects/(detail)/[projectId]/intake/page.tsx,W4,FE-09
+web_route,/:workspaceSlug/projects/:projectId/archives/issues,GET,apps/web/app/(all)/[workspaceSlug]/(projects)/projects/(detail)/[projectId]/archives/issues/(list)/page.tsx,W4,FE-06
+web_route,/:workspaceSlug/projects/:projectId/archives/issues/:archivedIssueId,GET,apps/web/app/(all)/[workspaceSlug]/(projects)/projects/(detail)/[projectId]/archives/issues/(detail)/[archivedIssueId]/page.tsx,W4,FE-06
+web_route,/:workspaceSlug/projects/:projectId/archives/cycles,GET,apps/web/app/(all)/[workspaceSlug]/(projects)/projects/(detail)/[projectId]/archives/cycles/page.tsx,W4,FE-07
+web_route,/:workspaceSlug/projects/:projectId/archives/modules,GET,apps/web/app/(all)/[workspaceSlug]/(projects)/projects/(detail)/[projectId]/archives/modules/page.tsx,W4,FE-07
+web_route,/:workspaceSlug/settings,GET,apps/web/app/(all)/[workspaceSlug]/(settings)/settings/(workspace)/page.tsx,W3,FE-05
+web_route,/:workspaceSlug/settings/members,GET,apps/web/app/(all)/[workspaceSlug]/(settings)/settings/(workspace)/members/page.tsx,W3,FE-05
+web_route,/:workspaceSlug/settings/billing,GET,apps/web/app/(all)/[workspaceSlug]/(settings)/settings/(workspace)/billing/page.tsx,W3,FE-05
+web_route,/:workspaceSlug/settings/exports,GET,apps/web/app/(all)/[workspaceSlug]/(settings)/settings/(workspace)/exports/page.tsx,W6,FE-13
+web_route,/:workspaceSlug/settings/webhooks,GET,apps/web/app/(all)/[workspaceSlug]/(settings)/settings/(workspace)/webhooks/page.tsx,W6,FE-14
+web_route,/:workspaceSlug/settings/webhooks/:webhookId,GET,apps/web/app/(all)/[workspaceSlug]/(settings)/settings/(workspace)/webhooks/[webhookId]/page.tsx,W6,FE-14
+web_route,/:workspaceSlug/settings/projects,GET,apps/web/app/(all)/[workspaceSlug]/(settings)/settings/projects/page.tsx,W3,FE-05
+web_route,/:workspaceSlug/settings/projects/:projectId,GET,apps/web/app/(all)/[workspaceSlug]/(settings)/settings/projects/[projectId]/page.tsx,W3,FE-05
+web_route,/:workspaceSlug/settings/projects/:projectId/members,GET,apps/web/app/(all)/[workspaceSlug]/(settings)/settings/projects/[projectId]/members/page.tsx,W3,FE-05
+web_route,/:workspaceSlug/settings/projects/:projectId/features/cycles,GET,apps/web/app/(all)/[workspaceSlug]/(settings)/settings/projects/[projectId]/features/cycles/page.tsx,W4,FE-07
+web_route,/:workspaceSlug/settings/projects/:projectId/features/modules,GET,apps/web/app/(all)/[workspaceSlug]/(settings)/settings/projects/[projectId]/features/modules/page.tsx,W4,FE-07
+web_route,/:workspaceSlug/settings/projects/:projectId/features/views,GET,apps/web/app/(all)/[workspaceSlug]/(settings)/settings/projects/[projectId]/features/views/page.tsx,W4,FE-08
+web_route,/:workspaceSlug/settings/projects/:projectId/features/pages,GET,apps/web/app/(all)/[workspaceSlug]/(settings)/settings/projects/[projectId]/features/pages/page.tsx,W5,FE-10
+web_route,/:workspaceSlug/settings/projects/:projectId/features/intake,GET,apps/web/app/(all)/[workspaceSlug]/(settings)/settings/projects/[projectId]/features/intake/page.tsx,W4,FE-09
+web_route,/:workspaceSlug/settings/projects/:projectId/states,GET,apps/web/app/(all)/[workspaceSlug]/(settings)/settings/projects/[projectId]/states/page.tsx,W4,FE-09
+web_route,/:workspaceSlug/settings/projects/:projectId/labels,GET,apps/web/app/(all)/[workspaceSlug]/(settings)/settings/projects/[projectId]/labels/page.tsx,W4,FE-09
+web_route,/:workspaceSlug/settings/projects/:projectId/estimates,GET,apps/web/app/(all)/[workspaceSlug]/(settings)/settings/projects/[projectId]/estimates/page.tsx,W4,FE-09
+web_route,/:workspaceSlug/settings/projects/:projectId/automations,GET,apps/web/app/(all)/[workspaceSlug]/(settings)/settings/projects/[projectId]/automations/page.tsx,W6,FE-14
+web_route,/settings/profile/:profileTabId,GET selected profile settings tab,apps/web/app/(all)/settings/profile/[profileTabId]/page.tsx,W3,FE-05
+web_route,/:workspaceSlug/projects/:projectId/settings/*,GET redirect to /:workspaceSlug/settings/projects/:projectId/ with the remaining path,apps/web/app/routes/redirects/core/project-settings.tsx,W1,FE-01
+web_route,/:workspaceSlug/analytics,GET redirect to /:workspaceSlug/analytics/overview/,apps/web/app/routes/redirects/core/analytics.tsx,W1,FE-01
+web_route,/:workspaceSlug/settings/api-tokens,GET redirect to /settings/profile/api-tokens/,apps/web/app/routes/redirects/core/api-tokens.tsx,W1,FE-01
+web_route,/:workspaceSlug/projects/:projectId/inbox,GET redirect to /:workspaceSlug/projects/:projectId/intake/,apps/web/app/routes/redirects/core/inbox.tsx,W1,FE-01
+web_route,/accounts/sign-up,GET redirect to /sign-up/,apps/web/app/routes/redirects/core/accounts-signup.tsx,W1,FE-01
+web_route,/sign-in,GET redirect to / with the original query,apps/web/app/routes/redirects/core/sign-in.tsx,W1,FE-01
+web_route,/signin,GET redirect to /,apps/web/app/routes/redirects/core/signin.tsx,W1,FE-01
+web_route,/login,GET redirect to /,apps/web/app/routes/redirects/core/login.tsx,W1,FE-01
+web_route,/register,GET redirect to /sign-up/,apps/web/app/routes/redirects/core/register.tsx,W1,FE-01
+web_route,/profile/*,GET redirect to /settings/profile/<remaining path or general> with the original query,apps/web/app/routes/redirects/core/profile-settings.tsx,W1,FE-01
+web_route,/:workspaceSlug/settings/account/*,GET redirect to /settings/profile/<remaining path or general> with the original query,apps/web/app/routes/redirects/core/workspace-account-settings.tsx,W1,FE-01
+web_route,/*,GET unmatched route with noindex metadata,apps/web/app/not-found.tsx,W1,FE-01
+space_route,/spaces/,GET localized sign-in or authenticated landing with safe next_path,apps/space/app/page.tsx,W7,FE-15
+space_route,/spaces/accounts/forgot-password,GET localized recovery request,apps/space/app/accounts/recovery.tsx,W7,FE-15
+space_route,/spaces/accounts/reset-password,GET localized recovery completion,apps/space/app/accounts/recovery.tsx,W7,FE-15
+space_route,/spaces/:workspaceSlug/:projectId,GET resolve published project then redirect to /spaces/issues/:anchor with board and peekId when present,apps/space/app/[workspaceSlug]/[projectId]/page.tsx,W7,FE-16
+space_route,/spaces/issues/:anchor,GET published board with request-specific social metadata in initial HTML,apps/space/app/issues/[anchor]/page.tsx,W7,FE-16
+space_route,/spaces/*,GET unmatched Space route,apps/space/app/not-found.tsx,W7,FE-16
+admin_react_reference_route,/god-mode/,GET reference setup or sign-in,apps/admin/app/(all)/(home)/page.tsx,W2,FE-03
+admin_react_reference_route,/god-mode/general,GET,apps/admin/app/(all)/(dashboard)/general/page.tsx,W2,FE-03
+admin_react_reference_route,/god-mode/workspace,GET,apps/admin/app/(all)/(dashboard)/workspace/page.tsx,W2,FE-03
+admin_react_reference_route,/god-mode/workspace/create,GET,apps/admin/app/(all)/(dashboard)/workspace/create/page.tsx,W2,FE-03
+admin_react_reference_route,/god-mode/email,GET,apps/admin/app/(all)/(dashboard)/email/page.tsx,W2,FE-03
+admin_react_reference_route,/god-mode/authentication,GET,apps/admin/app/(all)/(dashboard)/authentication/page.tsx,W2,FE-03
+admin_react_reference_route,/god-mode/authentication/github,GET,apps/admin/app/(all)/(dashboard)/authentication/github/page.tsx,W2,FE-03
+admin_react_reference_route,/god-mode/authentication/gitlab,GET,apps/admin/app/(all)/(dashboard)/authentication/gitlab/page.tsx,W2,FE-03
+admin_react_reference_route,/god-mode/authentication/google,GET,apps/admin/app/(all)/(dashboard)/authentication/google/page.tsx,W2,FE-03
+admin_react_reference_route,/god-mode/authentication/gitea,GET,apps/admin/app/(all)/(dashboard)/authentication/gitea/page.tsx,W2,FE-03
+admin_react_reference_route,/god-mode/ai,GET,apps/admin/app/(all)/(dashboard)/ai/page.tsx,W2,FE-03
+admin_react_reference_route,/god-mode/image,GET,apps/admin/app/(all)/(dashboard)/image/page.tsx,W2,FE-03
+admin_react_reference_route,/god-mode/*,GET unmatched reference Admin route,apps/admin/app/components/404.tsx,W2,FE-03
+admin_svelte_page,/god-mode/:section,"GET authentication, email, AI or image settings",apps/admin-svelte/src/routes/(protected)/(configuration)/[section]/+page.svelte,W2,FE-03
+admin_svelte_page,/god-mode/authentication/:provider,"GET Google, GitHub, GitLab or Gitea settings",apps/admin-svelte/src/routes/(protected)/(configuration)/authentication/[provider]/+page.svelte,W2,FE-03
+admin_svelte_page,/god-mode/workspace,GET instance workspaces,apps/admin-svelte/src/routes/(protected)/(configuration)/workspace/+page.svelte,W2,FE-03
+admin_svelte_page,/god-mode/general,GET general configuration,apps/admin-svelte/src/routes/(protected)/general/+page.svelte,W2,FE-03
+admin_svelte_page,/god-mode/workspace/create,GET workspace creation form,apps/admin-svelte/src/routes/(protected)/workspace/create/+page.svelte,W2,FE-03
+admin_svelte_page,/god-mode/,GET localized setup or sign-in,apps/admin-svelte/src/routes/+page.svelte,W2,FE-03
+admin_svelte_error,/god-mode/*,Unmatched route or SvelteKit load error with localized retry,apps/admin-svelte/src/routes/+error.svelte,W2,FE-03
+live_controller,/live/health/,GET health check,apps/live/src/controllers/health.controller.ts,W5,FE-11
+live_controller,/live/collaboration/,WebSocket upgrade for a project page,apps/live/src/controllers/collaboration.controller.ts,W5,FE-11
+live_controller,/live/convert-document/,POST rich or document HTML to ProseMirror JSON and encoded Yjs data,apps/live/src/controllers/document.controller.ts,W5,FE-12
+live_controller,/live/pdf-export/,POST authorized page export and return PDF attachment,apps/live/src/controllers/pdf-export.controller.ts,W5,FE-12

@@ -1,0 +1,28 @@
+{
+  "instance_settings": {
+    "name": "Název instance",
+    "id": "ID instance",
+    "details": "Podrobnosti o instanci",
+    "saved": "Nastavení bylo uloženo",
+    "authentication": "Ověřování",
+    "images": "Obrázky",
+    "menu": "Nabídka",
+    "back": "Zpět do Plane",
+    "allow_signup": "Povolit registraci bez pozvánky",
+    "last_method": "Ponechte povolený alespoň jeden způsob přihlášení.",
+    "restrict": "Pracovní prostory mohou vytvářet pouze správci instance",
+    "test_email": "Odeslat testovací e-mail",
+    "sender": "E-mail odesílatele",
+    "host": "Hostitel",
+    "port": "Port",
+    "model": "Model",
+    "api_key": "Klíč API",
+    "secret": "Tajný klíč klienta",
+    "client_id": "ID klienta",
+    "org_id": "ID organizace",
+    "sync": "Povolit synchronizaci",
+    "setup": "Nastavit Plane",
+    "company": "Název společnosti",
+    "load_error": "Nastavení se nepodařilo načíst."
+  }
+}

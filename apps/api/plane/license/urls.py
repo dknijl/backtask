@@ -4,6 +4,7 @@
 
 from django.urls import path
 
+from plane.authentication.views import CSRFTokenEndpoint
 from plane.license.api.views import (
     EmailCredentialCheckEndpoint,
     InstanceAdminEndpoint,
@@ -22,6 +23,7 @@ from plane.license.api.views import (
 
 urlpatterns = [
     path("", InstanceEndpoint.as_view(), name="instance"),
+    path("admins/csrf/", CSRFTokenEndpoint.as_view(), name="instance-admin-csrf"),
     path("admins/", InstanceAdminEndpoint.as_view(), name="instance-admins"),
     path("admins/me/", InstanceAdminUserMeEndpoint.as_view(), name="instance-admins"),
     path(

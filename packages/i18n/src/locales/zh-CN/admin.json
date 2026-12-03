@@ -1,0 +1,28 @@
+{
+  "instance_settings": {
+    "name": "实例名称",
+    "id": "实例 ID",
+    "details": "实例详情",
+    "saved": "设置已保存",
+    "authentication": "身份验证",
+    "images": "图片",
+    "menu": "菜单",
+    "back": "返回 Plane",
+    "allow_signup": "允许无需邀请即可注册",
+    "last_method": "请至少保留一种登录方式。",
+    "restrict": "仅允许实例管理员创建工作空间",
+    "test_email": "发送测试邮件",
+    "sender": "发件人邮箱",
+    "host": "主机",
+    "port": "端口",
+    "model": "模型",
+    "api_key": "API 密钥",
+    "secret": "客户端密钥",
+    "client_id": "客户端 ID",
+    "org_id": "组织 ID",
+    "sync": "启用同步",
+    "setup": "设置 Plane",
+    "company": "公司名称",
+    "load_error": "无法加载设置。"
+  }
+}

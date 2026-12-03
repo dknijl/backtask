@@ -4,9 +4,11 @@
 
 # Python imports
 import os
+from django.conf import settings
 
 # Module imports
 from plane.authentication.adapter.credential import CredentialAdapter
+from plane.authentication.laravel_member import check_member_password, credential_tag
 from plane.authentication.adapter.error import (
     AUTHENTICATION_ERROR_CODES,
     AuthenticationException,
@@ -71,7 +73,7 @@ class EmailProvider(CredentialAdapter):
                 )
 
             # Check user password
-            if not user.check_password(self.code):
+            if not check_member_password(user, self.code):
                 self.logger.warning("Authentication failed - invalid credentials")
                 raise AuthenticationException(
                     error_message=(
@@ -83,6 +85,8 @@ class EmailProvider(CredentialAdapter):
                     payload={"email": self.key},
                 )
 
+            if settings.PLANE_USER_AUTH_DRIVER == "laravel":
+                self.request.plane_verified_password = (user.pk, credential_tag(user))
             super().set_user_data({
                 "email": self.key,
                 "user": {

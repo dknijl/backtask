@@ -109,5 +109,21 @@
     "nested_pages_download_banner": {
       "title": "Zagnieżdżone strony wymagają planu płatnego. Uaktualnij, aby odblokować."
     }
+  },
+  "project_wiki": {
+    "tree": "Drzewo stron",
+    "tags": "Tagi",
+    "trash": "Kosz",
+    "recent": "Ostatnio oglądane",
+    "conflict": "Strona została zmieniona. Porównaj szkic z najnowszą wersją.",
+    "compare": "Porównaj zmiany",
+    "continue_draft": "Kontynuuj edycję szkicu",
+    "discard": "Odrzucić niezapisane zmiany?",
+    "position": "Pozycja",
+    "compare_from": "Wcześniejsza wersja",
+    "compare_to": "Późniejsza wersja",
+    "move_children": "Najpierw przenieś strony podrzędne.",
+    "notify": "Powiadom członków projektu",
+    "visibility": "Widoczność"
   }
 }

@@ -109,5 +109,21 @@
     "nested_pages_download_banner": {
       "title": "Verschachtelte Seiten erfordern einen kostenpflichtigen Plan. Führen Sie ein Upgrade durch, um sie freizuschalten."
     }
+  },
+  "project_wiki": {
+    "tree": "Seitenbaum",
+    "tags": "Tags",
+    "trash": "Papierkorb",
+    "recent": "Zuletzt angesehen",
+    "conflict": "Die Seite wurde geändert. Vergleiche deinen Entwurf mit der aktuellen Version.",
+    "compare": "Änderungen vergleichen",
+    "continue_draft": "Entwurf weiterbearbeiten",
+    "discard": "Ungespeicherte Änderungen verwerfen?",
+    "position": "Position",
+    "compare_from": "Frühere Version",
+    "compare_to": "Spätere Version",
+    "move_children": "Verschiebe zuerst die Unterseiten.",
+    "notify": "Projektmitglieder benachrichtigen",
+    "visibility": "Sichtbarkeit"
   }
 }

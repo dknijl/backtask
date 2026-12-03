@@ -58,7 +58,7 @@ export function EstimateSelect(props: EstimateSelectProps) {
     onChange,
     disabled = false,
     placeholder = "",
-    searchPlaceholder = "Search estimates...",
+    searchPlaceholder,
     onClose,
     variant,
     className,

@@ -5,6 +5,7 @@
  */
 
 import { useState } from "react";
+import { setLanguage } from "@plane/i18n";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
@@ -23,6 +24,19 @@ const popup = () => within(document.body);
 const day = (name: string) => popup().getByRole("button", { name: new RegExp(name) });
 
 describe("DateSelect", () => {
+  it("shows the day and calendar navigation in Japanese", async () => {
+    await setLanguage("ja");
+    try {
+      const user = userEvent.setup();
+      render(<DateSelect value={JUNE_2025} onChange={vi.fn()} variant="select-md" />);
+      await user.click(screen.getByRole("button", { name: "2025/06/01" }));
+      expect(popup().getByRole("button", { name: /2025年6月15日/ })).toBeTruthy();
+      expect(popup().getByRole("button", { name: "次の月へ" })).toBeTruthy();
+    } finally {
+      await setLanguage("en");
+    }
+  });
+
   it("opens the calendar and reports the picked day", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();

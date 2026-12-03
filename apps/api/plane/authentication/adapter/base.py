@@ -9,6 +9,9 @@ import uuid
 from io import BytesIO
 
 from django.conf import settings
+from django.db import transaction
+from plane.authentication.auth_mail import record_account_notice
+from plane.authentication.credentials import new_password_verifier
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
 from plane.utils.url_security import pinned_fetch_following_redirects
@@ -26,6 +29,7 @@ from plane.utils.exception_logger import log_exception
 from plane.utils.host import base_host
 from plane.utils.ip_address import get_client_ip
 from plane.authentication.utils.password import is_password_strong
+from plane.authentication.laravel_member import credential_tag
 
 from .error import AUTHENTICATION_ERROR_CODES, AuthenticationException
 
@@ -100,9 +104,9 @@ class Adapter:
         """Check if sign up is enabled or not and raise exception if not enabled"""
 
         # Get configuration value
-        (ENABLE_SIGNUP,) = get_configuration_value([
-            {"key": "ENABLE_SIGNUP", "default": os.environ.get("ENABLE_SIGNUP", "1")}
-        ])
+        (ENABLE_SIGNUP,) = get_configuration_value(
+            [{"key": "ENABLE_SIGNUP", "default": os.environ.get("ENABLE_SIGNUP", "1")}]
+        )
 
         # Check if sign up is disabled and invite is present or not
         if ENABLE_SIGNUP == "0" and not WorkspaceMemberInvite.objects.filter(email=email).exists():
@@ -228,26 +232,47 @@ class Adapter:
             # Return None if upload fails, so original URL can be used as fallback
             return None
 
+    @transaction.atomic
     def save_user_data(self, user):
         # Update user details
         user.last_login_medium = self.provider
         user.last_active = timezone.now()
         user.last_login_time = timezone.now()
         user.last_login_ip = get_client_ip(request=self.request)
-        user.last_login_uagent = self.request.META.get("HTTP_USER_AGENT")
+        user.last_login_uagent = self.request.META.get("HTTP_USER_AGENT", "")
         user.token_updated_at = timezone.now()
         # Activate provisioned accounts that have never been deactivated.
         # Explicitly-deactivated accounts are rejected earlier in
         # complete_login_or_signup() before this method is ever reached.
         # Save first so activation is persisted before the email side-effect fires.
-        was_inactive = not user.is_active
-        user.is_active = True
-        user.save()
-        if was_inactive:
-            try:
-                user_activation_email.delay(base_host(request=self.request), user.id)
-            except Exception as e:
-                log_exception(e)
+        activated = False
+        if not user.is_active:
+            # A concurrent deactivation must win over first-time account activation.
+            activated = User.objects.filter(pk=user.pk, is_active=False, last_logout_time__isnull=True).update(
+                is_active=True
+            )
+            user.refresh_from_db(fields=["is_active"])
+        user.save(
+            update_fields=[
+                "last_login_medium",
+                "last_active",
+                "last_login_time",
+                "last_login_ip",
+                "last_login_uagent",
+                "token",
+                "token_updated_at",
+                "updated_at",
+                "avatar",
+                "avatar_asset",
+                *([] if settings.PLANE_USER_AUTH_DRIVER == "laravel" else ["is_email_verified"]),
+            ]
+        )
+        if activated:
+            site = base_host(request=self.request)
+            if settings.PLANE_AUTH_MAIL_DRIVER == "laravel":
+                record_account_notice("activated", user.email, site)
+            else:
+                transaction.on_commit(lambda: user_activation_email.delay(site, user.id), robust=True)
         return user
 
     def delete_old_avatar(self, user):
@@ -262,7 +287,7 @@ class Adapter:
                 asset.delete()
                 user.avatar_asset = None
                 user.avatar = ""
-                user.save()
+                user.save(update_fields=["avatar", "avatar_asset", "updated_at"])
             return
         except FileAsset.DoesNotExist:
             # Not the user's own asset: drop the link without touching the asset
@@ -301,7 +326,7 @@ class Adapter:
         else:
             user.avatar = avatar
 
-        user.save()
+        user.save(update_fields=["first_name", "last_name", "display_name", "avatar", "avatar_asset", "updated_at"])
         return user
 
     def complete_login_or_signup(self):
@@ -313,6 +338,12 @@ class Adapter:
 
         # Check if the user is present
         user = User.objects.filter(email=email).first()
+        verified = getattr(self.request, "plane_verified_password", None)
+        if verified and (not user or verified != (user.pk, credential_tag(user))):
+            raise AuthenticationException(
+                error_code=AUTHENTICATION_ERROR_CODES["AUTHENTICATION_FAILED_SIGN_IN"],
+                error_message="AUTHENTICATION_FAILED_SIGN_IN",
+            )
 
         # Reject explicitly-deactivated accounts (GHSA-rmmf-rj2q-3rrg).
         # The deactivation endpoint always sets last_logout_time, so using it
@@ -353,7 +384,7 @@ class Adapter:
 
             # Check if password is autoset
             if self.user_data.get("user").get("is_password_autoset"):
-                user.set_password(uuid.uuid4().hex)
+                user.password = new_password_verifier(uuid.uuid4().hex)
                 user.is_password_autoset = True
                 user.is_email_verified = True
 
@@ -362,7 +393,7 @@ class Adapter:
                 # Validate password
                 self.validate_password(email)
                 # Set password
-                user.set_password(self.code)
+                user.password = new_password_verifier(self.code)
                 user.is_password_autoset = False
 
             # Set user details
@@ -371,7 +402,9 @@ class Adapter:
             user.first_name = first_name if first_name else ""
             user.last_name = last_name if last_name else ""
 
-            user.save()
+            with transaction.atomic():
+                user.save(force_insert=True)
+                Profile.objects.create(user=user)
 
             # Download and upload avatar
             avatar = self.user_data.get("user", {}).get("avatar", "")
@@ -384,12 +417,11 @@ class Adapter:
                 else:
                     user.avatar = avatar
 
-            # Create profile
-            Profile.objects.create(user=user)
-
         elif self.user_data.get("user").get("is_password_autoset"):
             # A magic code or OAuth sign-in proves control of the mailbox
             user.is_email_verified = True
+            if settings.PLANE_USER_AUTH_DRIVER == "laravel":
+                User.objects.filter(pk=user.pk, email=email).update(is_email_verified=True)
 
         # Check if IDP sync is enabled and user is not signing up
         if self.check_sync_enabled() and not is_signup:

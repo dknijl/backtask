@@ -1,0 +1,26 @@
+services:
+  plane:
+    image: ${PLANE_NATIVE_IMAGE:-plane-native:local}
+    environment:
+      APP_ENV: production
+      PLANE_CONNECTIONS_PER_IP: ${PLANE_CONNECTIONS_PER_IP:-128}
+      APP_KEY: ${APP_KEY:?Set an application key}
+      APP_URL: ${APP_URL:-http://127.0.0.1:8000}
+      SECRET_KEY: ${SECRET_KEY:-}
+      DB_CONNECTION: sqlite
+      EMAIL_HOST: ${EMAIL_HOST:-}
+      EMAIL_PORT: ${EMAIL_PORT:-587}
+      EMAIL_FROM: ${EMAIL_FROM:-}
+      EMAIL_USE_TLS: ${EMAIL_USE_TLS:-1}
+      EMAIL_USE_SSL: ${EMAIL_USE_SSL:-0}
+      EMAIL_HOST_USER: ${EMAIL_HOST_USER:-}
+      EMAIL_HOST_PASSWORD: ${EMAIL_HOST_PASSWORD:-}
+    command: ["php", "artisan", "serve", "--host=0.0.0.0", "--port=8080", "--no-reload"]
+    ports:
+      - "${PLANE_BIND_ADDRESS:-127.0.0.1}:${PLANE_PORT:-8000}:8080"
+    volumes:
+      - local:/var/www/plane/storage/framework/plane
+    restart: unless-stopped
+
+volumes:
+  local:

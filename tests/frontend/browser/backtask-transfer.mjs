@@ -1,0 +1,36 @@
+import assert from "node:assert/strict";
+export async function transferJourney(page,{origin,projectUrl,projectApi,base,write,issue}){
+  const destination=await(await write(base,{name:"引き継ぎ先",identifier:"NEXT"})).json();
+  const old=origin+"/sample-team/browse/DESIGN-"+issue.sequence_id+"/";
+  await page.goto(old);
+  await page.getByRole("button",{name:"課題を複製",exact:true}).click();
+  const dialog=page.getByRole("dialog",{name:"課題を複製"});
+  await dialog.locator("input").fill("複製した課題");
+  await dialog.getByRole("button",{name:"確認",exact:true}).click();
+  await page.getByRole("heading",{name:"複製した課題",exact:true}).waitFor();
+  await page.goto(old);
+  await page.getByRole("button",{name:"課題を移動",exact:true}).click();
+  const move=page.getByRole("dialog",{name:"課題を移動"});
+  await move.locator("select").selectOption(destination.id);
+  await move.getByRole("button",{name:"プレビュー",exact:true}).click();
+  await move.getByRole("button",{name:"確認",exact:true}).click();
+  await page.waitForURL("**/browse/NEXT-1/");
+  await page.getByRole("heading",{name:issue.name,exact:true}).waitFor();
+  await page.waitForLoadState("networkidle");
+  await page.goto(old);
+  await page.getByRole("heading",{name:issue.name,exact:true}).waitFor();
+  assert.match(page.url(),/\/browse\/NEXT-1\/?$/u);
+  await page.goto(origin+projectUrl+"issues/");
+  await page.getByRole("link",{name:/複製した課題/}).click();
+  await page.locator(".issue-detail").getByRole("button",{name:"削除",exact:true}).click();
+  await page.locator(".issue-detail").getByRole("button",{name:"確認",exact:true}).click();
+  await page.getByRole("button",{name:"表示",exact:true}).click();
+  await page.getByRole("button",{name:"削除済みの課題",exact:true}).click();
+  const trash=page.getByRole("dialog",{name:"削除済みの課題"});
+  await trash.getByText(/^復元期限/).waitFor();
+  await trash.getByRole("button",{name:"課題を復元",exact:true}).click();
+  await trash.getByRole("button",{name:"課題を復元",exact:true}).waitFor({state:"detached"});
+  await trash.getByRole("button",{name:"閉じる",exact:true}).click();
+  await page.getByRole("link",{name:/複製した課題/}).waitFor();
+  assert.ok((await page.request.get(origin+projectApi+"issues/")).ok());
+}

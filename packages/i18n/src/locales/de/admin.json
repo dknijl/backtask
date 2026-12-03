@@ -1,0 +1,28 @@
+{
+  "instance_settings": {
+    "name": "Instanzname",
+    "id": "Instanz-ID",
+    "details": "Instanzdetails",
+    "saved": "Einstellungen gespeichert",
+    "authentication": "Authentifizierung",
+    "images": "Bilder",
+    "menu": "Menü",
+    "back": "Zurück zu Plane",
+    "allow_signup": "Registrierung ohne Einladung zulassen",
+    "last_method": "Mindestens eine Anmeldemethode muss aktiviert bleiben.",
+    "restrict": "Nur Instanzadministratoren dürfen Arbeitsbereiche erstellen",
+    "test_email": "Test-E-Mail senden",
+    "sender": "Absenderadresse",
+    "host": "Host",
+    "port": "Port",
+    "model": "Modell",
+    "api_key": "API-Schlüssel",
+    "secret": "Client-Geheimnis",
+    "client_id": "Client-ID",
+    "org_id": "Organisations-ID",
+    "sync": "Synchronisierung aktivieren",
+    "setup": "Plane einrichten",
+    "company": "Firmenname",
+    "load_error": "Einstellungen konnten nicht geladen werden."
+  }
+}

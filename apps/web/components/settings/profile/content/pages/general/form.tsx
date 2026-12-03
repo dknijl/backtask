@@ -358,6 +358,9 @@ export const GeneralProfileSettingsForm = observer(function GeneralProfileSettin
                 <button
                   type="button"
                   className="btn w-fit text-caption-sm-regular text-secondary underline"
+                  aria-haspopup="dialog"
+                  aria-expanded={isChangeEmailModalOpen}
+                  aria-controls="change-email-dialog"
                   onClick={() => setIsChangeEmailModalOpen(true)}
                 >
                   {t("account_settings.profile.change_email_modal.title")}

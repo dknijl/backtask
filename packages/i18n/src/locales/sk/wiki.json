@@ -109,5 +109,21 @@
     "nested_pages_download_banner": {
       "title": "Vnorené stránky vyžadujú platený plán. Upgradujte a odomknite ich."
     }
+  },
+  "project_wiki": {
+    "tree": "Strom stránok",
+    "tags": "Štítky",
+    "trash": "Kôš",
+    "recent": "Naposledy zobrazené",
+    "conflict": "Stránka sa zmenila. Porovnajte koncept s najnovšou verziou.",
+    "compare": "Porovnať zmeny",
+    "continue_draft": "Pokračovať v úprave konceptu",
+    "discard": "Zahodiť neuložené zmeny?",
+    "position": "Poradie",
+    "compare_from": "Staršia verzia",
+    "compare_to": "Novšia verzia",
+    "move_children": "Najprv presuňte podradené stránky.",
+    "notify": "Upozorniť členov projektu",
+    "visibility": "Viditeľnosť"
   }
 }

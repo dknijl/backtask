@@ -3,7 +3,10 @@
 ## Commands
 
 - `pnpm dev` - Start all dev servers (web:3000, admin:3001, space:3002, live:3100); the API runs in Docker via `docker-compose-local.yml` on :8000
-- `pnpm build` - Build all packages and apps
+- `npm ci` and `npm run build` - Install and build the native Web, Admin and Space entries
+- `php artisan serve` - Start the native local application with SQLite, the worker, scheduler and collaboration listener
+- `php vendor/bin/phpunit` - Run the PHP contracts with local SQLite. Set `PLANE_TEST_PG_SOCKET` to run the native database contracts against disposable PostgreSQL
+- `pnpm build:legacy` - Build the retained comparison apps and packages through Turbo
 - `pnpm check` - Run all checks (format, lint, types)
 - `pnpm check:lint` - OxLint across all packages
 - `pnpm check:types` - TypeScript type checking
@@ -21,6 +24,7 @@
 - **State Management**: MobX stores live in each app's `store/` folder (`apps/web/store`, `apps/space/store`, `apps/admin/store`); stores shared across apps go in `packages/shared-state`
 - **Testing**: All features require unit tests, use existing test framework per package
 - **Components**: Primitives come from the published `@makeplane/propel` npm package (`@makeplane/propel/components/*`, `elements/*`, `icons`); composite/Plane-specific components live in `@plane/blocks` (`packages/blocks`, subpath imports only, e.g. `@plane/blocks/toast`)
+- **Svelte Admin**: The `admin` workspace lives in `apps/admin-svelte`. Use shared theme tokens and `@plane/i18n/client` for UI text, including accessible labels. Japanese is the default.
 
 ## Backend dependencies (uv)
 

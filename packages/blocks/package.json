@@ -11,6 +11,10 @@
   "exports": {
     "./activity": "./dist/activity/index.js",
     "./auth": "./dist/auth/index.js",
+    "./auth/svelte": "./src/auth/svelte/member-auth.tsx",
+    "./auth/account": "./src/auth/svelte/account.tsx",
+    "./auth/svelte-host": "./src/auth/svelte/host.tsx",
+    "./auth/recovery": "./src/auth/svelte/recovery.tsx",
     "./breadcrumb": "./dist/breadcrumb/index.js",
     "./card": "./dist/card/index.js",
     "./charts/area-chart": "./dist/charts/area-chart/index.js",
@@ -73,11 +77,14 @@
     "lodash-es": "catalog:",
     "lucide-react": "catalog:",
     "react": "catalog:",
+    "react-day-picker": "catalog:",
     "react-dom": "catalog:",
     "recharts": "catalog:",
+    "svelte": "catalog:",
     "use-font-face-observer": "catalog:"
   },
   "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "catalog:",
     "@plane/tailwind-config": "workspace:*",
     "@plane/typescript-config": "workspace:*",
     "@testing-library/react": "catalog:",

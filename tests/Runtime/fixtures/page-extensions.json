@@ -1,0 +1,144 @@
+{
+  "title": "追加書式",
+  "snapshot": "BAKbhpboDQCHiOKshAwFAwVlbW9qaSgAm4aW6A0ABG5hbWUBdwVzbWlsZQT+ssLPDQAHAQV0aXRsZQMHaGVhZGluZwcA/rLCzw0ABgQA/rLCzw0BDOi/veWKoOabuOW8jygA/rLCzw0ABWxldmVsAX0BL4jirIQMAAcBB2RlZmF1bHQDCXBhcmFncmFwaAcAiOKshAwAAwdtZW50aW9uKACI4qyEDAECaWQBdwbkvZDol6QhAIjirIQMARFlbnRpdHlfaWRlbnRpZmllcgEoAIjirIQMAQtlbnRpdHlfbmFtZQF3DHVzZXJfbWVudGlvboeI4qyEDAEGBgCI4qyEDAULY3VzdG9tQ29sb3IveyJjb2xvciI6IiNkZWFkMDAiLCJiYWNrZ3JvdW5kQ29sb3IiOiIjYWJjZGVmIn2EiOKshAwGA+iJsoaI4qyEDAcLY3VzdG9tQ29sb3IEbnVsbIeI4qyEDAADEGNhbGxvdXRDb21wb25lbnQHAIjirIQMCQMJcGFyYWdyYXBoBwCI4qyEDAoGBACI4qyEDAsM5YWx5pyJ44Oh44OiKACI4qyEDAkPZGF0YS1pY29uLWNvbG9yAX8oAIjirIQMCQ5kYXRhLWljb24tbmFtZQF/KACI4qyEDAkSZGF0YS1lbW9qaS11bmljb2RlAXcGMTI4MTYxKACI4qyEDAkOZGF0YS1lbW9qaS11cmwBd0podHRwczovL2Nkbi5qc2RlbGl2ci5uZXQvbnBtL2Vtb2ppLWRhdGFzb3VyY2UtYXBwbGUvaW1nL2FwcGxlLzY0LzFmNGExLnBuZygAiOKshAwJEGRhdGEtbG9nby1pbi11c2UBdwVlbW9qaSgAiOKshAwJD2RhdGEtYmFja2dyb3VuZAF/KACI4qyEDAkPZGF0YS1ibG9jay10eXBlAXcRY2FsbG91dC1jb21wb25lbnSHiOKshAwJAxVpc3N1ZS1lbWJlZC1jb21wb25lbnQhAIjirIQMFxFlbnRpdHlfaWRlbnRpZmllcgEhAIjirIQMFxJwcm9qZWN0X2lkZW50aWZpZXIBKACI4qyEDBcUd29ya3NwYWNlX2lkZW50aWZpZXIBdwNkZXYoAIjirIQMFwJpZAF3A2FiYygAiOKshAwXC2VudGl0eV9uYW1lAXcFaXNzdWWHiOKshAwXAwV0YWJsZQcAiOKshAwdAwh0YWJsZVJvdwcAiOKshAweAwt0YWJsZUhlYWRlcgcAiOKshAwfAwlwYXJhZ3JhcGgHAIjirIQMIAYEAIjirIQMIQFhKACI4qyEDB8HY29sc3BhbgF9ASgAiOKshAwfB3Jvd3NwYW4BfQEoAIjirIQMHwhjb2x3aWR0aAF1AX2WAigAiOKshAwfCmJhY2tncm91bmQBdwcjYWFiYmNjh4jirIQMHwMJdGFibGVDZWxsBwCI4qyEDCcDCXBhcmFncmFwaAcAiOKshAwoBgQAiOKshAwpAXgoAIjirIQMJwdjb2xzcGFuAX0BKACI4qyEDCcHcm93c3BhbgF9ASgAiOKshAwnCGNvbHdpZHRoAXUBfZYCKACI4qyEDCcKYmFja2dyb3VuZAF3ByNhYWJiY2MoAIjirIQMJwl0ZXh0Q29sb3IBdwcjY2NlZWZmKACI4qyEDB4KYmFja2dyb3VuZAF3ByNhYWJiY2MoAIjirIQMHgl0ZXh0Q29sb3IBdwcjY2NlZWZmA5iy088BAKiI4qyEDAMBdyRiYjc2ZGQ2MC03ZjQ5LTQ4MzYtYjFkMC1mMjI3ZjZmYWNkYzWoiOKshAwYAXckYmI3NmRkNjAtN2Y0OS00ODM2LWIxZDAtZjIyN2Y2ZmFjZGM1qIjirIQMGQF3JGU0ZTQ3NjgzLWY3ZDktNGQ0YS1hMzFmLTkyMGQ5NDA3MWQyMgGI4qyEDAIDARgC",
+  "html": "<p class=\"editor-paragraph-block\"><mention-component id=\"佐藤\" entity_identifier=\"bb76dd60-7f49-4836-b1d0-f227f6facdc5\" entity_name=\"user_mention\"></mention-component><span data-text-color=\"#dead00\" style=\"color: #dead00; background-color: #abcdef;\" data-background-color=\"#abcdef\">色</span><span data-name=\"smile\" data-type=\"emoji\">😄</span></p><div data-emoji-unicode=\"128161\" data-emoji-url=\"https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f4a1.png\" data-logo-in-use=\"emoji\" data-block-type=\"callout-component\"><p class=\"editor-paragraph-block\">共有メモ</p></div><issue-embed-component entity_identifier=\"bb76dd60-7f49-4836-b1d0-f227f6facdc5\" project_identifier=\"e4e47683-f7d9-4d4a-a31f-920d94071d22\" workspace_identifier=\"dev\" id=\"abc\" entity_name=\"issue\"></issue-embed-component><table><tbody><tr background=\"#aabbcc\" textcolor=\"#cceeff\" style=\"background-color: #aabbcc; color: #cceeff;\"><th colspan=\"1\" rowspan=\"1\" colwidth=\"150\" background=\"#aabbcc\" style=\"background-color: #aabbcc;\"><p class=\"editor-paragraph-block\">a</p></th><td colspan=\"1\" rowspan=\"1\" colwidth=\"150\" background=\"#aabbcc\" textcolor=\"#cceeff\" style=\"background-color: #aabbcc; color: #cceeff;\"><p class=\"editor-paragraph-block\">x</p></td></tr></tbody></table>",
+  "json": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "paragraph",
+        "attrs": {
+          "textAlign": null
+        },
+        "content": [
+          {
+            "type": "mention",
+            "attrs": {
+              "id": "佐藤",
+              "entity_identifier": "bb76dd60-7f49-4836-b1d0-f227f6facdc5",
+              "entity_name": "user_mention"
+            }
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "customColor",
+                "attrs": {
+                  "color": "#dead00",
+                  "backgroundColor": "#abcdef"
+                }
+              }
+            ],
+            "text": "色"
+          },
+          {
+            "type": "emoji",
+            "attrs": {
+              "name": "smile"
+            }
+          }
+        ]
+      },
+      {
+        "type": "calloutComponent",
+        "attrs": {
+          "id": null,
+          "data-emoji-unicode": "128161",
+          "data-emoji-url": "https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f4a1.png",
+          "data-logo-in-use": "emoji",
+          "data-block-type": "callout-component"
+        },
+        "content": [
+          {
+            "type": "paragraph",
+            "attrs": {
+              "textAlign": null
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "共有メモ"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "issue-embed-component",
+        "attrs": {
+          "entity_identifier": "bb76dd60-7f49-4836-b1d0-f227f6facdc5",
+          "project_identifier": "e4e47683-f7d9-4d4a-a31f-920d94071d22",
+          "workspace_identifier": "dev",
+          "id": "abc",
+          "entity_name": "issue"
+        }
+      },
+      {
+        "type": "table",
+        "content": [
+          {
+            "type": "tableRow",
+            "attrs": {
+              "background": "#aabbcc",
+              "textColor": "#cceeff"
+            },
+            "content": [
+              {
+                "type": "tableHeader",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": [
+                    150
+                  ],
+                  "background": "#aabbcc"
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "attrs": {
+                      "textAlign": null
+                    },
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "a"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": [
+                    150
+                  ],
+                  "background": "#aabbcc",
+                  "textColor": "#cceeff"
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "attrs": {
+                      "textAlign": null
+                    },
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "x"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -7,6 +7,9 @@
   "scripts": {
     "dev": "react-router dev --port 3000",
     "build": "react-router build",
+    "test:project-invite-browser": "node --test tests/project-invitation.browser.test.ts",
+    "test:account-settings-browser": "node --test tests/account-settings.browser.test.ts",
+    "test:member-auth-browser": "node --test tests/member-auth.browser.test.ts",
     "preview": "react-router build && serve -s build/client -l 3000",
     "start": "serve -s build/client -l 3000",
     "clean": "rm -rf .turbo && rm -rf .next && rm -rf .react-router && rm -rf node_modules && rm -rf dist && rm -rf build",
@@ -64,6 +67,7 @@
     "recharts": "catalog:",
     "serve": "catalog:",
     "smooth-scroll-into-view-if-needed": "catalog:",
+    "svelte": "catalog:",
     "swr": "catalog:",
     "use-font-face-observer": "catalog:",
     "uuid": "catalog:"
@@ -72,6 +76,7 @@
     "@plane/tailwind-config": "workspace:*",
     "@plane/typescript-config": "workspace:*",
     "@react-router/dev": "catalog:",
+    "@sveltejs/vite-plugin-svelte": "catalog:",
     "@tailwindcss/postcss": "catalog:",
     "@tailwindcss/typography": "catalog:",
     "@types/lodash-es": "catalog:",
@@ -79,6 +84,7 @@
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "dotenv": "catalog:",
+    "playwright-core": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
     "vite-tsconfig-paths": "catalog:"

@@ -1,6 +1,10 @@
 .git
 **/*.pyc
 **/.env
+**/native.env
+/plane-native/
+/plane-native-install/
+/plane-native-swarm/
 **/venv
 **/.venv
 node_modules/

@@ -24,7 +24,6 @@ interface ResizableSidebarProps {
   peekDuration?: number;
   toggleCollapsed: (value?: boolean) => void;
   onWidthChange?: (width: number) => void;
-  onCollapsedChange?: (collapsed: boolean) => void;
   className?: string;
   children?: ReactElement;
   extendedSidebar?: ReactElement;
@@ -38,7 +37,6 @@ export function ResizableSidebar({
   peekDuration = 500,
   isCollapsed = false,
   toggleCollapsed: toggleCollapsedProp,
-  onCollapsedChange,
   width,
   setWidth,
   onWidthChange,
@@ -198,17 +196,13 @@ export function ResizableSidebar({
     onWidthChange?.(width);
   }, [width, onWidthChange]);
 
-  useEffect(() => {
-    onCollapsedChange?.(isCollapsed);
-  }, [isCollapsed, onCollapsedChange]);
-
   return (
     <>
       {/* Main Sidebar */}
       <div
         id="main-sidebar"
         className={cn(
-          "z-20 h-full border-r border-subtle bg-surface-1",
+          "z-20 h-full border-r border-subtle bg-surface-1 max-md:absolute max-md:z-30",
           !isResizing && "transition-all duration-300 ease-in-out",
           isCollapsed ? "w-0 translate-x-[-100%] opacity-0" : "translate-x-0 opacity-100",
           isMobile && "absolute z-30",

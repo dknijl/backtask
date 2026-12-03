@@ -9,7 +9,7 @@ import { observer } from "mobx-react";
 import { useSearchParams } from "next/navigation";
 // plane imports
 import { Banner } from "@makeplane/propel/components/banner";
-import { OAuthOptions } from "@plane/blocks/auth";
+import { MemberProviders } from "@plane/blocks/auth/svelte";
 import { useTranslation } from "@plane/i18n";
 // helpers
 import type { TAuthErrorInfo } from "@/helpers/authentication.helper";
@@ -136,10 +136,10 @@ export const AuthRoot = observer(function AuthRoot(props: TAuthRoot) {
         currentAuthStep={authStep}
       />
       {isOAuthEnabled && (
-        <OAuthOptions
+        <MemberProviders
           options={oAuthOptions}
           compact={authStep === EAuthSteps.PASSWORD}
-          showDivider={isEmailBasedAuthEnabled}
+          showDivider={!!isEmailBasedAuthEnabled}
         />
       )}
       {isEmailBasedAuthEnabled && (

@@ -1,0 +1,28 @@
+{
+  "instance_settings": {
+    "name": "インスタンス名",
+    "id": "インスタンス ID",
+    "details": "インスタンス情報",
+    "saved": "設定を保存しました",
+    "authentication": "認証",
+    "images": "画像",
+    "menu": "メニュー",
+    "back": "Plane に戻る",
+    "allow_signup": "招待なしでのユーザー登録を許可する",
+    "last_method": "ログイン方法を少なくとも1つ有効にしてください。",
+    "restrict": "ワークスペースの作成をインスタンス管理者に限定する",
+    "test_email": "テストメールを送信",
+    "sender": "送信元メールアドレス",
+    "host": "ホスト名",
+    "port": "ポート番号",
+    "model": "モデル",
+    "api_key": "API キー",
+    "secret": "クライアントシークレット",
+    "client_id": "クライアント ID",
+    "org_id": "組織 ID",
+    "sync": "同期を有効にする",
+    "setup": "Plane の初期設定",
+    "company": "会社名",
+    "load_error": "設定を読み込めませんでした。"
+  }
+}

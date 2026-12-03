@@ -6,6 +6,7 @@
 
 import { observer } from "mobx-react";
 // plane imports
+import { useTranslation } from "@plane/i18n";
 import { setPromiseToast } from "@plane/blocks/toast";
 import type { IProject } from "@plane/types";
 import { Switch } from "@makeplane/propel/components/switch";
@@ -27,6 +28,7 @@ type Props = {
 export const ProjectSettingsFeatureControlItem = observer(function ProjectSettingsFeatureControlItem(props: Props) {
   const { description, disabled, featureProperty, projectId, title, value, workspaceSlug } = props;
   // store hooks
+  const { t } = useTranslation();
   const { getProjectById, updateProject } = useProject();
   // derived values
   const currentProjectDetails = getProjectById(projectId);
@@ -41,18 +43,15 @@ export const ProjectSettingsFeatureControlItem = observer(function ProjectSettin
     const updateProjectPromise = updateProject(workspaceSlug, projectId, settingsPayload);
 
     setPromiseToast(updateProjectPromise, {
-      loading: "Updating project feature...",
+      loading: t("saving"),
       success: {
-        title: "Success!",
-        message: () => "Project feature updated successfully.",
+        title: t("toast.success"),
+        message: () => t("entity.update.success", { entity: t("general_settings") }),
       },
       error: {
-        title: "Error!",
-        message: () => "Something went wrong while updating project feature. Please try again.",
+        title: t("toast.error"),
+        message: () => t("entity.update.failed", { entity: t("general_settings") }),
       },
-    });
-    void updateProjectPromise.then(() => {
-      return undefined;
     });
   };
 

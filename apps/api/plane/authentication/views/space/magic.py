@@ -17,7 +17,6 @@ from rest_framework.views import APIView
 # Module imports
 from plane.authentication.provider.credentials.magic_code import MagicCodeProvider
 from plane.authentication.utils.login import user_login
-from plane.bgtasks.magic_link_code_task import magic_link
 from plane.license.models import Instance
 from plane.authentication.utils.host import base_host
 from plane.db.models import User
@@ -51,9 +50,7 @@ class MagicGenerateSpaceEndpoint(APIView):
         try:
             validate_email(email)
             adapter = MagicCodeProvider(request=request, key=email)
-            key, token = adapter.initiate()
-            # If the smtp is configured send through here
-            magic_link.delay(email, key, token)
+            key = adapter.issue_and_send()
             return Response({"key": str(key)}, status=status.HTTP_200_OK)
         except AuthenticationException as e:
             return Response(e.get_error_dict(), status=status.HTTP_400_BAD_REQUEST)

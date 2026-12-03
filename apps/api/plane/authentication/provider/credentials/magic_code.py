@@ -3,9 +3,15 @@
 # See the LICENSE file for details.
 
 # Python imports
+import hashlib
 import json
 import os
 import secrets
+
+from django.conf import settings
+
+from plane.authentication.auth_mail import send_magic_code
+from plane.authentication.laravel_bridge import SessionAuthorityUnavailable, private_post
 
 
 # Module imports
@@ -39,10 +45,10 @@ class MagicCodeProvider(CredentialAdapter):
     # would race and let parallel requests exceed the cap.
     _INCREMENT_COUNTER_SCRIPT = (
         'local count = redis.call("INCR", KEYS[1]) '
-        'if count == 1 then '
+        "if count == 1 then "
         '    redis.call("EXPIRE", KEYS[1], tonumber(ARGV[1])) '
-        'end '
-        'return count'
+        "end "
+        "return count"
     )
 
     @staticmethod
@@ -82,13 +88,46 @@ class MagicCodeProvider(CredentialAdapter):
         self.key = key
         self.code = code
 
-    def initiate(self):
+    @staticmethod
+    def _epoch():
+        return hashlib.sha256(settings.PLANE_USER_SESSION_EPOCH.encode()).hexdigest()
+
+    def _redis_key(self, public_key):
+        return f"{public_key}:{self._epoch()}" if settings.PLANE_USER_SESSION_EPOCH else public_key
+
+    def issue_and_send(self):
+        email = str(self.key)
+        key = f"magic_{email}"
+        if settings.PLANE_USER_AUTH_DRIVER != "laravel":
+            token = self._issue_redis_code()
+            send_magic_code(email, key, token)
+            return key
+
+        body = {"email": email, "epoch": self._epoch()}
+        driver = settings.PLANE_AUTH_MAIL_DRIVER
+        response = private_post("member-magic-issue", body={**body, "mail_driver": driver})
+        if response.status_code == 429:
+            self._raise_for_email("EMAIL_CODE_ATTEMPT_EXHAUSTED", email)
+        if driver == "laravel" and response.status_code == 202:
+            return key
+        if driver != "celery" or response.status_code != 200:
+            raise SessionAuthorityUnavailable
+        try:
+            code = response.json()["code"]
+            if not isinstance(code, str) or len(code) != 8 or not code.isascii() or not code.isdigit():
+                raise SessionAuthorityUnavailable
+        except (KeyError, ValueError, TypeError) as exc:
+            raise SessionAuthorityUnavailable from exc
+        send_magic_code(email, key, code)
+        return key
+
+    def _issue_redis_code(self):
         ## Generate a random token
         token = str(secrets.randbelow(90000000) + 10000000)
 
         ri = redis_instance()
 
-        key = "magic_" + str(self.key)
+        key = self._redis_key("magic_" + str(self.key))
 
         issued = int(
             ri.eval(
@@ -99,18 +138,7 @@ class MagicCodeProvider(CredentialAdapter):
             )
         )
         if issued > self.MAX_CODES_PER_WINDOW:
-            email = str(self.key)
-            if User.objects.filter(email=email).exists():
-                raise AuthenticationException(
-                    error_code=AUTHENTICATION_ERROR_CODES["EMAIL_CODE_ATTEMPT_EXHAUSTED_SIGN_IN"],
-                    error_message="EMAIL_CODE_ATTEMPT_EXHAUSTED_SIGN_IN",
-                    payload={"email": email},
-                )
-            raise AuthenticationException(
-                error_code=AUTHENTICATION_ERROR_CODES["EMAIL_CODE_ATTEMPT_EXHAUSTED_SIGN_UP"],
-                error_message="EMAIL_CODE_ATTEMPT_EXHAUSTED_SIGN_UP",
-                payload={"email": email},
-            )
+            self._raise_for_email("EMAIL_CODE_ATTEMPT_EXHAUSTED", str(self.key))
 
         # current_attempt is kept only so pre-upgrade pods can read the record
         # during a rolling deploy; drop it next release.
@@ -118,7 +146,7 @@ class MagicCodeProvider(CredentialAdapter):
         # Reset the verify-attempt counter so each newly issued token starts
         # with a fresh budget of MAX_VERIFY_ATTEMPTS.
         ri.delete(self._verify_attempts_key(key))
-        return key, token
+        return token
 
     @staticmethod
     def _raise_for_email(error, email):
@@ -132,10 +160,23 @@ class MagicCodeProvider(CredentialAdapter):
         )
 
     def set_user_data(self):
+        email = str(self.key).removeprefix("magic_")
+        if settings.PLANE_USER_AUTH_DRIVER == "laravel":
+            response = private_post(
+                "member-magic-consume", body={"email": email, "code": self.code, "epoch": self._epoch()}
+            )
+            if response.status_code == 204:
+                self._set_verified_email(email)
+                return
+            errors = {401: "INVALID_MAGIC_CODE", 410: "EXPIRED_MAGIC_CODE", 429: "EMAIL_CODE_ATTEMPT_EXHAUSTED"}
+            if response.status_code in errors:
+                self._raise_for_email(errors[response.status_code], email)
+            raise SessionAuthorityUnavailable
+
         ri = redis_instance()
-        email = str(self.key).replace("magic_", "", 1)
-        attempts_key = self._verify_attempts_key(self.key)
-        if ri.exists(self.key):
+        key = self._redis_key(self.key)
+        attempts_key = self._verify_attempts_key(key)
+        if ri.exists(key):
             # Count the attempt before comparing, so at most MAX_VERIFY_ATTEMPTS
             # codes are compared against a token, including concurrent ones.
             # The Lua script sets the TTL only on the first increment, so the
@@ -143,32 +184,21 @@ class MagicCodeProvider(CredentialAdapter):
             # -1 (no expiry), 0 (under one second left) or a positive int.
             # Clamp to >=1 because EXPIRE key 0 deletes the key immediately,
             # which would reset the count.
-            remaining_ttl = ri.ttl(self.key)
+            remaining_ttl = ri.ttl(key)
             if remaining_ttl is None or remaining_ttl <= 0:
                 remaining_ttl = 1
             verify_attempts = int(ri.eval(self._INCREMENT_COUNTER_SCRIPT, 1, attempts_key, remaining_ttl))
 
             # Read the token after counting the attempt: a token removed in the
             # meantime is reported as expired rather than compared.
-            raw = ri.get(self.key)
+            raw = ri.get(key)
             exhausted = verify_attempts > self.MAX_VERIFY_ATTEMPTS
             if raw is not None and not exhausted:
                 data = json.loads(raw)
                 if str(data["token"]) == str(self.code):
-                    super().set_user_data(
-                        {
-                            "email": data["email"],
-                            "user": {
-                                "avatar": "",
-                                "first_name": "",
-                                "last_name": "",
-                                "provider_id": "",
-                                "is_password_autoset": True,
-                            },
-                        }
-                    )
+                    self._set_verified_email(data["email"])
                     # Delete the token and its counters from redis on success.
-                    ri.delete(self.key, attempts_key, self._issued_key(self.key))
+                    ri.delete(key, attempts_key, self._issued_key(key))
                     return
                 exhausted = verify_attempts == self.MAX_VERIFY_ATTEMPTS
 
@@ -176,9 +206,23 @@ class MagicCodeProvider(CredentialAdapter):
                 # Invalidate the token and its verify counter in one DEL so
                 # further attempts must regenerate; regeneration is capped by
                 # the separate issued-code counter, which is left in place.
-                ri.delete(self.key, attempts_key)
+                ri.delete(key, attempts_key)
                 self._raise_for_email("EMAIL_CODE_ATTEMPT_EXHAUSTED", email)
             if raw is not None:
                 self._raise_for_email("INVALID_MAGIC_CODE", email)
 
         self._raise_for_email("EXPIRED_MAGIC_CODE", email)
+
+    def _set_verified_email(self, email):
+        super().set_user_data(
+            {
+                "email": email,
+                "user": {
+                    "avatar": "",
+                    "first_name": "",
+                    "last_name": "",
+                    "provider_id": "",
+                    "is_password_autoset": True,
+                },
+            }
+        )

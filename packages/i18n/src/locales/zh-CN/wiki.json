@@ -109,5 +109,21 @@
     "nested_pages_download_banner": {
       "title": "嵌套页面需要付费计划。升级以解锁。"
     }
+  },
+  "project_wiki": {
+    "tree": "页面树",
+    "tags": "标签",
+    "trash": "回收站",
+    "recent": "最近浏览",
+    "conflict": "编辑期间页面已更新。请比较草稿与最新版本。",
+    "compare": "比较更改",
+    "continue_draft": "继续编辑草稿",
+    "discard": "放弃未保存的更改？",
+    "position": "排序",
+    "compare_from": "较早版本",
+    "compare_to": "较新版本",
+    "move_children": "请先移动子页面。",
+    "notify": "通知项目成员",
+    "visibility": "可见范围"
   }
 }

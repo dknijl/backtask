@@ -1,0 +1,126 @@
+.onboarding.plane-original {
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  min-height: 100dvh;
+  background: var(--bg-surface-1);
+  display: flex;
+  flex-direction: column;
+}
+.onboarding header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 32px;
+}
+.onboarding header details {
+  position: relative;
+  font-size: 14px;
+}
+.onboarding summary {
+  cursor: pointer;
+}
+.onboarding details form {
+  position: absolute;
+  right: 0;
+  border: 1px solid var(--border-subtle);
+  padding: 8px;
+  background: var(--bg-surface-1);
+}
+.onboarding-step {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  padding: 32px;
+}
+.onboarding-step > div {
+  width: min(100%, 384px);
+}
+.onboarding-step form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 0;
+}
+.onboarding h1 {
+  font-size: 24px;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.onboarding p {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--txt-secondary);
+}
+.onboarding input,
+.onboarding select,
+.onboarding-step button {
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--bg-surface-1);
+  color: inherit;
+  padding: 8px 12px;
+}
+.onboarding-step label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+}
+.onboarding-step .primary {
+  background: var(--bg-accent-primary);
+  color: white;
+}
+.onboarding-step button:disabled {
+  opacity: 0.55;
+}
+.onboard-avatar,
+.invite-row,
+.onboarding .workspace-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.onboarding .onboard-avatar button:first-child {
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border-radius: 100%;
+  font-size: 24px;
+}
+.invite-row input {
+  min-width: 0;
+  flex: 1;
+}
+
+.onboard-progress {
+  height: 6px;
+  width: 100%;
+  overflow: hidden;
+}
+.onboard-progress > div {
+  height: 100%;
+  background: var(--bg-accent-primary, #006593);
+  transition: width 0.3s;
+}
+.onboarding .onboard-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.onboard-brand button {
+  color: var(--txt-secondary);
+  background: none;
+  border: 0;
+  font-size: 26px;
+}
+.onboarding header details > button {
+  position: absolute;
+  right: 0;
+  z-index: 2;
+  background: var(--bg-surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  white-space: nowrap;
+  padding: 8px 12px;
+}

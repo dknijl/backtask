@@ -17,6 +17,7 @@ import { LogoSpinner } from "@/components/common/logo-spinner";
 // constants
 import { WORKSPACE_INVITATION } from "@plane/constants";
 // helpers
+import { forgetInvitation, loginForInvitation, readInvitation } from "@/helpers/invitation-link";
 import { EPageTypes } from "@/helpers/authentication.helper";
 // hooks
 import { useUser } from "@/hooks/store/user";
@@ -36,7 +37,8 @@ function WorkspaceInvitationPage() {
   const searchParams = useSearchParams();
   const invitation_id = searchParams.get("invitation_id");
   const slug = searchParams.get("slug");
-  const token = searchParams.get("token");
+  const invitation = readInvitation("workspace");
+  const token = invitation?.token ?? null;
   // store hooks
   const { data: currentUser } = useUser();
 
@@ -48,13 +50,15 @@ function WorkspaceInvitationPage() {
   );
 
   const handleAccept = () => {
-    if (!invitationDetail) return;
+    if (!invitationDetail || !invitation) return;
+    if (!currentUser) return loginForInvitation("workspace", invitation);
     workspaceService
       .joinWorkspace(invitationDetail.workspace.slug, invitationDetail.id, {
         accepted: true,
         token: token,
       })
       .then(() => {
+        forgetInvitation("workspace", invitation.id);
         if (invitationDetail.email === currentUser?.email) {
           router.push(`/${invitationDetail.workspace.slug}`);
         } else {
@@ -65,13 +69,15 @@ function WorkspaceInvitationPage() {
   };
 
   const handleReject = () => {
-    if (!invitationDetail || !token) return;
+    if (!invitationDetail || !invitation || !token) return;
+    if (!currentUser) return loginForInvitation("workspace", invitation);
     void workspaceService
       .joinWorkspace(invitationDetail.workspace.slug, invitationDetail.id, {
         accepted: false,
         token: token,
       })
       .then(() => {
+        forgetInvitation("workspace", invitation.id);
         router.push("/");
       })
       .catch((err: unknown) => console.error(err));

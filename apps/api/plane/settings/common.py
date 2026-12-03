@@ -17,6 +17,7 @@ import dj_database_url
 
 # Django imports
 from django.core.management.utils import get_random_secret_key
+from django.core.exceptions import ImproperlyConfigured
 from corsheaders.defaults import default_headers
 
 
@@ -399,7 +400,6 @@ CELERY_IMPORTS = (
     "plane.bgtasks.file_asset_task",
     "plane.bgtasks.email_notification_task",
     "plane.bgtasks.cleanup_task",
-    "plane.license.bgtasks.telemetry_metrics",
     # management tasks
     "plane.bgtasks.dummy_data_task",
     # issue version tasks
@@ -451,6 +451,23 @@ SESSION_SAVE_EVERY_REQUEST = os.environ.get("SESSION_SAVE_EVERY_REQUEST", "0") =
 # Admin Cookie
 ADMIN_SESSION_COOKIE_NAME = "admin-session-id"
 ADMIN_SESSION_COOKIE_AGE = int(os.environ.get("ADMIN_SESSION_COOKIE_AGE", 3600))
+PLANE_ADMIN_AUTH_DRIVER = os.environ.get("PLANE_ADMIN_AUTH_DRIVER", "django")
+PLANE_USER_AUTH_DRIVER = os.environ.get("PLANE_USER_AUTH_DRIVER", "django")
+if PLANE_USER_AUTH_DRIVER == "laravel":
+    # Django chooses the first installed app defining a management command. This app has no models.
+    INSTALLED_APPS.insert(0, "plane.authentication.operator_commands")
+if {PLANE_ADMIN_AUTH_DRIVER, PLANE_USER_AUTH_DRIVER} - {"django", "laravel"}:
+    raise ImproperlyConfigured("PLANE_ADMIN_AUTH_DRIVER and PLANE_USER_AUTH_DRIVER must be django or laravel")
+PLANE_ADMIN_SESSION_EPOCH = os.environ.get("PLANE_ADMIN_SESSION_EPOCH", "")
+PLANE_USER_SESSION_EPOCH = os.environ.get("PLANE_USER_SESSION_EPOCH", "")
+PLANE_LARAVEL_URL = os.environ.get("PLANE_LARAVEL_URL", "")
+PLANE_AUTH_BRIDGE_TOKEN = os.environ.get("PLANE_AUTH_BRIDGE_TOKEN", "")
+PLANE_NOTIFICATION_DRIVER = os.environ.get("PLANE_NOTIFICATION_DRIVER", "legacy")
+if PLANE_NOTIFICATION_DRIVER not in {"legacy", "laravel"}:
+    raise ImproperlyConfigured("PLANE_NOTIFICATION_DRIVER must be legacy or laravel")
+PLANE_AUTH_MAIL_DRIVER = os.environ.get("PLANE_AUTH_MAIL_DRIVER", "celery")
+if PLANE_AUTH_MAIL_DRIVER not in {"celery", "laravel"}:
+    raise ImproperlyConfigured("PLANE_AUTH_MAIL_DRIVER must be celery or laravel")
 
 # CSRF cookies
 CSRF_COOKIE_SECURE = SESSION_COOKIE_SECURE

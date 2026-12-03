@@ -3,14 +3,12 @@
 # See the LICENSE file for details.
 
 # Python imports
-from datetime import datetime
-
-import jwt
+from secrets import token_urlsafe
 
 # Django imports
-from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
+from django.db import transaction
 from django.utils import timezone
 
 # Third party modules
@@ -27,7 +25,7 @@ from plane.app.serializers import (
 )
 from plane.app.views.base import BaseAPIView
 from plane.authentication.utils.workspace_project_join import can_claim_invites_by_email
-from plane.bgtasks.workspace_invitation_task import workspace_invitation
+from plane.bgtasks.membership_mail import queue_membership_mail
 from plane.db.models import User, Workspace, WorkspaceMember, WorkspaceMemberInvite
 from plane.utils.cache import invalidate_cache, invalidate_cache_directly
 from plane.utils.host import base_host
@@ -50,6 +48,7 @@ class WorkspaceInvitationsViewset(BaseViewSet):
             .select_related("workspace", "workspace__owner", "created_by")
         )
 
+    @transaction.atomic
     def create(self, request, slug):
         emails = request.data.get("emails", [])
         # Check if email is provided
@@ -93,11 +92,7 @@ class WorkspaceInvitationsViewset(BaseViewSet):
                     WorkspaceMemberInvite(
                         email=email.get("email").strip().lower(),
                         workspace_id=workspace.id,
-                        token=jwt.encode(
-                            {"email": email, "timestamp": datetime.now().timestamp()},
-                            settings.SECRET_KEY,
-                            algorithm="HS256",
-                        ),
+                        token=token_urlsafe(32),
                         role=email.get("role", 5),
                         created_by=request.user,
                     )
@@ -114,17 +109,11 @@ class WorkspaceInvitationsViewset(BaseViewSet):
             workspace_invitations, batch_size=10, ignore_conflicts=True
         )
 
-        current_site = base_host(request=request, is_app=True)
-
-        # Send invitations
-        for invitation in workspace_invitations:
-            workspace_invitation.delay(
-                invitation.email,
-                workspace.id,
-                invitation.token,
-                current_site,
-                request.user.email,
-            )
+        # An ignored unique conflict has a newly allocated UUID but no persisted invite.
+        created = WorkspaceMemberInvite.objects.filter(
+            workspace=workspace, id__in=[row.id for row in workspace_invitations]
+        )
+        queue_membership_mail("workspace_invite", created, request.user, base_host(request=request, is_app=True))
 
         return Response({"message": "Emails sent successfully"}, status=status.HTTP_200_OK)
 

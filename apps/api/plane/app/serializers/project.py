@@ -235,7 +235,6 @@ class ProjectMemberInvitePublicSerializer(BaseSerializer):
             "project",
             "workspace",
             "role",
-            "message",
             "accepted",
             "responded_at",
         ]

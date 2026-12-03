@@ -1,0 +1,63 @@
+{{- if not (has .Values.assetDisk (list "local" "s3")) }}{{ fail "assetDisk must be local or s3" }}{{ end }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "planeNative.name" . }}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: {{ .Release.Name }}
+      app.kubernetes.io/name: plane-native
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/instance: {{ .Release.Name }}
+        app.kubernetes.io/name: plane-native
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 60
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 33
+        runAsGroup: 33
+        fsGroup: 33
+        seccompProfile: {type: RuntimeDefault}
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets: {{ toYaml . | nindent 8 }}
+      {{- end }}
+      {{- if eq .Values.assetDisk "local" }}
+      volumes:
+        - name: private-assets
+          persistentVolumeClaim:
+            claimName: {{ required "set assetClaim to a persistent volume claim when using local storage" .Values.assetClaim | quote }}
+      {{- end }}
+      containers:
+        {{- range $role := list "web" "collaboration" "worker" "scheduler" }}
+        - name: {{ $role }}
+          {{- include "planeNative.container" $ | nindent 10 }}
+          {{- with $.Values.resources }}
+          resources: {{ toYaml . | nindent 12 }}
+          {{- end }}
+          {{- if eq $.Values.assetDisk "local" }}
+          volumeMounts:
+            - {name: private-assets, mountPath: /var/www/plane/storage/framework/plane/assets}
+          {{- end }}
+          {{- if eq $role "web" }}
+          ports: [{name: http, containerPort: 8080}]
+          readinessProbe:
+            httpGet: {path: /health, port: http}
+            periodSeconds: 5
+          {{- else if eq $role "collaboration" }}
+          args: ["php", "artisan", "plane:collaboration", "--host=0.0.0.0", "--port=3100"]
+          ports: [{name: collaboration, containerPort: 3100}]
+          readinessProbe:
+            tcpSocket: {port: collaboration}
+            periodSeconds: 5
+          {{- else if eq $role "worker" }}
+          args: ["php", "artisan", "queue:work", "database", "--queue=auth-mail,membership-mail,digest-mail,domain", "--tries=3", "--timeout=45"]
+          {{- else }}
+          args: ["php", "artisan", "schedule:work"]
+          {{- end }}
+        {{- end }}

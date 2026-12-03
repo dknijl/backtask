@@ -3,6 +3,7 @@
 @import "./power-k.css";
 @import "./emoji.css";
 @plugin "@tailwindcss/typography";
+@source "../../../packages/blocks/src/auth/svelte/*.svelte";
 
 /* stickies and editor colors
  * Text colors and the themed light/dark background ramps come from

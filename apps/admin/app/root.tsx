@@ -5,6 +5,7 @@
  */
 
 import type { ReactNode } from "react";
+import { SITE_KEYWORDS } from "@plane/constants";
 import { Links, Meta, Outlet, Scripts } from "react-router";
 import type { LinksFunction } from "react-router";
 import appleTouchIcon from "@/app/assets/favicon/apple-touch-icon.png?url";
@@ -21,9 +22,8 @@ import interVariableWoff2 from "@fontsource-variable/inter/files/inter-latin-wgh
 import "@fontsource/material-symbols-rounded";
 import "@fontsource/ibm-plex-mono";
 
-const APP_TITLE = "Plane | Simple, extensible, open-source project management tool.";
-const APP_DESCRIPTION =
-  "Open-source project management tool to manage work items, sprints, and product roadmaps with peace of mind.";
+const APP_TITLE = "Plane | インスタンス管理";
+const APP_DESCRIPTION = "Plane のインスタンス設定や利用者を管理できます。";
 
 export const links: LinksFunction = () => [
   { rel: "apple-touch-icon", sizes: "180x180", href: appleTouchIcon },
@@ -66,8 +66,7 @@ export const meta: Route.MetaFunction = () => [
   { property: "og:url", content: "https://plane.so/" },
   {
     name: "keywords",
-    content:
-      "software development, customer feedback, software, accelerate, code management, release management, project management, work items tracking, agile, scrum, kanban, collaboration",
+    content: SITE_KEYWORDS,
   },
   { name: "twitter:site", content: "@planepowers" },
 ];

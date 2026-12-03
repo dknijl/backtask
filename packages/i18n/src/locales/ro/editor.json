@@ -63,6 +63,30 @@
     }
   },
   "formatting_toolbar": {
-    "label": "Formatare"
+    "label": "Formatare",
+    "paragraph": "Paragraf",
+    "heading": "Titlu",
+    "bold": "Aldin",
+    "italic": "Cursiv",
+    "underline": "Subliniat",
+    "strike": "Tăiat",
+    "code": "Cod în linie",
+    "bulletList": "Listă cu marcatori",
+    "orderedList": "Listă numerotată",
+    "taskList": "Listă de sarcini",
+    "blockquote": "Citat",
+    "codeBlock": "Bloc de cod",
+    "horizontalRule": "Separator",
+    "table": "Tabel",
+    "image": "Imagine",
+    "link": "Link",
+    "portrait": "Portret",
+    "landscape": "Peisaj",
+    "pageSize": "Dimensiunea hârtiei",
+    "orientation": "Orientare",
+    "calloutComponent": "Casetă de evidențiere",
+    "emoji": "Emoji",
+    "full_width": "Lățime completă",
+    "sticky_toolbar": "Fixează bara de instrumente"
   }
 }

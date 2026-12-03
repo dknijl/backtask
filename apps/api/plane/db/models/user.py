@@ -8,6 +8,7 @@ import string
 import uuid
 
 import pytz
+from django.conf import settings
 from django.contrib.auth.models import AbstractBaseUser, PermissionsMixin, UserManager
 
 # Django imports
@@ -183,6 +184,20 @@ class User(AbstractBaseUser, PermissionsMixin):
 
         if self.is_superuser:
             self.is_staff = True
+
+        if settings.PLANE_USER_AUTH_DRIVER == "laravel" and not self._state.adding:
+            # Profile and other Django writes can carry an old snapshot of the user's password.
+            # Only Laravel may update usable credentials after the initial identity transaction.
+            protected = {"password", "is_password_autoset", "email", "is_email_verified"}
+            fields = kwargs.get("update_fields")
+            if self._password is not None or (fields is not None and protected.intersection(fields)):
+                raise ValueError("Use the Laravel credential service to update an existing credential")
+            if fields is None:
+                kwargs["update_fields"] = [
+                    field.attname
+                    for field in self._meta.concrete_fields
+                    if not field.primary_key and field.attname not in protected and field.attname in self.__dict__
+                ]
 
         super(User, self).save(*args, **kwargs)
 

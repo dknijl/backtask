@@ -6,4 +6,4 @@
 
 db: 0126_project_issue_panel_japanese_default
 
-license: 0006_instance_is_current_version_deprecated
+license: 0007_disable_instance_telemetry

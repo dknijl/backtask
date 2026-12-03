@@ -48,7 +48,7 @@ export function useTranslation(): TTranslationStore {
         try {
           await i18n.changeLanguage(lng);
           if (typeof window === "undefined") return;
-          localStorage.setItem(LANGUAGE_STORAGE_KEY, lng);
+          window.localStorage?.setItem(LANGUAGE_STORAGE_KEY, lng);
           document.documentElement.lang = lng;
         } catch (err) {
           console.error("Failed to change language:", err);

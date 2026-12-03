@@ -1,0 +1,14 @@
+{
+  "p": "editor-paragraph-block",
+  "h1": "editor-heading-block",
+  "h2": "editor-heading-block",
+  "h3": "editor-heading-block",
+  "h4": "editor-heading-block",
+  "h5": "editor-heading-block",
+  "h6": "editor-heading-block",
+  "ul": "list-disc pl-7 space-y-(--list-spacing-y)",
+  "ol": "list-decimal pl-7 space-y-(--list-spacing-y)",
+  "li": "not-prose space-y-2",
+  "code": "rounded-sm bg-layer-3 px-[6px] py-[1.5px] font-code font-medium text-(--extended-color-orange-600) border-[0.5px] border-subtle",
+  "a": "text-accent-secondary underline underline-offset-[3px] hover:text-accent-primary transition-colors cursor-pointer"
+}

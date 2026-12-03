@@ -1,0 +1,28 @@
+{
+  "instance_settings": {
+    "name": "Nazwa instancji",
+    "id": "ID instancji",
+    "details": "Szczegóły instancji",
+    "saved": "Zapisano ustawienia",
+    "authentication": "Uwierzytelnianie",
+    "images": "Obrazy",
+    "menu": "Menu",
+    "back": "Wróć do Plane",
+    "allow_signup": "Zezwalaj na rejestrację bez zaproszenia",
+    "last_method": "Co najmniej jedna metoda logowania musi pozostać aktywna.",
+    "restrict": "Tylko administratorzy instancji mogą tworzyć obszary robocze",
+    "test_email": "Wyślij testową wiadomość e-mail",
+    "sender": "Adres e-mail nadawcy",
+    "host": "Host",
+    "port": "Port",
+    "model": "Model",
+    "api_key": "Klucz API",
+    "secret": "Sekret klienta",
+    "client_id": "ID klienta",
+    "org_id": "ID organizacji",
+    "sync": "Włącz synchronizację",
+    "setup": "Skonfiguruj Plane",
+    "company": "Nazwa firmy",
+    "load_error": "Nie udało się wczytać ustawień."
+  }
+}

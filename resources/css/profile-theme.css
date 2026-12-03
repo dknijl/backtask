@@ -1,0 +1,14 @@
+:root[data-theme="custom"],:root[data-theme="custom"] .plane-shell {
+  --bg-canvas:var(--neutral-200);--bg-surface-1:var(--neutral-white);--bg-surface-2:var(--neutral-100);
+  --bg-layer-1:var(--neutral-200);--border-subtle:var(--neutral-300);--border-strong:var(--neutral-500);
+  --txt-primary:var(--neutral-1200);--txt-secondary:var(--neutral-1000);--txt-tertiary:var(--neutral-800);
+  --button-bg:var(--brand-default);--button-fg:var(--txt-on-color);
+}
+:root[data-theme="dark-contrast"],:root[data-theme="dark-contrast"] .plane-shell {
+  color-scheme:dark;--bg-canvas:#000;--bg-surface-1:#000;--bg-surface-2:#191919;--bg-layer-1:#222;
+  --border-subtle:#eee;--border-strong:white;--txt-primary:white;--txt-secondary:#eee;--txt-tertiary:#ddd;--button-bg:#9cc1ff;--button-fg:black;
+}
+:root[data-theme="light-contrast"],:root[data-theme="light-contrast"] .plane-shell {
+  color-scheme:light;--bg-canvas:white;--bg-surface-1:white;--bg-surface-2:#fafafa;--bg-layer-1:#eee;
+  --border-subtle:#151515;--border-strong:black;--txt-primary:black;--txt-secondary:#171717;--txt-tertiary:#242424;--button-bg:#1545a5;--button-fg:white;
+}

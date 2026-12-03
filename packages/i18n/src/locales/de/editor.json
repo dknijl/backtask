@@ -63,6 +63,30 @@
     }
   },
   "formatting_toolbar": {
-    "label": "Formatierung"
+    "label": "Formatierung",
+    "paragraph": "Absatz",
+    "heading": "Überschrift",
+    "bold": "Fett",
+    "italic": "Kursiv",
+    "underline": "Unterstrichen",
+    "strike": "Durchgestrichen",
+    "code": "Inline-Code",
+    "bulletList": "Aufzählung",
+    "orderedList": "Nummerierte Liste",
+    "taskList": "Checkliste",
+    "blockquote": "Zitat",
+    "codeBlock": "Codeblock",
+    "horizontalRule": "Trennlinie",
+    "table": "Tabelle",
+    "image": "Bild",
+    "link": "Link",
+    "portrait": "Hochformat",
+    "landscape": "Querformat",
+    "pageSize": "Papierformat",
+    "orientation": "Ausrichtung",
+    "calloutComponent": "Hinweisfeld",
+    "emoji": "Emoji",
+    "full_width": "Volle Breite",
+    "sticky_toolbar": "Symbolleiste fixieren"
   }
 }

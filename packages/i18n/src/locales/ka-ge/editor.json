@@ -63,6 +63,30 @@
     }
   },
   "formatting_toolbar": {
-    "label": "ფორმატირება"
+    "label": "ფორმატირება",
+    "paragraph": "აბზაცი",
+    "heading": "სათაური",
+    "bold": "მუქი",
+    "italic": "დახრილი",
+    "underline": "ხაზგასმული",
+    "strike": "გადახაზული",
+    "code": "სტრიქონშიდა კოდი",
+    "bulletList": "მარკირებული სია",
+    "orderedList": "დანომრილი სია",
+    "taskList": "დავალებების სია",
+    "blockquote": "ციტატა",
+    "codeBlock": "კოდის ბლოკი",
+    "horizontalRule": "გამყოფი ხაზი",
+    "table": "ცხრილი",
+    "image": "სურათი",
+    "link": "ბმული",
+    "portrait": "ვერტიკალური",
+    "landscape": "ჰორიზონტალური",
+    "pageSize": "ქაღალდის ზომა",
+    "orientation": "ორიენტაცია",
+    "calloutComponent": "გამოსაყოფი ბლოკი",
+    "emoji": "ემოჯი",
+    "full_width": "სრული სიგანე",
+    "sticky_toolbar": "ხელსაწყოთა ზოლის დამაგრება"
   }
 }

@@ -1,0 +1,63 @@
+import {dropFiles} from "./file-drop.mjs";
+import assert from "node:assert/strict";
+
+export async function checkBacktaskFilesTeams(page, origin, slug, project, capture = async () => {}) {
+  const scope = origin + "/" + encodeURIComponent(slug) + "/";
+  const now = Date.now();
+  const folder = "試験資料 "+now, file = "図 "+now+".png", team="開発チーム "+now;
+  const bytes = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jGN0AAAAASUVORK5CYII=","base64");
+  await page.goto(scope+"projects/"+project+"/files/");
+  const files=page.locator(".bt-files"), dlg=files.getByRole("dialog");
+  await files.getByRole("button",{name:"フォルダを作成"}).click();
+  await dlg.locator('input[maxlength="255"]').fill(folder);
+  await dlg.getByRole("button",{name:"保存",exact:true}).click();
+  await files.getByRole("button",{name:folder}).click();
+  await dropFiles(page,files.locator(".rows"),[{name:file,mimeType:"image/png",buffer:bytes}]);
+  await dlg.getByRole("button",{name:"アップロード",exact:true}).click();
+  const item = files.locator("article").filter({hasText:file});
+  await item.getByRole("button",{name:file}).click();
+  await dlg.locator("img").waitFor();
+  await page.waitForFunction(()=>document.querySelector(".bt-files dialog img")?.naturalWidth===1);
+  const response=await page.request.get(new URL(await dlg.locator("img").getAttribute("src"),origin).href);
+  assert.deepEqual(await response.body(),bytes);
+  await capture(page,"files-preview");
+  await dlg.getByRole("button",{name:"閉じる"}).click();
+  await page.reload();
+  await files.getByRole("navigation").getByRole("button",{name:folder}).waitFor();
+  await item.getByRole("button",{name:"編集",exact:true}).click();
+  await dlg.locator('input[maxlength="255"]').fill("編集-"+file);
+  await dlg.getByLabel("移動先").selectOption("00000000-0000-0000-0000-000000000000");
+  await dlg.getByRole("button",{name:"保存",exact:true}).click();
+  await dlg.waitFor({state:"hidden"});
+  await files.getByRole("navigation").getByRole("button",{name:"ファイル",exact:true}).click();
+  const moved=files.locator("article").filter({hasText:"編集-"+file});
+  const download=page.waitForEvent("download");
+  await moved.getByRole("link",{name:"取得",exact:true}).click();
+  assert.equal((await download).suggestedFilename(),"編集-"+file);
+  await capture(page,"files");
+  for(const entry of [moved, files.locator("article").filter({hasText:folder})]) {
+    await entry.getByRole("button",{name:"削除",exact:true}).click();
+    await dlg.getByRole("button",{name:"削除",exact:true}).click();
+    await entry.waitFor({state:"detached"});
+  }
+  await page.goto(scope+"settings/teams/");
+  const teams = page.locator(".bt-teams"), form = teams.getByRole("dialog");
+  await teams.getByRole("button",{name:"チームを作成"}).click();
+  await form.locator('input[maxlength="150"]').fill(team);
+  await form.locator("textarea").fill("公開資料のレビューを担当");
+  await form.locator('fieldset').first().locator("input[type=checkbox]").first().check();
+  await form.locator('input[type=checkbox][value="'+project+'"]').check();
+  await form.getByRole("button",{name:"保存",exact:true}).click();
+  const row = teams.locator("article").filter({hasText:team});
+  await row.waitFor();
+  await page.reload();
+  await row.locator('a[href$="/projects/'+project+'/"]').waitFor();
+  await capture(page,"teams");
+  await row.getByRole("button",{name:"編集",exact:true}).click();
+  await form.locator('input[maxlength="150"]').fill(team+" 更新");
+  await form.getByRole("button",{name:"保存",exact:true}).click();
+  await row.getByRole("heading",{name:team+" 更新"}).waitFor();
+  await row.getByRole("button",{name:"削除",exact:true}).click();
+  await form.getByRole("button",{name:"削除",exact:true}).click();
+  await row.waitFor({state:"detached"});
+}

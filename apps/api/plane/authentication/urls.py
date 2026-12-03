@@ -4,6 +4,7 @@
 
 from django.urls import path
 
+from .laravel_oauth import oauth_route
 from .views import (
     CSRFTokenEndpoint,
     ForgotPasswordEndpoint,
@@ -77,42 +78,42 @@ urlpatterns = [
         name="space-magic-sign-up",
     ),
     ## Google Oauth
-    path("google/", GoogleOauthInitiateEndpoint.as_view(), name="google-initiate"),
-    path("google/callback/", GoogleCallbackEndpoint.as_view(), name="google-callback"),
+    path("google/", oauth_route(GoogleOauthInitiateEndpoint, "google"), name="google-initiate"),
+    path("google/callback/", oauth_route(GoogleCallbackEndpoint, "google", callback=True), name="google-callback"),
     path(
         "spaces/google/",
-        GoogleOauthInitiateSpaceEndpoint.as_view(),
+        oauth_route(GoogleOauthInitiateSpaceEndpoint, "google", "space"),
         name="space-google-initiate",
     ),
     path(
         "spaces/google/callback/",
-        GoogleCallbackSpaceEndpoint.as_view(),
+        oauth_route(GoogleCallbackSpaceEndpoint, "google", "space", callback=True),
         name="space-google-callback",
     ),
     ## Github Oauth
-    path("github/", GitHubOauthInitiateEndpoint.as_view(), name="github-initiate"),
-    path("github/callback/", GitHubCallbackEndpoint.as_view(), name="github-callback"),
+    path("github/", oauth_route(GitHubOauthInitiateEndpoint, "github"), name="github-initiate"),
+    path("github/callback/", oauth_route(GitHubCallbackEndpoint, "github", callback=True), name="github-callback"),
     path(
         "spaces/github/",
-        GitHubOauthInitiateSpaceEndpoint.as_view(),
+        oauth_route(GitHubOauthInitiateSpaceEndpoint, "github", "space"),
         name="space-github-initiate",
     ),
     path(
         "spaces/github/callback/",
-        GitHubCallbackSpaceEndpoint.as_view(),
+        oauth_route(GitHubCallbackSpaceEndpoint, "github", "space", callback=True),
         name="space-github-callback",
     ),
     ## Gitlab Oauth
-    path("gitlab/", GitLabOauthInitiateEndpoint.as_view(), name="gitlab-initiate"),
-    path("gitlab/callback/", GitLabCallbackEndpoint.as_view(), name="gitlab-callback"),
+    path("gitlab/", oauth_route(GitLabOauthInitiateEndpoint, "gitlab"), name="gitlab-initiate"),
+    path("gitlab/callback/", oauth_route(GitLabCallbackEndpoint, "gitlab", callback=True), name="gitlab-callback"),
     path(
         "spaces/gitlab/",
-        GitLabOauthInitiateSpaceEndpoint.as_view(),
+        oauth_route(GitLabOauthInitiateSpaceEndpoint, "gitlab", "space"),
         name="space-gitlab-initiate",
     ),
     path(
         "spaces/gitlab/callback/",
-        GitLabCallbackSpaceEndpoint.as_view(),
+        oauth_route(GitLabCallbackSpaceEndpoint, "gitlab", "space", callback=True),
         name="space-gitlab-callback",
     ),
     # Email Check
@@ -138,16 +139,16 @@ urlpatterns = [
     path("change-password/", ChangePasswordEndpoint.as_view(), name="forgot-password"),
     path("set-password/", SetUserPasswordEndpoint.as_view(), name="set-password"),
     ## Gitea Oauth
-    path("gitea/", GiteaOauthInitiateEndpoint.as_view(), name="gitea-initiate"),
-    path("gitea/callback/", GiteaCallbackEndpoint.as_view(), name="gitea-callback"),
+    path("gitea/", oauth_route(GiteaOauthInitiateEndpoint, "gitea"), name="gitea-initiate"),
+    path("gitea/callback/", oauth_route(GiteaCallbackEndpoint, "gitea", callback=True), name="gitea-callback"),
     path(
         "spaces/gitea/",
-        GiteaOauthInitiateSpaceEndpoint.as_view(),
+        oauth_route(GiteaOauthInitiateSpaceEndpoint, "gitea", "space"),
         name="space-gitea-initiate",
     ),
     path(
         "spaces/gitea/callback/",
-        GiteaCallbackSpaceEndpoint.as_view(),
+        oauth_route(GiteaCallbackSpaceEndpoint, "gitea", "space", callback=True),
         name="space-gitea-callback",
     ),
 ]

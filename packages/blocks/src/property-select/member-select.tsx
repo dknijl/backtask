@@ -189,7 +189,7 @@ export function MemberSelect(props: MemberSelectProps) {
   const isSearchInput = kind === "search-input";
   // `search-input`'s box IS the trigger (no separate label), so `placeholder` doubles as its empty
   // text unless the caller sets a distinct `searchPlaceholder`.
-  const searchPlaceholder = searchPlaceholderProp ?? (isSearchInput ? placeholder : undefined) ?? "Search members...";
+  const searchPlaceholder = searchPlaceholderProp ?? (isSearchInput ? placeholder : undefined);
 
   // A single-member pill uses a 16px face to match its sibling glyphs. Multi-member stacks keep 20px
   // faces so their remaining-count badge has room. `avatar-group-*` maps its size onto the face and is not a Select

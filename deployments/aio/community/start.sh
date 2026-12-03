@@ -1,7 +1,7 @@
 #!/bin/bash -e
 
 print_header(){
-    clear
+    if [ -t 1 ] && [ -n "${TERM:-}" ]; then clear; fi
     echo "------------------------------------------------"
     echo "Plane Community (All-In-One)"
     echo "------------------------------------------------"
@@ -177,8 +177,8 @@ update_env_file(){
     else
         update_env_value "SITE_ADDRESS" ":80"
     fi
-    update_env_value "WEB_URL" "$app_protocol://$DOMAIN_NAME"
-    update_env_value "CORS_ALLOWED_ORIGINS" "http://$DOMAIN_NAME,https://$DOMAIN_NAME"
+    update_env_value "WEB_URL" "${PLANE_AIO_PUBLIC_URL:-$app_protocol://$DOMAIN_NAME}"
+    update_env_value "CORS_ALLOWED_ORIGINS" "${PLANE_AIO_PUBLIC_URL:-http://$DOMAIN_NAME,https://$DOMAIN_NAME}"
 
     # update database url
     update_env_value "DATABASE_URL" "$DATABASE_URL"
@@ -200,6 +200,13 @@ update_env_file(){
     update_env_value "SECRET_KEY" "$SECRET_KEY"
     update_env_value "FILE_SIZE_LIMIT" "${FILE_SIZE_LIMIT:-5242880}"
     update_env_value "LIVE_SERVER_SECRET_KEY" "$LIVE_SERVER_SECRET_KEY"
+    local key
+    for key in PLANE_ADMIN_AUTH_DRIVER PLANE_USER_AUTH_DRIVER PLANE_AUTH_MAIL_DRIVER PLANE_NOTIFICATION_DRIVER \
+               PLANE_AUTH_BRIDGE_TOKEN PLANE_LARAVEL_URL PLANE_ADMIN_SESSION_EPOCH PLANE_USER_SESSION_EPOCH EMAIL_LOG_RETENTION_DAYS; do
+        if [ -n "${!key}" ]; then
+            update_env_value "$key" "${!key}"
+        fi
+    done
 
     update_env_value "API_KEY_RATE_LIMIT" "${API_KEY_RATE_LIMIT:-60/minute}"
 

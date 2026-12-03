@@ -63,6 +63,30 @@
     }
   },
   "formatting_toolbar": {
-    "label": "格式設定"
+    "label": "格式設定",
+    "paragraph": "段落",
+    "heading": "標題",
+    "bold": "粗體",
+    "italic": "斜體",
+    "underline": "底線",
+    "strike": "刪除線",
+    "code": "行內程式碼",
+    "bulletList": "項目符號清單",
+    "orderedList": "編號清單",
+    "taskList": "工作清單",
+    "blockquote": "引言",
+    "codeBlock": "程式碼區塊",
+    "horizontalRule": "分隔線",
+    "table": "表格",
+    "image": "圖片",
+    "link": "連結",
+    "portrait": "直向",
+    "landscape": "橫向",
+    "pageSize": "紙張大小",
+    "orientation": "紙張方向",
+    "calloutComponent": "提示框",
+    "emoji": "表情符號",
+    "full_width": "全寬顯示",
+    "sticky_toolbar": "固定工具列"
   }
 }

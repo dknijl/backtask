@@ -1,0 +1,28 @@
+{
+  "instance_settings": {
+    "name": "Nama instans",
+    "id": "ID instans",
+    "details": "Detail instans",
+    "saved": "Pengaturan disimpan",
+    "authentication": "Autentikasi",
+    "images": "Gambar",
+    "menu": "Menu",
+    "back": "Kembali ke Plane",
+    "allow_signup": "Izinkan pendaftaran tanpa undangan",
+    "last_method": "Aktifkan setidaknya satu metode masuk.",
+    "restrict": "Hanya admin instans yang dapat membuat ruang kerja",
+    "test_email": "Kirim email uji",
+    "sender": "Alamat email pengirim",
+    "host": "Host",
+    "port": "Port",
+    "model": "Model",
+    "api_key": "Kunci API",
+    "secret": "Rahasia klien",
+    "client_id": "ID klien",
+    "org_id": "ID organisasi",
+    "sync": "Aktifkan sinkronisasi",
+    "setup": "Siapkan Plane",
+    "company": "Nama perusahaan",
+    "load_error": "Gagal memuat pengaturan."
+  }
+}

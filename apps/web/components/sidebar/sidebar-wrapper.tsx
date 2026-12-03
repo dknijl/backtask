@@ -23,13 +23,12 @@ import { IconButton } from "@makeplane/propel/components/icon-button";
 import { Icon } from "@makeplane/propel/components/icon";
 
 type TSidebarWrapperProps = {
-  title: string;
   children: React.ReactNode;
   quickActions?: React.ReactNode;
 };
 
 export const SidebarWrapper = observer(function SidebarWrapper(props: TSidebarWrapperProps) {
-  const { title, children, quickActions } = props;
+  const { children, quickActions } = props;
   // translation
   const { t } = useTranslation();
   // state
@@ -42,12 +41,12 @@ export const SidebarWrapper = observer(function SidebarWrapper(props: TSidebarWr
 
   useOutsideClickDetector(ref, () => {
     if (sidebarCollapsed === false && window.innerWidth < 768) {
-      toggleSidebar();
+      toggleSidebar(true);
     }
   });
 
   useEffect(() => {
-    if (windowSize[0] < 768 && !sidebarCollapsed) toggleSidebar();
+    if (windowSize[0] < 768 && !sidebarCollapsed) toggleSidebar(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [windowSize]);
 
@@ -59,17 +58,15 @@ export const SidebarWrapper = observer(function SidebarWrapper(props: TSidebarWr
           {/* Workspace switcher and settings */}
 
           <div className="flex items-center justify-between gap-2 px-1">
-            <span className="text-body-md-medium text-primary">{title}</span>
+            <span className="text-body-md-medium text-primary">{t("projects")}</span>
             <div className="flex items-center gap-2">
-              {title === "Projects" && (
-                <IconButton
-                  size="md"
-                  variant="ghost"
-                  icon={<Icon icon={PreferencesOutline} />}
-                  aria-label={t("customize_navigation")}
-                  onClick={() => setIsCustomizeNavDialogOpen(true)}
-                />
-              )}
+              <IconButton
+                size="md"
+                variant="ghost"
+                icon={<Icon icon={PreferencesOutline} />}
+                aria-label={t("customize_navigation")}
+                onClick={() => setIsCustomizeNavDialogOpen(true)}
+              />
               <AppSidebarToggleButton />
             </div>
           </div>

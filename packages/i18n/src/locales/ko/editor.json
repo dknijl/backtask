@@ -63,6 +63,30 @@
     }
   },
   "formatting_toolbar": {
-    "label": "서식"
+    "label": "서식",
+    "paragraph": "문단",
+    "heading": "제목",
+    "bold": "굵게",
+    "italic": "기울임꼴",
+    "underline": "밑줄",
+    "strike": "취소선",
+    "code": "인라인 코드",
+    "bulletList": "글머리 기호 목록",
+    "orderedList": "번호 매기기 목록",
+    "taskList": "체크리스트",
+    "blockquote": "인용문",
+    "codeBlock": "코드 블록",
+    "horizontalRule": "구분선",
+    "table": "표",
+    "image": "이미지",
+    "link": "링크",
+    "portrait": "세로",
+    "landscape": "가로",
+    "pageSize": "용지 크기",
+    "orientation": "용지 방향",
+    "calloutComponent": "강조 상자",
+    "emoji": "이모지",
+    "full_width": "전체 너비",
+    "sticky_toolbar": "도구 모음 고정"
   }
 }

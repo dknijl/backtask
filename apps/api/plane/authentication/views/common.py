@@ -3,6 +3,7 @@
 # See the LICENSE file for details.
 
 # Django imports
+from django.conf import settings
 from django.shortcuts import render
 
 # Third party imports
@@ -14,6 +15,7 @@ from rest_framework.views import APIView
 ## Module imports
 from plane.app.serializers import UserSerializer
 from plane.authentication.utils.login import user_login
+from plane.authentication.credentials import rotate_member_password
 from plane.authentication.utils.password import is_password_strong
 from plane.db.models import User
 from plane.authentication.adapter.error import (
@@ -74,7 +76,8 @@ class ChangePasswordEndpoint(APIView):
             return Response(exc.get_error_dict(), status=status.HTTP_400_BAD_REQUEST)
 
         # If the user password is not autoset then we need to check the old passwords
-        if not user.is_password_autoset and not user.check_password(old_password):
+        laravel = settings.PLANE_USER_AUTH_DRIVER == "laravel"
+        if not laravel and not user.is_password_autoset and not user.check_password(old_password):
             exc = AuthenticationException(
                 error_code=AUTHENTICATION_ERROR_CODES["INCORRECT_OLD_PASSWORD"],
                 error_message="INCORRECT_OLD_PASSWORD",
@@ -90,11 +93,19 @@ class ChangePasswordEndpoint(APIView):
             )
             return Response(exc.get_error_dict(), status=status.HTTP_400_BAD_REQUEST)
 
-        # set_password also hashes the password that the user will get
-        user.set_password(new_password)
-        user.is_password_autoset = False
-        user.save()
-        user_login(user=user, request=request, is_app=True)
+        if laravel:
+            error = rotate_member_password(request, user, new_password, old_password=request.data.get("old_password"))
+            if error:
+                exc = AuthenticationException(
+                    AUTHENTICATION_ERROR_CODES[error], error,
+                    {"error": "Old password is not correct"} if error == "INCORRECT_OLD_PASSWORD" else {},
+                )
+                return Response(exc.get_error_dict(), status=status.HTTP_400_BAD_REQUEST)
+        else:
+            user.set_password(new_password)
+            user.is_password_autoset = False
+            user.save()
+            user_login(user=user, request=request, is_app=True)
         return Response({"message": "Password updated successfully"}, status=status.HTTP_200_OK)
 
 
@@ -128,12 +139,16 @@ class SetUserPasswordEndpoint(APIView):
             )
             return Response(exc.get_error_dict(), status=status.HTTP_400_BAD_REQUEST)
 
-        # Set the user password
-        user.set_password(password)
-        user.is_password_autoset = False
-        user.save()
-        # Login the user as the session is invalidated
-        user_login(user=user, request=request, is_app=True)
+        if settings.PLANE_USER_AUTH_DRIVER == "laravel":
+            error = rotate_member_password(request, user, password, initial=True)
+            if error:
+                exc = AuthenticationException(AUTHENTICATION_ERROR_CODES[error], error)
+                return Response(exc.get_error_dict(), status=status.HTTP_400_BAD_REQUEST)
+        else:
+            user.set_password(password)
+            user.is_password_autoset = False
+            user.save()
+            user_login(user=user, request=request, is_app=True)
         # Return the user
         serializer = UserSerializer(user)
         return Response(serializer.data, status=status.HTTP_200_OK)

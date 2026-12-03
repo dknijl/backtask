@@ -1,0 +1,28 @@
+{
+  "instance_settings": {
+    "name": "Názov inštancie",
+    "id": "ID inštancie",
+    "details": "Podrobnosti o inštancii",
+    "saved": "Nastavenia boli uložené",
+    "authentication": "Overovanie",
+    "images": "Obrázky",
+    "menu": "Ponuka",
+    "back": "Späť do Plane",
+    "allow_signup": "Povoliť registráciu bez pozvánky",
+    "last_method": "Ponechajte povolený aspoň jeden spôsob prihlásenia.",
+    "restrict": "Pracovné priestory môžu vytvárať iba správcovia inštancie",
+    "test_email": "Odoslať testovací e-mail",
+    "sender": "E-mail odosielateľa",
+    "host": "Hostiteľ",
+    "port": "Port",
+    "model": "Model",
+    "api_key": "Kľúč API",
+    "secret": "Tajný kľúč klienta",
+    "client_id": "ID klienta",
+    "org_id": "ID organizácie",
+    "sync": "Povoliť synchronizáciu",
+    "setup": "Nastaviť Plane",
+    "company": "Názov spoločnosti",
+    "load_error": "Nastavenia sa nepodarilo načítať."
+  }
+}

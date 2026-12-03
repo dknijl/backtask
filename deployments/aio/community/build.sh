@@ -96,6 +96,7 @@ update_env_file(){
 build_dist_files(){
     cp ./variables.env $DIST_DIR/plane.env
     cp ../../../apps/proxy/Caddyfile.aio.ce $DIST_DIR/Caddyfile
+    cp ../../../apps/proxy/admin-auth.caddy $DIST_DIR/admin-auth.caddy
 
     echo "" >> $DIST_DIR/plane.env
     echo "" >> $DIST_DIR/plane.env

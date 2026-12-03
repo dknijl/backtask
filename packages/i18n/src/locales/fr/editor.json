@@ -63,6 +63,30 @@
     }
   },
   "formatting_toolbar": {
-    "label": "Mise en forme"
+    "label": "Mise en forme",
+    "paragraph": "Paragraphe",
+    "heading": "Titre",
+    "bold": "Gras",
+    "italic": "Italique",
+    "underline": "Souligné",
+    "strike": "Barré",
+    "code": "Code en ligne",
+    "bulletList": "Liste à puces",
+    "orderedList": "Liste numérotée",
+    "taskList": "Liste de tâches",
+    "blockquote": "Citation",
+    "codeBlock": "Bloc de code",
+    "horizontalRule": "Séparateur",
+    "table": "Tableau",
+    "image": "Image",
+    "link": "Lien",
+    "portrait": "Portrait",
+    "landscape": "Paysage",
+    "pageSize": "Format du papier",
+    "orientation": "Orientation",
+    "calloutComponent": "Encadré",
+    "emoji": "Émoji",
+    "full_width": "Pleine largeur",
+    "sticky_toolbar": "Fixer la barre d’outils"
   }
 }

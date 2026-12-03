@@ -1,0 +1,103 @@
+version: "3.8"
+x-app: &app
+  image: ${PLANE_NATIVE_IMAGE}
+  environment: &env
+    APP_ENV: production
+    APP_KEY_FILE: /run/secrets/app_key
+    APP_URL: ${APP_URL}
+    SECRET_KEY_FILE: /run/secrets/secret_key
+    PLANE_CONNECTIONS_PER_IP: ${PLANE_CONNECTIONS_PER_IP:-128}
+    DB_CONNECTION: pgsql
+    DB_HOST: db
+    DB_PORT: "5432"
+    DB_DATABASE: ${DB_DATABASE:-plane}
+    DB_USERNAME: ${DB_USERNAME:-plane}
+    DB_PASSWORD_FILE: /run/secrets/db_password
+    EMAIL_HOST: ${EMAIL_HOST:-}
+    EMAIL_PORT: ${EMAIL_PORT:-587}
+    EMAIL_FROM: ${EMAIL_FROM:-}
+    EMAIL_USE_TLS: ${EMAIL_USE_TLS:-1}
+    EMAIL_USE_SSL: ${EMAIL_USE_SSL:-0}
+    EMAIL_HOST_USER: ${EMAIL_HOST_USER:-}
+    EMAIL_HOST_PASSWORD_FILE: /run/secrets/smtp_password
+  secrets: [app_key, db_password, secret_key, smtp_password]
+  volumes:
+    - assets:/var/www/plane/storage/framework/plane/assets
+  deploy: &app_deploy
+    replicas: ${PLANE_ACTIVE_ROLES:-0}
+    placement:
+      constraints: ["node.id == ${PLANE_STATE_NODE}"]
+    update_config:
+      parallelism: 1
+      order: stop-first
+    restart_policy:
+      condition: any
+      delay: 2s
+
+services:
+  db:
+    image: postgres:15.7-alpine
+    environment:
+      POSTGRES_DB: ${DB_DATABASE:-plane}
+      POSTGRES_USER: ${DB_USERNAME:-plane}
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets: [db_password]
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    deploy:
+      <<: *app_deploy
+      replicas: ${PLANE_DB_REPLICAS:-1}
+  web:
+    <<: *app
+    stop_signal: SIGWINCH
+  worker:
+    <<: *app
+    command: ["php", "artisan", "queue:work", "database", "--queue=auth-mail,membership-mail,digest-mail,domain", "--tries=3", "--timeout=45", "--sleep=1"]
+    stop_grace_period: 60s
+    healthcheck: {disable: true}
+  scheduler:
+    <<: *app
+    command: ["php", "artisan", "schedule:work"]
+    healthcheck: {disable: true}
+  collaboration:
+    <<: *app
+    command: ["php", "artisan", "plane:collaboration", "--host=0.0.0.0", "--port=3100"]
+    healthcheck:
+      test: ["CMD","php","-r","exit(@fsockopen('127.0.0.1',3100)?0:1);"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+  ingress:
+    image: caddy:2.11.4-alpine
+    ports:
+      - target: 8080
+        published: ${PLANE_PORT}
+        protocol: tcp
+        mode: host
+    configs:
+      - source: ingress
+        target: /etc/caddy/Caddyfile
+    deploy: *app_deploy
+
+secrets:
+  app_key: {name: "${PLANE_SWARM_APP_KEY}", external: true}
+  db_password: {name: "${PLANE_SWARM_DB_PASSWORD}", external: true}
+  secret_key: {name: "${PLANE_SWARM_SECRET_KEY}", external: true}
+  smtp_password: {name: "${PLANE_SWARM_SMTP_PASSWORD}", external: true}
+
+configs:
+  ingress:
+    name: ${PLANE_INGRESS_CONFIG}
+    external: true
+networks:
+  default:
+    driver: overlay
+    attachable: true
+volumes:
+  database:
+  assets:

@@ -1,0 +1,94 @@
+// Copyright (c) 2023-present Plane Software, Inc. and contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+import assert from "node:assert/strict";
+import test from "node:test";
+import { chromium } from "playwright-core";
+
+test("public Space intake submission, author changes, team review and publication withdrawal", async t=>{
+  const origin=process.env.PLANE_TEST_FRESH_URL;
+  assert.ok(origin && process.env.PLANE_TEST_SUITE==="intake");
+  const browser=await chromium.launch({channel:process.env.PLANE_TEST_BROWSER_CHANNEL});
+  t.after(()=>browser.close());
+  const manager=await browser.newContext({baseURL:origin}),author=await browser.newContext({baseURL:origin}),reader=await browser.newContext({baseURL:origin});
+  async function write(context,path,data,{method="POST",form=false}={}) {
+    const csrf=(await(await context.request.get(path.includes("/admins/")?"/api/instances/admins/csrf/":"/auth/get-csrf-token/")).json()).csrf_token;
+    const res=await context.request.fetch(path,{method,headers:{Origin:origin,"X-CSRF-TOKEN":csrf,Accept:"application/json"},maxRedirects:0,
+      ...(form?{form:{...data,csrfmiddlewaretoken:csrf}}:{data})});
+    assert.ok(res.ok() || form && res.status()===302,path+" "+res.status());
+    return res;
+  }
+  const password="Public-Intake-Example-984!";
+  const admin={email:"manager@example.test",password};
+  await write(manager,"/api/instances/admins/sign-up/",{...admin,first_name:"管理者"},{form:true});
+  await write(manager,"/auth/sign-in/",admin,{form:true});
+  await write(author,"/auth/sign-up/",{email:"submitter@example.test",password},{form:true});
+  await write(manager,"/api/workspaces/",{slug:"queue-team",name:"受付担当"});
+  const project=await(await write(manager,"/api/workspaces/queue-team/projects/",{name:"改善窓口",identifier:"INTAKE",intake_view:true})).json();
+  const base="/api/workspaces/queue-team/projects/"+project.id+"/";
+  const publicManager=await manager.newPage();
+  await publicManager.goto("/queue-team/settings/projects/"+project.id+"/");
+  await publicManager.getByText("プロジェクトを公開",{exact:true}).click();
+  await publicManager.getByRole("switch",{name:"公開",exact:true}).click();
+  const switcher=publicManager.locator('[data-board-feature="intake"]');
+  const binding=publicManager.waitForResponse(r=>r.request().method()==="PATCH" && r.url().includes("project-deploy-boards"));
+  await switcher.click();
+  const settings=await(await binding).json();
+  assert.ok(settings.intake);
+  const board=await publicManager.getByRole("link",{name:"プレビュー"}).getAttribute("href");
+  const intakeUrl=board+"?intake=1";
+  const page=await author.newPage(),other=await reader.newPage();
+  await other.goto(intakeUrl);
+  const section=other.locator(".public-intake");
+  assert.ok((await section.getByRole("link").getAttribute("href")).includes("next_path="));
+  assert.equal(await section.locator("article").count(),0);
+  await page.goto(board);
+  await page.getByRole("link",{name:"インテーク",exact:true}).click();
+  const intake=page.locator(".public-intake"),dialog=intake.locator("dialog[open]");
+  await intake.getByRole("button",{name:"インテーク課題を作成"}).click();
+  await dialog.locator("[name=name]").fill("外部からの提案");
+  await dialog.getByRole("button",{name:"Markdown",exact:true}).click();
+  await dialog.locator("[name=description_markdown]").fill("改札に案内を追加してください。\n\n```javascript\nconst station = 1;\n```");
+  await dialog.getByRole("button",{name:"プレビュー",exact:true}).click();
+  await dialog.locator("pre.plane-highlighted-code code.language-javascript span").first().waitFor();
+  await dialog.locator("[name=priority]").selectOption("high");
+  await dialog.getByRole("button",{name:"保存",exact:true}).click();
+  const row=intake.locator("article").filter({hasText:"外部からの提案"});
+  await row.waitFor();
+  await row.locator("pre.plane-highlighted-code code.language-javascript").waitFor();
+  const bridge=await row.getAttribute("data-submission");
+  const publicApi="/api/public/anchor/"+settings.anchor+"/intakes/"+settings.intake+"/";
+  const entry=await(await author.request.get(publicApi+"inbox-issues/")).json();
+  assert.equal(entry[0].issue_intake[0].id,bridge);
+  const issue=entry[0].id;
+  assert.equal((await author.request.get(base+"issues/")).status(),403);
+  await write(reader,"/auth/sign-up/",{email:"observer@example.test",password},{form:true});
+  await other.reload();
+  await section.getByText("外部からの提案").waitFor();
+  assert.equal(await section.locator("article button").count(),0);
+  await row.getByRole("button",{name:"編集",exact:true}).click();
+  await dialog.locator("[name=name]").fill("改札の案内");
+  await dialog.getByRole("button",{name:"Markdown",exact:true}).click();
+  const source = dialog.locator("[name=description_markdown]");
+  assert.match(await source.inputValue(),/```javascript\nconst station = 1;/);
+  await source.fill((await source.inputValue()).replace("station = 1","station = 2"));
+  await dialog.getByRole("button",{name:"保存",exact:true}).click();
+  await intake.getByText("改札の案内",{exact:true}).waitFor();
+  await other.reload();
+  await section.locator("pre.plane-highlighted-code code").getByText("2",{exact:true}).waitFor();
+  const review=await(await manager.request.get(base+"intake-issues/")).json();
+  assert.ok(review.results.some(r=>r.issue.id===issue && r.issue.name==="改札の案内" && r.status===-2));
+  await write(manager,base+"intake-issues/"+issue+"/",{status:1},{method:"PATCH"});
+  await page.reload();
+  await intake.getByText("承認済み",{exact:true}).waitFor();
+  const withdraw=intake.locator("article").getByRole("button",{name:"削除",exact:true});
+  await withdraw.click();
+  await dialog.getByRole("button",{name:"削除",exact:true}).click();
+  await intake.getByText("オープンな課題がありません").waitFor();
+  assert.equal((await manager.request.get(base+"issues/"+issue+"/")).status(),200);
+  const unbind=publicManager.waitForResponse(r=>r.request().method()==="PATCH" && r.url().includes("project-deploy-boards"));
+  await switcher.click();assert.equal((await unbind).status(),200);
+  await page.reload();
+  assert.equal(await page.locator(".public-intake").count(),0);
+  assert.equal((await author.request.get(publicApi+"intake-issues/")).status(),400);
+});

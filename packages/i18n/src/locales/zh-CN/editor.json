@@ -63,6 +63,30 @@
     }
   },
   "formatting_toolbar": {
-    "label": "格式"
+    "label": "格式",
+    "paragraph": "段落",
+    "heading": "标题",
+    "bold": "加粗",
+    "italic": "斜体",
+    "underline": "下划线",
+    "strike": "删除线",
+    "code": "行内代码",
+    "bulletList": "无序列表",
+    "orderedList": "有序列表",
+    "taskList": "任务清单",
+    "blockquote": "引用",
+    "codeBlock": "代码块",
+    "horizontalRule": "分隔线",
+    "table": "表格",
+    "image": "图片",
+    "link": "链接",
+    "portrait": "纵向",
+    "landscape": "横向",
+    "pageSize": "纸张大小",
+    "orientation": "纸张方向",
+    "calloutComponent": "提示框",
+    "emoji": "表情符号",
+    "full_width": "全宽显示",
+    "sticky_toolbar": "固定工具栏"
   }
 }

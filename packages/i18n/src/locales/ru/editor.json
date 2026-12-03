@@ -63,6 +63,30 @@
     }
   },
   "formatting_toolbar": {
-    "label": "Форматирование"
+    "label": "Форматирование",
+    "paragraph": "Абзац",
+    "heading": "Заголовок",
+    "bold": "Полужирный",
+    "italic": "Курсив",
+    "underline": "Подчёркивание",
+    "strike": "Зачёркивание",
+    "code": "Встроенный код",
+    "bulletList": "Маркированный список",
+    "orderedList": "Нумерованный список",
+    "taskList": "Список задач",
+    "blockquote": "Цитата",
+    "codeBlock": "Блок кода",
+    "horizontalRule": "Разделитель",
+    "table": "Таблица",
+    "image": "Изображение",
+    "link": "Ссылка",
+    "portrait": "Книжная",
+    "landscape": "Альбомная",
+    "pageSize": "Размер бумаги",
+    "orientation": "Ориентация",
+    "calloutComponent": "Выноска",
+    "emoji": "Эмодзи",
+    "full_width": "Во всю ширину",
+    "sticky_toolbar": "Закрепить панель инструментов"
   }
 }

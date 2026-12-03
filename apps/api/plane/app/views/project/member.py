@@ -5,6 +5,8 @@
 # Third Party imports
 from rest_framework.response import Response
 from rest_framework import status
+from django.conf import settings
+from django.db import transaction
 from django.db.models import Min
 
 # Module imports
@@ -19,7 +21,7 @@ from plane.app.serializers import (
 from plane.app.permissions import WorkspaceUserPermission
 
 from plane.db.models import Project, ProjectMember, ProjectUserProperty, WorkspaceMember
-from plane.bgtasks.project_add_user_email_task import project_add_user_email
+from plane.bgtasks.membership_mail import queue_membership_mail
 from plane.utils.host import base_host
 from plane.app.permissions.base import allow_permission, ROLE
 
@@ -54,12 +56,13 @@ class ProjectMemberViewSet(BaseViewSet):
         )
 
     @allow_permission([ROLE.ADMIN])
+    @transaction.atomic
     def create(self, request, slug, project_id):
         # Get the list of members to be added to the project and their roles i.e. the user_id and the role
         members = request.data.get("members", [])
 
         # get the project
-        project = Project.objects.get(pk=project_id, workspace__slug=slug)
+        project = Project.objects.select_for_update().get(pk=project_id, workspace__slug=slug)
 
         # Check if the members array is empty
         if not len(members):
@@ -91,6 +94,16 @@ class ProjectMemberViewSet(BaseViewSet):
                     {"error": "You cannot add a user with role higher than the workspace role"},
                     status=status.HTTP_400_BAD_REQUEST,
                 )
+
+        already_active = set()
+        # The project row lock serializes concurrent adds from this endpoint.
+        # A retry of an active membership must not create a second Laravel delivery.
+        if settings.PLANE_NOTIFICATION_DRIVER == "laravel":
+            already_active = set(
+                ProjectMember.objects.filter(
+                    project=project, workspace_id=project.workspace_id, member_id__in=member_roles, is_active=True
+                ).values_list("id", flat=True)
+            )
 
         # Update roles in the members array based on the member_roles dictionary and set is_active to True
         for project_member in ProjectMember.objects.filter(
@@ -149,15 +162,12 @@ class ProjectMemberViewSet(BaseViewSet):
             project_id=project_id,
             member_id__in=[member.get("member_id") for member in members],
         )
-        # Send emails to notify the users
-        [
-            project_add_user_email.delay(
-                base_host(request=request, is_app=True),
-                project_member.id,
-                request.user.id,
-            )
-            for project_member in project_members
-        ]
+        queue_membership_mail(
+            "project_addition",
+            project_members.exclude(id__in=already_active),
+            request.user,
+            base_host(request=request, is_app=True),
+        )
         # Serialize the project members
         serializer = ProjectMemberRoleSerializer(project_members, many=True)
         # Return the serialized data

@@ -109,5 +109,21 @@
     "nested_pages_download_banner": {
       "title": "Vnořené stránky vyžadují placený plán. Upgradujte pro jejich odemčení."
     }
+  },
+  "project_wiki": {
+    "tree": "Strom stránek",
+    "tags": "Štítky",
+    "trash": "Koš",
+    "recent": "Naposledy zobrazené",
+    "conflict": "Stránka byla změněna. Porovnejte koncept s poslední verzí.",
+    "compare": "Porovnat změny",
+    "continue_draft": "Pokračovat v úpravách konceptu",
+    "discard": "Zahodit neuložené změny?",
+    "position": "Pořadí",
+    "compare_from": "Starší verze",
+    "compare_to": "Novější verze",
+    "move_children": "Nejprve přesuňte podstránky.",
+    "notify": "Upozornit členy projektu",
+    "visibility": "Viditelnost"
   }
 }

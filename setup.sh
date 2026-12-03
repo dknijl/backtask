@@ -28,6 +28,11 @@ copy_env_file() {
         return 1
     fi
 
+    if [ -e "$destination" ]; then
+        echo "Keeping $destination"
+        return 0
+    fi
+
     cp "$source" "$destination"
 
     if [ $? -eq 0 ]; then
@@ -46,6 +51,10 @@ echo -e "${YELLOW}Setting up environment files...${NC}"
 # Copy all environment example files
 services=("" "web" "api" "space" "admin" "live")
 success=true
+restore_root_env=false
+if [ ! -e ./.env ] && [ -e ./apps/api/.env ]; then
+    restore_root_env=true
+fi
 
 for service in "${services[@]}"; do
     if [ "$service" == "" ]; then
@@ -59,39 +68,85 @@ for service in "${services[@]}"; do
     copy_env_file "${prefix}.env.example" "${prefix}.env" || success=false
 done
 
-# Generate SECRET_KEY for Django
-if [ -f "./apps/api/.env" ]; then
-    echo -e "\n${YELLOW}Generating Django SECRET_KEY...${NC}"
-    SECRET_KEY=$(tr -dc 'a-z0-9' < /dev/urandom | head -c50)
+# Read the assignment verbatim. Tokens and base64 keys can include equals signs.
+env_value() {
+    awk -v key="$2" 'index($0, key "=") == 1 { value = substr($0, length(key) + 2) } END { print value }' "$1"
+}
 
-    if [ -z "$SECRET_KEY" ]; then
-        echo -e "${RED}Error: Failed to generate SECRET_KEY.${NC}"
-        echo -e "${RED}Ensure 'tr' and 'head' commands are available on your system.${NC}"
-        success=false
-    else
-        echo -e "SECRET_KEY=\"$SECRET_KEY\"" >> ./apps/api/.env
-        echo -e "${GREEN}✓${NC} Added SECRET_KEY to apps/api/.env"
+write_env_value() {
+    local file=$1 key=$2 value=$3 tmp
+    tmp=$(mktemp "${file}.XXXXXX") || return 1
+    if ENV_VALUE="$value" awk -v key="$key" '
+        index($0, key "=") == 1 {
+            if (!set) print key "=" ENVIRON["ENV_VALUE"]
+            set = 1
+            next
+        }
+        { print }
+        END { if (!set) print key "=" ENVIRON["ENV_VALUE"] }
+    ' "$file" > "$tmp" && mv "$tmp" "$file"; then
+        return 0
     fi
-else
-    echo -e "${RED}✗${NC} apps/api/.env not found. SECRET_KEY not added."
-    success=false
+    rm -f "$tmp"
+    return 1
+}
+
+initialize_credentials() {
+    local value key other placeholder
+    value=$(env_value ./apps/api/.env SECRET_KEY)
+    if [ -z "$value" ]; then
+        value=$(openssl rand -hex 32) || return 1
+        write_env_value ./apps/api/.env SECRET_KEY "$value" || return 1
+    fi
+    # The auth-mail worker reads SMTP credentials encrypted with Django's key.
+    if [ -z "$(env_value ./.env SECRET_KEY)" ]; then
+        write_env_value ./.env SECRET_KEY "$value" || return 1
+    fi
+    if [ -z "$(env_value ./.env APP_KEY)" ]; then
+        value=$(openssl rand -base64 32) || return 1
+        write_env_value ./.env APP_KEY "base64:$value" || return 1
+    fi
+    if [ -z "$(env_value ./.env PLANE_AUTH_BRIDGE_TOKEN)" ]; then
+        value=$(openssl rand -hex 32) || return 1
+        write_env_value ./.env PLANE_AUTH_BRIDGE_TOKEN "$value" || return 1
+    fi
+
+    # Recover either missing copy from the existing installation. Explicit
+    # credentials for external storage remain under the operator's control.
+    for key in AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY; do
+        value=$(env_value ./.env "$key")
+        other=$(env_value ./apps/api/.env "$key")
+        if [ "$key" = AWS_ACCESS_KEY_ID ]; then placeholder=access-key; else placeholder=secret-key; fi
+        if [ -z "$value" ] || [ "$value" = "$placeholder" ] || [ "$value" = "\"$placeholder\"" ]; then
+            value=$other
+            if [ -z "$value" ] || [ "$value" = "$placeholder" ] || [ "$value" = "\"$placeholder\"" ]; then
+                value=$(openssl rand -hex 20) || return 1
+            fi
+            write_env_value ./.env "$key" "$value" || return 1
+        fi
+        if [ -z "$other" ] || [ "$other" = "$placeholder" ] || [ "$other" = "\"$placeholder\"" ]; then
+            write_env_value ./apps/api/.env "$key" "$value" || return 1
+        fi
+    done
+}
+
+if [ "$success" = true ]; then
+    if [ "$restore_root_env" = true ]; then
+        # An API configuration already exists. Recovering its root file must not initiate a cutover.
+        write_env_value ./.env COMPOSE_PROFILES "" &&
+            write_env_value ./.env PLANE_ADMIN_AUTH_DRIVER django &&
+            write_env_value ./.env PLANE_USER_AUTH_DRIVER django &&
+            write_env_value ./.env PLANE_AUTH_MAIL_DRIVER celery &&
+            write_env_value ./.env PLANE_NOTIFICATION_DRIVER legacy || success=false
+    fi
+    initialize_credentials || success=false
+    if [ -z "$(env_value ./.env EMAIL_LOG_RETENTION_DAYS)" ]; then
+        previous_retention=$(env_value ./apps/api/.env EMAIL_LOG_RETENTION_DAYS)
+        if [ -n "$previous_retention" ]; then
+            write_env_value ./.env EMAIL_LOG_RETENTION_DAYS "$previous_retention" || success=false
+        fi
+    fi
 fi
-
-# Generate object-storage (MinIO) credentials; the root and API env files must share them
-echo -e "\n${YELLOW}Generating object-storage credentials...${NC}"
-storage_access_key=$(tr -dc 'A-Za-z0-9' < /dev/urandom | head -c20)
-storage_secret_key=$(tr -dc 'A-Za-z0-9' < /dev/urandom | head -c40)
-for env_file in ./.env ./apps/api/.env; do
-    if [ -f "$env_file" ] && sed -i.bak \
-        -e "s/^AWS_ACCESS_KEY_ID=.*/AWS_ACCESS_KEY_ID=\"$storage_access_key\"/" \
-        -e "s/^AWS_SECRET_ACCESS_KEY=.*/AWS_SECRET_ACCESS_KEY=\"$storage_secret_key\"/" "$env_file"; then
-        rm -f "$env_file.bak"
-        echo -e "${GREEN}✓${NC} Added AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY to $env_file"
-    else
-        echo -e "${RED}✗${NC} Failed to set object-storage credentials in $env_file"
-        success=false
-    fi
-done
 
 # Activate pnpm (version set in package.json)
 corepack enable pnpm || success=false

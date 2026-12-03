@@ -1,0 +1,6 @@
+apiVersion: v2
+name: plane-native
+description: Plane Community with Laravel, Svelte and native document collaboration
+version: 0.1.0
+type: application
+appVersion: "1.5.1"

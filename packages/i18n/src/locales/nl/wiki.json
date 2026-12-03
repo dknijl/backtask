@@ -109,5 +109,21 @@
     "nested_pages_download_banner": {
       "title": "Geneste pagina's vereisen een betaald abonnement. Upgrade om te ontgrendelen."
     }
+  },
+  "project_wiki": {
+    "tree": "Paginastructuur",
+    "tags": "Tags",
+    "trash": "Prullenbak",
+    "recent": "Recent bekeken",
+    "conflict": "De pagina is gewijzigd. Vergelijk je concept met de nieuwste versie.",
+    "compare": "Wijzigingen vergelijken",
+    "continue_draft": "Concept verder bewerken",
+    "discard": "Niet-opgeslagen wijzigingen verwerpen?",
+    "position": "Positie",
+    "compare_from": "Eerdere versie",
+    "compare_to": "Latere versie",
+    "move_children": "Verplaats eerst de onderliggende pagina’s.",
+    "notify": "Projectleden informeren",
+    "visibility": "Zichtbaarheid"
   }
 }

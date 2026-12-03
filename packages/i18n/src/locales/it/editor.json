@@ -63,6 +63,30 @@
     }
   },
   "formatting_toolbar": {
-    "label": "Formattazione"
+    "label": "Formattazione",
+    "paragraph": "Paragrafo",
+    "heading": "Titolo",
+    "bold": "Grassetto",
+    "italic": "Corsivo",
+    "underline": "Sottolineato",
+    "strike": "Barrato",
+    "code": "Codice in linea",
+    "bulletList": "Elenco puntato",
+    "orderedList": "Elenco numerato",
+    "taskList": "Elenco di attività",
+    "blockquote": "Citazione",
+    "codeBlock": "Blocco di codice",
+    "horizontalRule": "Divisore",
+    "table": "Tabella",
+    "image": "Immagine",
+    "link": "Collegamento",
+    "portrait": "Verticale",
+    "landscape": "Orizzontale",
+    "pageSize": "Formato carta",
+    "orientation": "Orientamento",
+    "calloutComponent": "Riquadro",
+    "emoji": "Emoji",
+    "full_width": "Larghezza intera",
+    "sticky_toolbar": "Fissa la barra degli strumenti"
   }
 }

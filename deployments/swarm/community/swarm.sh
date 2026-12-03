@@ -1,5 +1,17 @@
 #!/usr/bin/env bash
 
+if [[ ${1:-} == native ]]; then
+    shift
+    here=$(cd "$(dirname "$0")" && pwd)
+    for native in "${PLANE_NATIVE_DIST:-$here/../../laravel}" "$here/native" "$here/plane-native"; do
+        if [[ -x "$native/swarm.sh" ]]; then
+            exec "$native/swarm.sh" "$@"
+        fi
+    done
+    echo "Extract plane-native-launcher.tar.gz next to this script or set PLANE_NATIVE_DIST to its plane-native directory." >&2
+    exit 1
+fi
+
 BRANCH=${BRANCH:-master}
 SERVICE_FOLDER=plane-app
 SCRIPT_DIR=$PWD
@@ -137,7 +149,7 @@ function getEnvValue() {
         grep -q "^$key=" "$file"
         if [ $? -eq 0 ]; then
             local value
-            value=$(grep "^$key=" "$file" | cut -d'=' -f2)
+            value=$(grep "^$key=" "$file" | cut -d'=' -f2-)
             echo "$value"
         else
             echo ""
@@ -155,28 +167,31 @@ function updateEnvFile() {
         exit 1
     fi
 
-    if [ -f "$file" ]; then
-        # check if key exists in the file
-        grep -q "^$key=" "$file"
-        if [ $? -ne 0 ]; then
-            echo "$key=$value" >> "$file"
-            return
-        else 
-            if [ "$OS_NAME" == "Darwin" ]; then
-                value=$(echo "$value" | sed 's/|/\\|/g')
-                sed -i '' "s|^$key=.*|$key=$value|g" "$file"
-            else
-                value=$(echo "$value" | sed 's/\//\\\//g')
-                sed -i "s/^$key=.*/$key=$value/g" "$file"
-            fi
-        fi
-    else
+    if [ ! -f "$file" ]; then
         echo "File not found: $file"
-        exit 1
+        return 1
     fi
+    local tmp
+    tmp=$(mktemp "${file}.XXXXXX") || return 1
+    if ENV_VALUE="$value" awk -v key="$key" '
+        index($0, key "=") == 1 {
+            if (!set) print key "=" ENVIRON["ENV_VALUE"]
+            set = 1
+            next
+        }
+        { print }
+        END { if (!set) print key "=" ENVIRON["ENV_VALUE"] }
+    ' "$file" > "$tmp" && mv "$tmp" "$file"; then
+        return 0
+    fi
+    rm -f "$tmp"
+    return 1
 }
 
 function download() {
+    local fresh=yes
+    [ ! -f "$DOCKER_ENV_PATH" ] || fresh=no
+    umask 077
     cd $SCRIPT_DIR || exit 1  
     TS=$(date +%s)
     if [ -f "$PLANE_INSTALL_DIR/docker-compose.yml" ]; then
@@ -241,90 +256,189 @@ function download() {
 
     syncEnvFile
     generateStorageCredentials
+    initializeSwarmAuth "$fresh" || return 1
 
     updateEnvFile "APP_RELEASE" "$APP_RELEASE" "$DOCKER_ENV_PATH"
 
 }
-function deployStack() {   
-    # Check if docker compose file and env file exist
-    if [ ! -f "$DOCKER_FILE_PATH" ] || [ ! -f "$DOCKER_ENV_PATH" ]; then
-        echo "Configuration files not found"
-        echo "Downloading it now......"
-        APP_RELEASE=$(checkLatestRelease) || exit 1
-        download
-    fi
-    if [ -z "$stack_name" ]; then
-        getStackName
-    fi
-    echo "Starting ${stack_name} stack..."
-
-    # Pull envs 
-    if [ -f "$DOCKER_ENV_PATH" ]; then
-        set -o allexport; source $DOCKER_ENV_PATH; set +o allexport;
-    else
-        echo "Environment file not found: $DOCKER_ENV_PATH"
-        exit 1
-    fi
-
-    # Deploy the stack
-    docker stack deploy -c $DOCKER_FILE_PATH $stack_name
-
-    echo "Waiting for services to be deployed..."
-    sleep 10
-
-    # Check migrator service
-    local migrator_service=$(docker service ls --filter name=${stack_name}_migrator -q)
-    if [ -n "$migrator_service" ]; then
-        echo ">> Waiting for Data Migration to finish"
-        while docker service ls --filter name=${stack_name}_migrator | grep -q "running"; do
-            echo -n "."
-            sleep 1
+function initializeSwarmAuth() {
+    local fresh=$1 key value
+    grep -Eq '^  laravel:$' "$DOCKER_FILE_PATH" || return 0
+    if [ "$fresh" = yes ]; then
+        for key in PLANE_ADMIN_AUTH_DRIVER PLANE_USER_AUTH_DRIVER PLANE_AUTH_MAIL_DRIVER PLANE_NOTIFICATION_DRIVER; do
+            updateEnvFile "$key" laravel "$DOCKER_ENV_PATH" || return 1
         done
-        echo ""
-        
-        # Get the most recent container for the migrator service
-        local migrator_container=$(docker ps -a --filter name=${stack_name}_migrator --latest -q)
-        
-        if [ -n "$migrator_container" ]; then
-            # Get the exit code of the container
-            local exit_code=$(docker inspect --format='{{.State.ExitCode}}' $migrator_container)
-            
-            if [ "$exit_code" != "0" ]; then
-                echo "Server failed to start ❌"
-                echo "Migration failed with exit code: $exit_code"
-                echo "Please check the logs for the 'migrator' service and resolve the issue(s)."
-                echo "Stop the services by running the command: ./swarm.sh stop"
-                exit 1
-            else
-                echo "   Data Migration completed successfully ✅"
+        for key in LARAVEL_REPLICAS LARAVEL_AUTH_MAIL_WORKER_REPLICAS LARAVEL_SCHEDULER_REPLICAS; do
+            updateEnvFile "$key" 1 "$DOCKER_ENV_PATH" || return 1
+        done
+        for key in SECRET_KEY LIVE_SERVER_SECRET_KEY; do
+            value=$(getEnvValue "$key" "$DOCKER_ENV_PATH")
+            if [ -z "$value" ] || [ "$value" = change-this-key-on-deployment ]; then
+                value=$(openssl rand -hex 32) && updateEnvFile "$key" "$value" "$DOCKER_ENV_PATH" || return 1
             fi
-        else
-            echo "Warning: Could not find migrator container to check exit status"
-        fi
+        done
     fi
+    if [ -z "$(getEnvValue APP_KEY "$DOCKER_ENV_PATH")" ]; then
+        value=$(openssl rand -base64 32) && updateEnvFile APP_KEY "base64:$value" "$DOCKER_ENV_PATH" || return 1
+    fi
+    if [ -z "$(getEnvValue PLANE_AUTH_BRIDGE_TOKEN "$DOCKER_ENV_PATH")" ]; then
+        value=$(openssl rand -hex 32) && updateEnvFile PLANE_AUTH_BRIDGE_TOKEN "$value" "$DOCKER_ENV_PATH" || return 1
+    fi
+}
 
-    # Check API service
-    local api_service=$(docker service ls --filter name=${stack_name}_api -q)
-    while docker service ls --filter name=${stack_name}_api | grep -q "running"; do
-        local running_container=$(docker ps --filter "name=${stack_name}_api" --filter "status=running" -q)
-        if [ -n "$running_container" ]; then
-            if docker container logs $running_container 2>/dev/null | grep -q "Application Startup Complete"; then
-                break
-            fi
+# Release env files contain simple KEY=value assignments. Preserve mail senders,
+# dollar signs and quoted strings without executing installed configuration as shell.
+function loadSwarmEnv() {
+    local line key value
+    while IFS= read -r line || [ -n "$line" ]; do
+        [[ "$line" =~ ^([a-zA-Z_][a-zA-Z0-9_]*)=(.*)$ ]] || continue
+        key=${BASH_REMATCH[1]}
+        value=${BASH_REMATCH[2]}
+        value=${value%$'\r'}
+        if [[ "$value" == \"*\" || "$value" == \'*\' ]]; then
+            value=${value:1:${#value}-2}
         fi
-        sleep 2
+        case "$key" in
+            WEB_URL|CORS_ALLOWED_ORIGINS) value=${value//'${APP_DOMAIN}'/${APP_DOMAIN:-localhost}} ;;
+        esac
+        export "$key=$value"
+    done < "$DOCKER_ENV_PATH"
+}
+
+# Select services from the Docker CLI's canonical output. Stack deploy without
+# --prune leaves unselected live services untouched. Escape resolved dollar signs
+# before Docker performs the second interpolation on this private temporary file.
+function stageManifest() {
+    local rendered=$1 selected=$2 alias=${3:-}
+    awk -v selected=" $selected " -v alias="$alias" '
+        /^[^ ]/ {services = ($0 == "services:"); keep = 1; dependency = 0}
+        services && /^  [^ ]/ {
+            dependency = 0
+            name=$0; sub(/^  /,"",name); sub(/:$/,"",name)
+            keep = index(selected, " " name " ") != 0
+            if (keep && alias != "") $0="  " alias ":"
+        }
+        services && /^    [^ ]/ {dependency = ($0 == "    depends_on:")}
+        keep && !dependency {gsub(/\$/, "$$"); print}
+    ' "$rendered"
+}
+
+function waitSwarmTask() {
+    local service=$1 run=${2:-} deadline=$((SECONDS + ${PLANE_SWARM_TIMEOUT:-300})) id state
+    while (( SECONDS < deadline )); do
+        for id in $(docker service ps -q --no-trunc "$service"); do
+            [ -z "$run" ] || [ "$(docker inspect --type task -f '{{ index .Spec.ContainerSpec.Labels "plane.rollout" }}' "$id")" = "$run" ] || continue
+            state=$(docker inspect --type task -f '{{.Status.State}}' "$id") || return 1
+            case "$state" in
+                complete) return 0 ;;
+                failed|rejected|orphaned|shutdown)
+                    echo "$service task $id ended in $state. Inspect docker service logs $service." >&2
+                    return 1 ;;
+            esac
+            break
+        done
+        sleep 1
     done
+    echo "Timed out waiting for $service. Check docker service ps $service." >&2
+    return 1
+}
 
-    if [ -z "$api_service" ]; then
-        echo "Plane Server failed to start ❌"
-        echo "Please check the logs for the 'api' service and resolve the issue(s)."
-        echo "Stop the services by running the command: ./swarm.sh stop"
+function waitSwarmService() {
+    local service=$1 deadline=$((SECONDS + ${PLANE_SWARM_TIMEOUT:-300})) replicas update
+    while (( SECONDS < deadline )); do
+        replicas=$(docker service ls --format '{{.Name}} {{.Replicas}}' | awk -v name="$service" '$1==name {print $2}')
+        update=$(docker service inspect -f '{{if .UpdateStatus}}{{.UpdateStatus.State}}{{end}}' "$service") || return 1
+        case "$update" in
+            paused|rollback*) echo "$service update entered $update." >&2; return 1 ;;
+            updating) sleep 1; continue ;;
+        esac
+        if [[ "$replicas" =~ ^([1-9][0-9]*)/([1-9][0-9]*)$ && "${BASH_REMATCH[1]}" == "${BASH_REMATCH[2]}" ]]; then
+            return 0
+        fi
+        sleep 1
+    done
+    echo "Timed out waiting for $service. Check docker service ps $service." >&2
+    return 1
+}
+
+function stageSwarmAuth() (
+    set -euo pipefail
+    umask 077
+    local work lock run services key
+    work=$(mktemp -d) || exit 1
+    lock=""
+    trap 'if [ -n "$lock" ]; then docker config rm "$lock" >/dev/null || true; fi; rm -rf "$work"' EXIT
+    trap 'exit 130' INT TERM
+    # The Swarm manager enforces unique config names across its nodes.
+    lock=$(printf 'Laravel rollout\n' | docker config create "${stack_name}_laravel_rollout_lock" -) || {
+        echo "Another Laravel rollout holds the stack lock. Check active migration tasks before retrying." >&2
         exit 1
+    }
+    run=$(openssl rand -hex 12) || exit 1
+    services=laravel
+    if [[ ${PLANE_AUTH_MAIL_DRIVER:-celery} == laravel || ${PLANE_NOTIFICATION_DRIVER:-legacy} == laravel ]]; then
+        services="laravel laravel-auth-worker laravel-scheduler"
+        for key in LARAVEL_AUTH_MAIL_WORKER_REPLICAS LARAVEL_SCHEDULER_REPLICAS; do
+            [[ ${!key:-} =~ ^[1-9][0-9]*$ ]] || { echo "Set $key to a positive replica count." >&2; exit 1; }
+        done
     fi
-    echo "   Plane Server started successfully ✅"
-    echo ""
-    echo "   You can access the application at $WEB_URL"
-    echo ""
+    [[ ${LARAVEL_REPLICAS:-} =~ ^[1-9][0-9]*$ ]] || { echo "Set LARAVEL_REPLICAS to a positive replica count." >&2; exit 1; }
+    docker stack config -c "$DOCKER_FILE_PATH" > "$work/full.yml" || exit 1
+    grep -q '^  laravel:$' "$work/full.yml" || { echo "This release lacks the Laravel service." >&2; exit 1; }
+    if grep -q '^  plane-db:$' "$work/full.yml"; then
+        stageManifest "$work/full.yml" plane-db > "$work/db.yml" || exit 1
+        docker stack deploy -c "$work/db.yml" "$stack_name" || exit 1
+        waitSwarmService "${stack_name}_plane-db" || exit 1
+    fi
+    stageManifest "$work/full.yml" laravel laravel-migrator > "$work/migrate.yml" || exit 1
+    head -n 1 "$work/full.yml" > "$work/job.yml" || exit 1
+    cat >> "$work/job.yml" <<EOF || exit 1
+services:
+  laravel-migrator:
+    command: ["php", "artisan", "migrate", "--force"]
+    labels:
+      plane.rollout: "$run"
+    healthcheck:
+      disable: true
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: none
+EOF
+    docker stack deploy -c "$work/migrate.yml" -c "$work/job.yml" "$stack_name" || exit 1
+    waitSwarmTask "${stack_name}_laravel-migrator" "$run" || exit 1
+    stageManifest "$work/full.yml" "$services" > "$work/php.yml" || exit 1
+    docker stack deploy -c "$work/php.yml" "$stack_name" || exit 1
+    for key in $services; do
+        waitSwarmService "${stack_name}_$key" || exit 1
+    done
+    # Only now may public API/proxy services receive the selected authority.
+    docker stack deploy -c "$DOCKER_FILE_PATH" "$stack_name" || exit 1
+)
+
+function deployStack() {
+    if [ ! -f "$DOCKER_FILE_PATH" ] || [ ! -f "$DOCKER_ENV_PATH" ]; then
+        APP_RELEASE=$(checkLatestRelease) || return 1
+        download || return 1
+    fi
+    [ -n "$stack_name" ] || getStackName
+    loadSwarmEnv || return 1
+    echo "Starting ${stack_name} stack..."
+    if [[ ${PLANE_ADMIN_AUTH_DRIVER:-django} == laravel || ${PLANE_USER_AUTH_DRIVER:-django} == laravel ||
+          ${PLANE_AUTH_MAIL_DRIVER:-celery} == laravel || ${PLANE_NOTIFICATION_DRIVER:-legacy} == laravel ]]; then
+        if [ -z "${APP_KEY:-}" ] || [ -z "${PLANE_AUTH_BRIDGE_TOKEN:-}" ]; then
+            initializeSwarmAuth no || return 1
+            loadSwarmEnv || return 1
+        fi
+        stageSwarmAuth || return 1
+    else
+        docker stack deploy -c "$DOCKER_FILE_PATH" "$stack_name" || return 1
+    fi
+    if docker service inspect "${stack_name}_migrator" --format '{{.ID}}' >/dev/null 2>&1; then
+        waitSwarmTask "${stack_name}_migrator" || return 1
+    fi
+    waitSwarmService "${stack_name}_api" || return 1
+    echo "Plane is available at $WEB_URL"
 }
 
 function removeStack() {
@@ -352,7 +466,6 @@ function viewStatus() {
 }
 
 function redeployStack() {   
-    removeStack
     echo "ReDeploying ${stack_name} stack..."
     deployStack
 }
@@ -399,7 +512,7 @@ function upgrade() {
         cp "$DOCKER_ENV_PATH" "${DOCKER_ENV_PATH}.bak"
     fi
 
-    download
+    download || return 1
     redeployStack
 }
 
@@ -613,6 +726,10 @@ function askForAction() {
         echo "INVALID ACTION SUPPLIED"
     fi
 }
+
+if [[ "${BASH_SOURCE[0]}" != "$0" ]]; then
+    return 0
+fi
 
 # Initialize stack name at script start
 

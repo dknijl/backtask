@@ -109,5 +109,21 @@
     "nested_pages_download_banner": {
       "title": "Le pagine annidate richiedono un piano a pagamento. Aggiorna per sbloccare."
     }
+  },
+  "project_wiki": {
+    "tree": "Albero delle pagine",
+    "tags": "Tag",
+    "trash": "Cestino",
+    "recent": "Viste di recente",
+    "conflict": "La pagina è cambiata. Confronta la bozza con la versione più recente.",
+    "compare": "Confronta modifiche",
+    "continue_draft": "Continua la bozza",
+    "discard": "Eliminare le modifiche non salvate?",
+    "position": "Posizione",
+    "compare_from": "Versione precedente",
+    "compare_to": "Versione successiva",
+    "move_children": "Sposta prima le pagine figlie.",
+    "notify": "Avvisa i membri del progetto",
+    "visibility": "Visibilità"
   }
 }

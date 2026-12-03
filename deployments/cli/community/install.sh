@@ -1,5 +1,17 @@
 #!/usr/bin/env bash
 
+if [[ ${1:-} == native ]]; then
+    shift
+    here=$(cd "$(dirname "$0")" && pwd)
+    for native in "${PLANE_NATIVE_DIST:-$here/../../laravel}" "$here/native" "$here/plane-native"; do
+        if [[ -x "$native/manage.sh" ]]; then
+            exec "$native/manage.sh" "$@"
+        fi
+    done
+    echo "Extract plane-native-launcher.tar.gz next to this script or set PLANE_NATIVE_DIST to its plane-native directory." >&2
+    exit 1
+fi
+
 BRANCH=${BRANCH:-master}
 SCRIPT_DIR=$PWD
 SERVICE_FOLDER=plane-app
@@ -113,7 +125,7 @@ function getEnvValue() {
         grep -q "^$key=" "$file"
         if [ $? -eq 0 ]; then
             local value
-            value=$(grep "^$key=" "$file" | cut -d'=' -f2)
+            value=$(grep "^$key=" "$file" | cut -d'=' -f2-)
             echo "$value"
         else
             echo ""
@@ -130,25 +142,25 @@ function updateEnvFile() {
         exit 1
     fi
 
-    if [ -f "$file" ]; then
-        # check if key exists in the file
-        grep -q "^$key=" "$file"
-        if [ $? -ne 0 ]; then
-            echo "$key=$value" >> "$file"
-            return
-        else 
-            if [ "$OS_NAME" == "Darwin" ]; then
-                value=$(echo "$value" | sed 's/|/\\|/g')
-                sed -i '' "s|^$key=.*|$key=$value|g" "$file"
-            else
-                value=$(echo "$value" | sed 's/\//\\\//g')
-                sed -i "s/^$key=.*/$key=$value/g" "$file"
-            fi
-        fi
-    else
+    if [ ! -f "$file" ]; then
         echo "File not found: $file"
-        exit 1
+        return 1
     fi
+    local tmp
+    tmp=$(mktemp "${file}.XXXXXX") || return 1
+    if ENV_VALUE="$value" awk -v key="$key" '
+        index($0, key "=") == 1 {
+            if (!set) print key "=" ENVIRON["ENV_VALUE"]
+            set = 1
+            next
+        }
+        { print }
+        END { if (!set) print key "=" ENVIRON["ENV_VALUE"] }
+    ' "$file" > "$tmp" && mv "$tmp" "$file"; then
+        return 0
+    fi
+    rm -f "$tmp"
+    return 1
 }
 
 function updateCustomVariables(){
@@ -180,6 +192,32 @@ function syncEnvFile(){
         done < "$DOCKER_ENV_PATH"
     fi
     echo "Environment variables synced successfully" >&2
+}
+
+function initializeLaravelAuth() {
+    # The published template retains legacy defaults so older installers cannot
+    # switch an existing instance by merging a newly introduced variable.
+    if [ ! -f "$PLANE_INSTALL_DIR/plane.env.bak" ]; then
+        updateEnvFile PLANE_ADMIN_AUTH_DRIVER laravel "$DOCKER_ENV_PATH"
+        updateEnvFile PLANE_USER_AUTH_DRIVER laravel "$DOCKER_ENV_PATH"
+        updateEnvFile PLANE_AUTH_MAIL_DRIVER laravel "$DOCKER_ENV_PATH"
+        updateEnvFile PLANE_NOTIFICATION_DRIVER laravel "$DOCKER_ENV_PATH"
+        updateEnvFile LARAVEL_SCHEDULER_REPLICAS 1 "$DOCKER_ENV_PATH"
+        updateEnvFile LARAVEL_REPLICAS 1 "$DOCKER_ENV_PATH"
+        updateEnvFile LARAVEL_AUTH_MAIL_WORKER_REPLICAS 1 "$DOCKER_ENV_PATH"
+    fi
+    # The Laravel image shares its encryption key across HTTP/worker replicas.
+    # Preserve previously saved values, including trailing base64 padding.
+    if [ -z "$(getEnvValue APP_KEY "$DOCKER_ENV_PATH")" ]; then
+        local app_key
+        app_key=$(openssl rand -base64 32) || return 1
+        updateEnvFile APP_KEY "base64:$app_key" "$DOCKER_ENV_PATH"
+    fi
+    if [ -z "$(getEnvValue PLANE_AUTH_BRIDGE_TOKEN "$DOCKER_ENV_PATH")" ]; then
+        local bridge_token
+        bridge_token=$(openssl rand -hex 32) || return 1
+        updateEnvFile PLANE_AUTH_BRIDGE_TOKEN "$bridge_token" "$DOCKER_ENV_PATH"
+    fi
 }
 
 function generateStorageCredentials(){
@@ -225,11 +263,9 @@ function buildYourOwnImage(){
     REPO=https://github.com/$GH_REPO.git
     git clone "$REPO" "$PLANE_TEMP_CODE_DIR"  --branch "$BRANCH" --single-branch --depth 1
 
-    cp "$PLANE_TEMP_CODE_DIR/deployments/cli/community/build.yml" "$PLANE_TEMP_CODE_DIR/build.yml"
-
     cd "$PLANE_TEMP_CODE_DIR" || exit
 
-    bash -c "$COMPOSE_CMD -f build.yml build --no-cache"  >&2
+    bash -c "$COMPOSE_CMD -f deployments/cli/community/build.yml build --no-cache"  >&2
     if [ $? -ne 0 ]; then
         echo "Build failed. Exiting..."
         exit 1
@@ -332,6 +368,7 @@ function download() {
 
     syncEnvFile
     generateStorageCredentials
+    initializeLaravelAuth || exit 1
 
     if [ "$LOCAL_BUILD" == "true" ]; then
         export DOCKERHUB_USER="myplane"
@@ -366,6 +403,44 @@ function download() {
     echo ""
 }
 function startServices() {
+    local admin_driver=${PLANE_ADMIN_AUTH_DRIVER:-$(getEnvValue PLANE_ADMIN_AUTH_DRIVER "$DOCKER_ENV_PATH")}
+    local user_driver=${PLANE_USER_AUTH_DRIVER:-$(getEnvValue PLANE_USER_AUTH_DRIVER "$DOCKER_ENV_PATH")}
+    local mail_driver=${PLANE_AUTH_MAIL_DRIVER:-$(getEnvValue PLANE_AUTH_MAIL_DRIVER "$DOCKER_ENV_PATH")}
+    local notification_driver=${PLANE_NOTIFICATION_DRIVER:-$(getEnvValue PLANE_NOTIFICATION_DRIVER "$DOCKER_ENV_PATH")}
+    if [ "$admin_driver" = laravel ] || [ "$user_driver" = laravel ] || [ "$mail_driver" = laravel ] || [ "$notification_driver" = laravel ]; then
+        # Keep existing ingress on its current backend until the new schema
+        # and private HTTP service are ready. Repeat safely on upgrades.
+        local -a compose
+        read -r -a compose <<< "$COMPOSE_CMD"
+        compose+=(-f "$DOCKER_FILE_PATH" --env-file "$DOCKER_ENV_PATH")
+        if "${compose[@]}" config --services | grep -qx plane-db; then
+            "${compose[@]}" up -d --wait --wait-timeout 180 plane-db || return 1
+        fi
+        "${compose[@]}" run --rm --no-deps laravel php artisan migrate --force || return 1
+        LARAVEL_REPLICAS=${LARAVEL_REPLICAS:-$(getEnvValue LARAVEL_REPLICAS "$DOCKER_ENV_PATH")}
+        export LARAVEL_REPLICAS=${LARAVEL_REPLICAS:-1}
+        if [[ ! "$LARAVEL_REPLICAS" =~ ^[1-9][0-9]*$ ]]; then
+            echo "Set LARAVEL_REPLICAS to at least 1 while Laravel authentication is enabled." >&2
+            return 1
+        fi
+        "${compose[@]}" up -d --no-deps --wait --wait-timeout 120 laravel || return 1
+        if [ "$mail_driver" = laravel ] || [ "$notification_driver" = laravel ]; then
+            LARAVEL_AUTH_MAIL_WORKER_REPLICAS=${LARAVEL_AUTH_MAIL_WORKER_REPLICAS:-$(getEnvValue LARAVEL_AUTH_MAIL_WORKER_REPLICAS "$DOCKER_ENV_PATH")}
+            export LARAVEL_AUTH_MAIL_WORKER_REPLICAS=${LARAVEL_AUTH_MAIL_WORKER_REPLICAS:-1}
+            if [[ ! "$LARAVEL_AUTH_MAIL_WORKER_REPLICAS" =~ ^[1-9][0-9]*$ ]]; then
+                echo "Set LARAVEL_AUTH_MAIL_WORKER_REPLICAS to at least 1 while Laravel mail is enabled." >&2
+                return 1
+            fi
+            "${compose[@]}" up -d --no-deps laravel-auth-worker || return 1
+            LARAVEL_SCHEDULER_REPLICAS=${LARAVEL_SCHEDULER_REPLICAS:-$(getEnvValue LARAVEL_SCHEDULER_REPLICAS "$DOCKER_ENV_PATH")}
+            export LARAVEL_SCHEDULER_REPLICAS=${LARAVEL_SCHEDULER_REPLICAS:-1}
+            if [[ ! "$LARAVEL_SCHEDULER_REPLICAS" =~ ^[1-9][0-9]*$ ]]; then
+                echo "Set LARAVEL_SCHEDULER_REPLICAS to at least 1 while Laravel mail is enabled." >&2
+                return 1
+            fi
+            "${compose[@]}" up -d --no-deps laravel-scheduler || return 1
+        fi
+    fi
     bash -c "$COMPOSE_CMD -f $DOCKER_FILE_PATH --env-file=$DOCKER_ENV_PATH up -d --pull if_not_present --quiet-pull"
 
     local migrator_container_id=$(docker container ls -aq -f "name=$SERVICE_FOLDER-migrator")
@@ -580,7 +655,9 @@ function backup_container_dir() {
     local SERVICE_FOLDER=$4
 
     echo "Backing up $CONTAINER_NAME data..."
-    local CONTAINER_ID=$(bash -c "$COMPOSE_CMD -f $DOCKER_FILE_PATH ps -q $CONTAINER_NAME")
+    local compose CONTAINER_ID
+    read -r -a compose <<< "$COMPOSE_CMD"
+    CONTAINER_ID=$("${compose[@]}" -f "$DOCKER_FILE_PATH" --env-file "$DOCKER_ENV_PATH" ps -q "$CONTAINER_NAME") || return 1
     if [ -z "$CONTAINER_ID" ]; then
         echo "Error: $CONTAINER_NAME container not found. Make sure the services are running."
         return 1
@@ -596,7 +673,7 @@ function backup_container_dir() {
 
     if [ $cp_status -ne 0 ]; then
         echo "Error: Failed to copy $SERVICE_FOLDER data"
-        rm -rf $BACKUP_FOLDER/$SERVICE_FOLDER
+        rm -rf "$BACKUP_FOLDER/$SERVICE_FOLDER"
         return 1
     fi
 
@@ -617,10 +694,34 @@ function backup_container_dir() {
     echo "Successfully backed up $SERVICE_FOLDER data"
 }
 
-function backupData() {
+function backup_postgres() (
+    set -eo pipefail
+    local backup_folder=$1 id
+    local compose
+    read -r -a compose <<< "$COMPOSE_CMD"
+    id=$("${compose[@]}" -f "$DOCKER_FILE_PATH" --env-file "$DOCKER_ENV_PATH" ps -q plane-db) || return 1
+    if [ -z "$id" ]; then
+        echo "The bundled PostgreSQL service must be running for a database backup." >&2
+        return 1
+    fi
+    # A PostgreSQL base backup includes the WAL needed to recover a running database.
+    # Keep the pgdata/ archive layout consumed by both existing restore scripts.
+    local staging
+    staging=$(mktemp -d "$backup_folder/.postgres.XXXXXX") || return 1
+    trap 'rm -rf "$staging"' EXIT
+    mkdir "$staging/pgdata" || return 1
+    docker exec "$id" sh -ec 'export PGPASSWORD="$POSTGRES_PASSWORD"; exec pg_basebackup -U "$POSTGRES_USER" -Ft -D - -X fetch --checkpoint=fast' |
+        tar -xf - -C "$staging/pgdata" || return 1
+    tar -czf "$staging/pgdata.tar.gz" -C "$staging" pgdata || return 1
+    mv "$staging/pgdata.tar.gz" "$backup_folder/pgdata.tar.gz"
+)
+
+function backupData() (
+    umask 077
     local datetime=$(date +"%Y%m%d-%H%M")
-    local BACKUP_FOLDER=$PLANE_INSTALL_DIR/backup/$datetime
-    mkdir -p "$BACKUP_FOLDER"
+    mkdir -p "$PLANE_INSTALL_DIR/backup" || exit 1
+    local BACKUP_FOLDER
+    BACKUP_FOLDER=$(mktemp -d "$PLANE_INSTALL_DIR/backup/$datetime.XXXXXX") || exit 1
 
     # Check if docker-compose.yml exists
     if [ ! -f "$DOCKER_FILE_PATH" ]; then
@@ -628,7 +729,8 @@ function backupData() {
         exit 1
     fi
 
-    backup_container_dir "$BACKUP_FOLDER" "plane-db" "/var/lib/postgresql/data" "pgdata" || exit 1
+    command install -m 600 "$DOCKER_ENV_PATH" "$BACKUP_FOLDER/plane.env" || exit 1
+    backup_postgres "$BACKUP_FOLDER" || exit 1
     backup_container_dir "$BACKUP_FOLDER" "plane-minio" "/export" "uploads" || exit 1
     backup_container_dir "$BACKUP_FOLDER" "plane-mq" "/var/lib/rabbitmq" "rabbitmq_data" || exit 1
     backup_container_dir "$BACKUP_FOLDER" "plane-redis" "/data" "redisdata" || exit 1
@@ -636,7 +738,7 @@ function backupData() {
     echo ""
     echo "Backup completed successfully. Backup files are stored in $BACKUP_FOLDER"
     echo ""
-}
+)
 function askForAction() {
     local DEFAULT_ACTION=$1
 
@@ -700,6 +802,10 @@ function askForAction() {
         echo "INVALID ACTION SUPPLIED"
     fi
 }
+
+if [[ "${BASH_SOURCE[0]}" != "$0" ]]; then
+    return
+fi
 
 # if docker-compose is installed
 if command -v docker-compose &> /dev/null

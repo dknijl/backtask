@@ -63,6 +63,30 @@
     }
   },
   "formatting_toolbar": {
-    "label": "Biçimlendirme"
+    "label": "Biçimlendirme",
+    "paragraph": "Paragraf",
+    "heading": "Başlık",
+    "bold": "Kalın",
+    "italic": "İtalik",
+    "underline": "Altı çizili",
+    "strike": "Üstü çizili",
+    "code": "Satır içi kod",
+    "bulletList": "Madde işaretli liste",
+    "orderedList": "Numaralı liste",
+    "taskList": "Görev listesi",
+    "blockquote": "Alıntı",
+    "codeBlock": "Kod bloğu",
+    "horizontalRule": "Ayırıcı",
+    "table": "Tablo",
+    "image": "Görsel",
+    "link": "Bağlantı",
+    "portrait": "Dikey",
+    "landscape": "Yatay",
+    "pageSize": "Kâğıt boyutu",
+    "orientation": "Yönlendirme",
+    "calloutComponent": "Vurgu kutusu",
+    "emoji": "Emoji",
+    "full_width": "Tam genişlik",
+    "sticky_toolbar": "Araç çubuğunu sabitle"
   }
 }

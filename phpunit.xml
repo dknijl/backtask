@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit bootstrap="vendor/autoload.php" colors="true" cacheResult="false">
+    <testsuites><testsuite name="Admin authentication"><directory>tests</directory></testsuite></testsuites>
+    <php>
+        <ini name="memory_limit" value="1024M"/>
+        <!-- Exercise production CSRF checks. Laravel bypasses them when APP_ENV=testing. -->
+        <env name="PLANE_RUNTIME" value="pilot" force="true"/>
+        <env name="APP_ENV" value="integration" force="true"/>
+        <env name="APP_KEY" value="base64:c2Vzc2lvbi1jb250cmFjdC10ZXN0LWtleS1sb2NhbCE=" force="true"/>
+        <env name="PLANE_AUTH_BRIDGE_TOKEN" value="test-only-service-token" force="true"/>
+        <env name="WEB_URL" value="https://plane.test" force="true"/>
+        <env name="DB_CONNECTION" value="sqlite" force="true"/>
+        <env name="ADMIN_SESSION_COOKIE_AGE" value="3600" force="true"/>
+    </php>
+</phpunit>

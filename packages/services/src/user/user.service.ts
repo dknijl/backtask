@@ -82,10 +82,13 @@ export class UserService extends APIService {
    * @returns {Promise<IUser>} Promise resolving to the current instance admin details
    * @throws {Error} If the API request fails
    */
-  async adminDetails(): Promise<IUser> {
+  adminDetails(): Promise<IUser>;
+  adminDetails(options: { allowSignedOut: true }): Promise<IUser | null>;
+  async adminDetails(options?: { allowSignedOut: true }): Promise<IUser | null> {
     return this.get("/api/instances/admins/me/")
       .then((response) => response?.data)
       .catch((error) => {
+        if (options?.allowSignedOut && [401, 403].includes(error?.response?.status)) return null;
         throw error?.response?.data;
       });
   }

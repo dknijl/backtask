@@ -109,5 +109,21 @@
     "nested_pages_download_banner": {
       "title": "巢狀頁面需要付費方案。升級以解鎖。"
     }
+  },
+  "project_wiki": {
+    "tree": "頁面樹狀檢視",
+    "tags": "標籤",
+    "trash": "資源回收筒",
+    "recent": "最近瀏覽",
+    "conflict": "編輯期間頁面已更新。請比較草稿和最新版本。",
+    "compare": "比較變更",
+    "continue_draft": "繼續編輯草稿",
+    "discard": "捨棄未儲存的變更？",
+    "position": "排序",
+    "compare_from": "較早版本",
+    "compare_to": "較新版本",
+    "move_children": "請先移動子頁面。",
+    "notify": "通知專案成員",
+    "visibility": "可見範圍"
   }
 }

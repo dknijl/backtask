@@ -1,0 +1,528 @@
+kind,contract,methods_or_trigger,current_source,wave,work_package
+route:app,/api/workspaces/<str:slug>/analytics/,GET|HEAD|OPTIONS,apps/api/plane/app/views/analytic/base.py,W6,BE-17
+route:app,/api/workspaces/<str:slug>/analytic-view/,GET|HEAD|POST|OPTIONS,apps/api/plane/app/views/analytic/base.py,W6,BE-17
+route:app,/api/workspaces/<str:slug>/analytic-view/<uuid:pk>/,GET|HEAD|PATCH|DELETE|OPTIONS,apps/api/plane/app/views/analytic/base.py,W6,BE-17
+route:app,/api/workspaces/<str:slug>/saved-analytic-view/<uuid:analytic_id>/,GET|HEAD|OPTIONS,apps/api/plane/app/views/analytic/base.py,W6,BE-17
+route:app,/api/workspaces/<str:slug>/export-analytics/,POST|OPTIONS,apps/api/plane/app/views/analytic/base.py,W6,BE-17
+route:app,/api/workspaces/<str:slug>/default-analytics/,GET|HEAD|OPTIONS,apps/api/plane/app/views/analytic/base.py,W6,BE-17
+route:app,/api/workspaces/<str:slug>/project-stats/,GET|HEAD|OPTIONS,apps/api/plane/app/views/analytic/base.py,W6,BE-17
+route:app,/api/workspaces/<str:slug>/advance-analytics/,GET|HEAD|OPTIONS,apps/api/plane/app/views/analytic/advance.py,W6,BE-17
+route:app,/api/workspaces/<str:slug>/advance-analytics-stats/,GET|HEAD|OPTIONS,apps/api/plane/app/views/analytic/advance.py,W6,BE-17
+route:app,/api/workspaces/<str:slug>/advance-analytics-charts/,GET|HEAD|OPTIONS,apps/api/plane/app/views/analytic/advance.py,W6,BE-17
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/advance-analytics/,GET|HEAD|OPTIONS,apps/api/plane/app/views/analytic/project_analytics.py,W6,BE-17
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/advance-analytics-stats/,GET|HEAD|OPTIONS,apps/api/plane/app/views/analytic/project_analytics.py,W6,BE-17
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/advance-analytics-charts/,GET|HEAD|OPTIONS,apps/api/plane/app/views/analytic/project_analytics.py,W6,BE-17
+route:app,/api/workspaces/<str:slug>/file-assets/,GET|HEAD|POST|DELETE|OPTIONS,apps/api/plane/app/views/asset/base.py,W5,BE-15
+route:app,/api/workspaces/file-assets/<uuid:workspace_id>/<str:asset_key>/,GET|HEAD|DELETE|OPTIONS,apps/api/plane/app/views/asset/base.py,W5,BE-15
+route:app,/api/users/file-assets/,GET|HEAD|POST|DELETE|OPTIONS,apps/api/plane/app/views/asset/base.py,W5,BE-15
+route:app,/api/users/file-assets/<str:asset_key>/,GET|HEAD|POST|DELETE|OPTIONS,apps/api/plane/app/views/asset/base.py,W5,BE-15
+route:app,/api/workspaces/file-assets/<uuid:workspace_id>/<str:asset_key>/restore/,POST|OPTIONS,apps/api/plane/app/views/asset/base.py,W5,BE-15
+route:app,/api/assets/v2/workspaces/<str:slug>/,GET|HEAD|POST|PATCH|DELETE|OPTIONS,apps/api/plane/app/views/asset/v2.py,W5,BE-15
+route:app,/api/assets/v2/workspaces/<str:slug>/<uuid:asset_id>/,GET|HEAD|POST|PATCH|DELETE|OPTIONS,apps/api/plane/app/views/asset/v2.py,W5,BE-15
+route:app,/api/assets/v2/user-assets/,POST|PATCH|DELETE|OPTIONS,apps/api/plane/app/views/asset/v2.py,W5,BE-15
+route:app,/api/assets/v2/user-assets/<uuid:asset_id>/,POST|PATCH|DELETE|OPTIONS,apps/api/plane/app/views/asset/v2.py,W5,BE-15
+route:app,/api/assets/v2/workspaces/<str:slug>/restore/<uuid:asset_id>/,POST|OPTIONS,apps/api/plane/app/views/asset/v2.py,W5,BE-15
+route:app,/api/assets/v2/static/<uuid:asset_id>/,GET|HEAD|OPTIONS,apps/api/plane/app/views/asset/v2.py,W5,BE-15
+route:app,/api/assets/v2/workspaces/<str:slug>/projects/<uuid:project_id>/,GET|HEAD|POST|PATCH|DELETE|OPTIONS,apps/api/plane/app/views/asset/v2.py,W5,BE-15
+route:app,/api/assets/v2/workspaces/<str:slug>/projects/<uuid:project_id>/<uuid:pk>/,GET|HEAD|POST|PATCH|DELETE|OPTIONS,apps/api/plane/app/views/asset/v2.py,W5,BE-15
+route:app,/api/assets/v2/workspaces/<str:slug>/projects/<uuid:project_id>/<uuid:entity_id>/bulk/,POST|OPTIONS,apps/api/plane/app/views/asset/v2.py,W5,BE-15
+route:app,/api/assets/v2/workspaces/<str:slug>/check/<uuid:asset_id>/,GET|HEAD|OPTIONS,apps/api/plane/app/views/asset/v2.py,W5,BE-15
+route:app,/api/assets/v2/workspaces/<str:slug>/duplicate-assets/<uuid:asset_id>/,POST|OPTIONS,apps/api/plane/app/views/asset/v2.py,W5,BE-15
+route:app,/api/assets/v2/workspaces/<str:slug>/download/<uuid:asset_id>/,GET|HEAD|OPTIONS,apps/api/plane/app/views/asset/v2.py,W5,BE-15
+route:app,/api/assets/v2/workspaces/<str:slug>/projects/<uuid:project_id>/download/<uuid:asset_id>/,GET|HEAD|OPTIONS,apps/api/plane/app/views/asset/v2.py,W5,BE-15
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/cycles/,GET|HEAD|POST|OPTIONS,apps/api/plane/app/views/cycle/base.py,W4,BE-13
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/cycles/<uuid:pk>/,GET|HEAD|PUT|PATCH|DELETE|OPTIONS,apps/api/plane/app/views/cycle/base.py,W4,BE-13
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/cycles/<uuid:cycle_id>/cycle-issues/,GET|HEAD|POST|OPTIONS,apps/api/plane/app/views/cycle/issue.py,W4,BE-13
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/cycles/<uuid:cycle_id>/cycle-issues/<uuid:issue_id>/,GET|HEAD|PUT|PATCH|DELETE|OPTIONS,apps/api/plane/app/views/cycle/issue.py,W4,BE-13
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/cycles/date-check/,POST|OPTIONS,apps/api/plane/app/views/cycle/base.py,W4,BE-13
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/user-favorite-cycles/,GET|HEAD|POST|OPTIONS,apps/api/plane/app/views/cycle/base.py,W4,BE-13
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/user-favorite-cycles/<uuid:cycle_id>/,DELETE|OPTIONS,apps/api/plane/app/views/cycle/base.py,W4,BE-13
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/cycles/<uuid:cycle_id>/transfer-issues/,POST|OPTIONS,apps/api/plane/app/views/cycle/base.py,W4,BE-13
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/cycles/<uuid:cycle_id>/user-properties/,GET|HEAD|PATCH|OPTIONS,apps/api/plane/app/views/cycle/base.py,W4,BE-13
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/cycles/<uuid:cycle_id>/archive/,GET|HEAD|POST|DELETE|OPTIONS,apps/api/plane/app/views/cycle/archive.py,W4,BE-13
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/archived-cycles/,GET|HEAD|POST|DELETE|OPTIONS,apps/api/plane/app/views/cycle/archive.py,W4,BE-13
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/archived-cycles/<uuid:pk>/,GET|HEAD|POST|DELETE|OPTIONS,apps/api/plane/app/views/cycle/archive.py,W4,BE-13
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/cycles/<uuid:cycle_id>/progress/,GET|HEAD|OPTIONS,apps/api/plane/app/views/cycle/base.py,W4,BE-13
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/cycles/<uuid:cycle_id>/analytics/,GET|HEAD|OPTIONS,apps/api/plane/app/views/cycle/base.py,W4,BE-13
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/project-estimates/,GET|HEAD|OPTIONS,apps/api/plane/app/views/estimate/base.py,W4,BE-10
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/estimates/,GET|HEAD|POST|OPTIONS,apps/api/plane/app/views/estimate/base.py,W4,BE-10
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/estimates/<uuid:estimate_id>/,GET|HEAD|PATCH|DELETE|OPTIONS,apps/api/plane/app/views/estimate/base.py,W4,BE-10
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/estimates/<uuid:estimate_id>/estimate-points/,POST|OPTIONS,apps/api/plane/app/views/estimate/base.py,W4,BE-10
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/estimates/<uuid:estimate_id>/estimate-points/<estimate_point_id>/,PATCH|DELETE|OPTIONS,apps/api/plane/app/views/estimate/base.py,W4,BE-10
+route:app,/api/unsplash/,GET|HEAD|OPTIONS,apps/api/plane/app/views/external/base.py,W6,BE-19
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/ai-assistant/,POST|OPTIONS,apps/api/plane/app/views/external/base.py,W6,BE-19
+route:app,/api/workspaces/<str:slug>/ai-assistant/,POST|OPTIONS,apps/api/plane/app/views/external/base.py,W6,BE-19
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/intakes/,GET|HEAD|POST|OPTIONS,apps/api/plane/app/views/intake/base.py,W4,BE-14
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/intakes/<uuid:pk>/,GET|HEAD|PATCH|DELETE|OPTIONS,apps/api/plane/app/views/intake/base.py,W4,BE-14
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/intake-issues/,GET|HEAD|POST|OPTIONS,apps/api/plane/app/views/intake/base.py,W4,BE-14
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/intake-issues/<uuid:pk>/,GET|HEAD|PATCH|DELETE|OPTIONS,apps/api/plane/app/views/intake/base.py,W4,BE-14
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/inboxes/,GET|HEAD|POST|OPTIONS,apps/api/plane/app/views/intake/base.py,W4,BE-14
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/inboxes/<uuid:pk>/,GET|HEAD|PATCH|DELETE|OPTIONS,apps/api/plane/app/views/intake/base.py,W4,BE-14
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/inbox-issues/,GET|HEAD|POST|OPTIONS,apps/api/plane/app/views/intake/base.py,W4,BE-14
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/inbox-issues/<uuid:pk>/,GET|HEAD|PATCH|DELETE|OPTIONS,apps/api/plane/app/views/intake/base.py,W4,BE-14
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/intake-work-items/<uuid:work_item_id>/description-versions/,GET|HEAD|OPTIONS,apps/api/plane/app/views/intake/base.py,W5,BE-16
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/intake-work-items/<uuid:work_item_id>/description-versions/<uuid:pk>/,GET|HEAD|OPTIONS,apps/api/plane/app/views/intake/base.py,W5,BE-16
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/issues/list/,GET|HEAD|OPTIONS,apps/api/plane/app/views/issue/base.py,W4,BE-11
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/issues/,GET|HEAD|POST|OPTIONS,apps/api/plane/app/views/issue/base.py,W4,BE-11
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/issues-detail/,GET|HEAD|OPTIONS,apps/api/plane/app/views/issue/base.py,W4,BE-11
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/v2/issues/,GET|HEAD|OPTIONS,apps/api/plane/app/views/issue/base.py,W4,BE-11
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:pk>/,GET|HEAD|PUT|PATCH|DELETE|OPTIONS,apps/api/plane/app/views/issue/base.py,W4,BE-11
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/issue-labels/,GET|HEAD|POST|OPTIONS,apps/api/plane/app/views/issue/label.py,W4,BE-10
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/issue-labels/<uuid:pk>/,GET|HEAD|PUT|PATCH|DELETE|OPTIONS,apps/api/plane/app/views/issue/label.py,W4,BE-10
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/bulk-create-labels/,POST|OPTIONS,apps/api/plane/app/views/issue/label.py,W4,BE-10
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/bulk-delete-issues/,DELETE|OPTIONS,apps/api/plane/app/views/issue/base.py,W4,BE-11
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/bulk-archive-issues/,POST|OPTIONS,apps/api/plane/app/views/issue/archive.py,W4,BE-11
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:issue_id>/sub-issues/,GET|HEAD|POST|OPTIONS,apps/api/plane/app/views/issue/sub_issue.py,W4,BE-11
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:issue_id>/issue-links/,GET|HEAD|POST|OPTIONS,apps/api/plane/app/views/issue/link.py,W4,BE-12
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:issue_id>/issue-links/<uuid:pk>/,GET|HEAD|PUT|PATCH|DELETE|OPTIONS,apps/api/plane/app/views/issue/link.py,W4,BE-12
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:issue_id>/issue-attachments/,GET|HEAD|POST|DELETE|OPTIONS,apps/api/plane/app/views/issue/attachment.py,W5,BE-15
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:issue_id>/issue-attachments/<uuid:pk>/,GET|HEAD|POST|DELETE|OPTIONS,apps/api/plane/app/views/issue/attachment.py,W5,BE-15
+route:app,/api/assets/v2/workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:issue_id>/attachments/,GET|HEAD|POST|PATCH|DELETE|OPTIONS,apps/api/plane/app/views/issue/attachment.py,W5,BE-15
+route:app,/api/assets/v2/workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:issue_id>/attachments/<uuid:pk>/,GET|HEAD|POST|PATCH|DELETE|OPTIONS,apps/api/plane/app/views/issue/attachment.py,W5,BE-15
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:issue_id>/history/,GET|HEAD|OPTIONS,apps/api/plane/app/views/issue/activity.py,W4,BE-12
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:issue_id>/comments/,GET|HEAD|POST|OPTIONS,apps/api/plane/app/views/issue/comment.py,W4,BE-12
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:issue_id>/comments/<uuid:pk>/,GET|HEAD|PUT|PATCH|DELETE|OPTIONS,apps/api/plane/app/views/issue/comment.py,W4,BE-12
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:issue_id>/issue-subscribers/,GET|HEAD|POST|OPTIONS,apps/api/plane/app/views/issue/subscriber.py,W4,BE-12
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:issue_id>/issue-subscribers/<uuid:subscriber_id>/,DELETE|OPTIONS,apps/api/plane/app/views/issue/subscriber.py,W4,BE-12
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:issue_id>/subscribe/,GET|HEAD|POST|DELETE|OPTIONS,apps/api/plane/app/views/issue/subscriber.py,W4,BE-12
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:issue_id>/reactions/,GET|HEAD|POST|OPTIONS,apps/api/plane/app/views/issue/reaction.py,W4,BE-12
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:issue_id>/reactions/<str:reaction_code>/,DELETE|OPTIONS,apps/api/plane/app/views/issue/reaction.py,W4,BE-12
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/comments/<uuid:comment_id>/reactions/,GET|HEAD|POST|OPTIONS,apps/api/plane/app/views/issue/comment.py,W4,BE-12
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/comments/<uuid:comment_id>/reactions/<str:reaction_code>/,DELETE|OPTIONS,apps/api/plane/app/views/issue/comment.py,W4,BE-12
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/user-properties/,GET|HEAD|PATCH|OPTIONS,apps/api/plane/app/views/issue/base.py,W4,BE-11
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/archived-issues/,GET|HEAD|OPTIONS,apps/api/plane/app/views/issue/archive.py,W4,BE-11
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:pk>/archive/,GET|HEAD|POST|DELETE|OPTIONS,apps/api/plane/app/views/issue/archive.py,W4,BE-11
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:issue_id>/issue-relation/,GET|HEAD|POST|OPTIONS,apps/api/plane/app/views/issue/relation.py,W4,BE-12
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:issue_id>/remove-relation/,POST|OPTIONS,apps/api/plane/app/views/issue/relation.py,W4,BE-12
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/deleted-issues/,GET|HEAD|OPTIONS,apps/api/plane/app/views/issue/base.py,W4,BE-11
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/issue-dates/,POST|OPTIONS,apps/api/plane/app/views/issue/base.py,W4,BE-11
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:issue_id>/versions/,GET|HEAD|OPTIONS,apps/api/plane/app/views/issue/version.py,W4,BE-12
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:issue_id>/versions/<uuid:pk>/,GET|HEAD|OPTIONS,apps/api/plane/app/views/issue/version.py,W4,BE-12
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/work-items/<uuid:work_item_id>/description-versions/,GET|HEAD|OPTIONS,apps/api/plane/app/views/issue/version.py,W5,BE-16
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/work-items/<uuid:work_item_id>/description-versions/<uuid:pk>/,GET|HEAD|OPTIONS,apps/api/plane/app/views/issue/version.py,W5,BE-16
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:issue_id>/meta/,GET|HEAD|OPTIONS,apps/api/plane/app/views/issue/base.py,W4,BE-11
+route:app,/api/workspaces/<str:slug>/work-items/<str:project_identifier>-<str:issue_identifier>/,GET|HEAD|OPTIONS,apps/api/plane/app/views/issue/base.py,W4,BE-11
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/modules/,GET|HEAD|POST|OPTIONS,apps/api/plane/app/views/module/base.py,W4,BE-13
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/modules/<uuid:pk>/,GET|HEAD|PUT|PATCH|DELETE|OPTIONS,apps/api/plane/app/views/module/base.py,W4,BE-13
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:issue_id>/modules/,POST|OPTIONS,apps/api/plane/app/views/module/issue.py,W4,BE-13
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/modules/<uuid:module_id>/issues/,GET|HEAD|POST|OPTIONS,apps/api/plane/app/views/module/issue.py,W4,BE-13
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/modules/<uuid:module_id>/issues/<uuid:issue_id>/,GET|HEAD|PUT|PATCH|DELETE|OPTIONS,apps/api/plane/app/views/module/issue.py,W4,BE-13
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/modules/<uuid:module_id>/module-links/,GET|HEAD|POST|OPTIONS,apps/api/plane/app/views/module/base.py,W4,BE-13
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/modules/<uuid:module_id>/module-links/<uuid:pk>/,GET|HEAD|PUT|PATCH|DELETE|OPTIONS,apps/api/plane/app/views/module/base.py,W4,BE-13
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/user-favorite-modules/,GET|HEAD|POST|OPTIONS,apps/api/plane/app/views/module/base.py,W4,BE-13
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/user-favorite-modules/<uuid:module_id>/,DELETE|OPTIONS,apps/api/plane/app/views/module/base.py,W4,BE-13
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/modules/<uuid:module_id>/user-properties/,GET|HEAD|PATCH|OPTIONS,apps/api/plane/app/views/module/base.py,W4,BE-13
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/modules/<uuid:module_id>/archive/,GET|HEAD|POST|DELETE|OPTIONS,apps/api/plane/app/views/module/archive.py,W4,BE-13
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/archived-modules/,GET|HEAD|POST|DELETE|OPTIONS,apps/api/plane/app/views/module/archive.py,W4,BE-13
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/archived-modules/<uuid:pk>/,GET|HEAD|POST|DELETE|OPTIONS,apps/api/plane/app/views/module/archive.py,W4,BE-13
+route:app,/api/workspaces/<str:slug>/users/notifications/,GET|HEAD|OPTIONS,apps/api/plane/app/views/notification/base.py,W6,BE-18
+route:app,/api/workspaces/<str:slug>/users/notifications/<uuid:pk>/,GET|HEAD|PATCH|DELETE|OPTIONS,apps/api/plane/app/views/notification/base.py,W6,BE-18
+route:app,/api/workspaces/<str:slug>/users/notifications/<uuid:pk>/read/,POST|DELETE|OPTIONS,apps/api/plane/app/views/notification/base.py,W6,BE-18
+route:app,/api/workspaces/<str:slug>/users/notifications/<uuid:pk>/archive/,POST|DELETE|OPTIONS,apps/api/plane/app/views/notification/base.py,W6,BE-18
+route:app,/api/workspaces/<str:slug>/users/notifications/unread/,GET|HEAD|OPTIONS,apps/api/plane/app/views/notification/base.py,W6,BE-18
+route:app,/api/workspaces/<str:slug>/users/notifications/mark-all-read/,POST|OPTIONS,apps/api/plane/app/views/notification/base.py,W6,BE-18
+route:app,/api/users/me/notification-preferences/,GET|HEAD|PATCH|OPTIONS,apps/api/plane/app/views/notification/base.py,W6,BE-18
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/pages-summary/,GET|HEAD|OPTIONS,apps/api/plane/app/views/page/base.py,W5,BE-16
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/pages/,GET|HEAD|POST|OPTIONS,apps/api/plane/app/views/page/base.py,W5,BE-16
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/pages/<uuid:page_id>/,GET|HEAD|PATCH|DELETE|OPTIONS,apps/api/plane/app/views/page/base.py,W5,BE-16
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/favorite-pages/<uuid:page_id>/,POST|DELETE|OPTIONS,apps/api/plane/app/views/page/base.py,W5,BE-16
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/pages/<uuid:page_id>/archive/,POST|DELETE|OPTIONS,apps/api/plane/app/views/page/base.py,W5,BE-16
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/pages/<uuid:page_id>/lock/,POST|DELETE|OPTIONS,apps/api/plane/app/views/page/base.py,W5,BE-16
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/pages/<uuid:page_id>/access/,POST|OPTIONS,apps/api/plane/app/views/page/base.py,W5,BE-16
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/pages/<uuid:page_id>/description/,GET|HEAD|PATCH|OPTIONS,apps/api/plane/app/views/page/base.py,W5,BE-16
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/pages/<uuid:page_id>/versions/,GET|HEAD|OPTIONS,apps/api/plane/app/views/page/version.py,W5,BE-16
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/pages/<uuid:page_id>/versions/<uuid:pk>/,GET|HEAD|OPTIONS,apps/api/plane/app/views/page/version.py,W5,BE-16
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/pages/<uuid:page_id>/duplicate/,POST|OPTIONS,apps/api/plane/app/views/page/base.py,W5,BE-16
+route:app,/api/workspaces/<str:slug>/pages/<uuid:page_id>/live-access/,GET|HEAD|OPTIONS,apps/api/plane/app/views/page/live.py,W5,BE-16
+route:app,/api/workspaces/<str:slug>/projects/,GET|HEAD|POST|OPTIONS,apps/api/plane/app/views/project/base.py,W3,BE-08
+route:app,/api/workspaces/<str:slug>/projects/details/,GET|HEAD|OPTIONS,apps/api/plane/app/views/project/base.py,W3,BE-08
+route:app,/api/workspaces/<str:slug>/projects/<uuid:pk>/,GET|HEAD|PUT|PATCH|DELETE|OPTIONS,apps/api/plane/app/views/project/base.py,W3,BE-08
+route:app,/api/workspaces/<str:slug>/project-identifiers/,GET|HEAD|DELETE|OPTIONS,apps/api/plane/app/views/project/base.py,W3,BE-08
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/invitations/,GET|HEAD|POST|OPTIONS,apps/api/plane/app/views/project/invite.py,W3,BE-08
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/invitations/<uuid:pk>/,GET|HEAD|DELETE|OPTIONS,apps/api/plane/app/views/project/invite.py,W3,BE-08
+route:app,/api/users/me/workspaces/<str:slug>/projects/invitations/,GET|HEAD|POST|OPTIONS,apps/api/plane/app/views/project/invite.py,W3,BE-08
+route:app,/api/users/me/workspaces/<str:slug>/project-roles/,GET|HEAD|OPTIONS,apps/api/plane/app/views/project/member.py,W3,BE-08
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/join/<uuid:pk>/,GET|HEAD|POST|OPTIONS,apps/api/plane/app/views/project/invite.py,W3,BE-08
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/members/,GET|HEAD|POST|OPTIONS,apps/api/plane/app/views/project/member.py,W3,BE-08
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/members/<uuid:pk>/,GET|HEAD|PATCH|DELETE|OPTIONS,apps/api/plane/app/views/project/member.py,W3,BE-08
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/members/leave/,POST|OPTIONS,apps/api/plane/app/views/project/member.py,W3,BE-08
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/project-views/,POST|OPTIONS,apps/api/plane/app/views/project/base.py,W3,BE-08
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/project-members/me/,GET|HEAD|OPTIONS,apps/api/plane/app/views/project/member.py,W3,BE-08
+route:app,/api/workspaces/<str:slug>/user-favorite-projects/,GET|HEAD|POST|OPTIONS,apps/api/plane/app/views/project/base.py,W3,BE-08
+route:app,/api/workspaces/<str:slug>/user-favorite-projects/<uuid:project_id>/,DELETE|OPTIONS,apps/api/plane/app/views/project/base.py,W3,BE-08
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/project-deploy-boards/,GET|HEAD|POST|OPTIONS,apps/api/plane/app/views/project/base.py,W7,BE-20
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/project-deploy-boards/<uuid:pk>/,GET|HEAD|PATCH|DELETE|OPTIONS,apps/api/plane/app/views/project/base.py,W7,BE-20
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/archive/,POST|DELETE|OPTIONS,apps/api/plane/app/views/project/base.py,W3,BE-08
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/preferences/member/<uuid:member_id>/,GET|HEAD|PATCH|OPTIONS,apps/api/plane/app/views/project/member.py,W3,BE-08
+route:app,/api/workspaces/<str:slug>/search/,GET|HEAD|OPTIONS,apps/api/plane/app/views/search/base.py,W6,BE-17
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/search-issues/,GET|HEAD|OPTIONS,apps/api/plane/app/views/search/issue.py,W6,BE-17
+route:app,/api/workspaces/<str:slug>/entity-search/,GET|HEAD|OPTIONS,apps/api/plane/app/views/search/base.py,W6,BE-17
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/states/,GET|HEAD|POST|OPTIONS,apps/api/plane/app/views/state/base.py,W4,BE-10
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/states/<uuid:pk>/,GET|HEAD|PATCH|DELETE|OPTIONS,apps/api/plane/app/views/state/base.py,W4,BE-10
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/intake-state/,GET|HEAD|OPTIONS,apps/api/plane/app/views/state/base.py,W4,BE-10
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/states/<uuid:pk>/mark-default/,POST|OPTIONS,apps/api/plane/app/views/state/base.py,W4,BE-10
+route:app,/api/users/me/,GET|HEAD|PATCH|DELETE|OPTIONS,apps/api/plane/app/views/user/base.py,W2,BE-03
+route:app,/api/users/session/,GET|HEAD|OPTIONS,apps/api/plane/app/views/user/base.py,W2,BE-03
+route:app,/api/users/me/settings/,GET|HEAD|OPTIONS,apps/api/plane/app/views/user/base.py,W3,BE-09
+route:app,/api/users/me/email/generate-code/,POST|OPTIONS,apps/api/plane/app/views/user/base.py,W2,BE-04
+route:app,/api/users/me/email/,PATCH|OPTIONS,apps/api/plane/app/views/user/base.py,W2,BE-04
+route:app,/api/users/me/profile/,GET|HEAD|PATCH|OPTIONS,apps/api/plane/app/views/user/base.py,W2,BE-03
+route:app,/api/users/me/accounts/,GET|HEAD|DELETE|OPTIONS,apps/api/plane/app/views/user/base.py,W2,BE-05
+route:app,/api/users/me/accounts/<uuid:pk>/,GET|HEAD|DELETE|OPTIONS,apps/api/plane/app/views/user/base.py,W2,BE-05
+route:app,/api/users/me/instance-admin/,GET|HEAD|OPTIONS,apps/api/plane/app/views/user/base.py,W2,BE-03
+route:app,/api/users/me/onboard/,PATCH|OPTIONS,apps/api/plane/app/views/user/base.py,W3,BE-09
+route:app,/api/users/me/tour-completed/,PATCH|OPTIONS,apps/api/plane/app/views/user/base.py,W3,BE-09
+route:app,/api/users/me/activities/,GET|HEAD|OPTIONS,apps/api/plane/app/views/user/base.py,W6,BE-17
+route:app,/api/users/me/workspaces/,GET|HEAD|OPTIONS,apps/api/plane/app/views/workspace/base.py,W3,BE-07
+route:app,/api/users/me/workspaces/<str:slug>/activity-graph/,GET|HEAD|OPTIONS,apps/api/plane/app/views/workspace/user.py,W3,BE-09
+route:app,/api/users/me/workspaces/<str:slug>/issues-completed-graph/,GET|HEAD|OPTIONS,apps/api/plane/app/views/workspace/user.py,W3,BE-09
+route:app,/api/users/me/workspaces/<str:slug>/dashboard/,GET|HEAD|OPTIONS,apps/api/plane/app/views/workspace/base.py,W3,BE-09
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/views/,GET|HEAD|POST|OPTIONS,apps/api/plane/app/views/view/base.py,W4,BE-11
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/views/<uuid:pk>/,GET|HEAD|PUT|PATCH|DELETE|OPTIONS,apps/api/plane/app/views/view/base.py,W4,BE-11
+route:app,/api/workspaces/<str:slug>/views/,GET|HEAD|POST|OPTIONS,apps/api/plane/app/views/view/base.py,W4,BE-11
+route:app,/api/workspaces/<str:slug>/views/<uuid:pk>/,GET|HEAD|PUT|PATCH|DELETE|OPTIONS,apps/api/plane/app/views/view/base.py,W4,BE-11
+route:app,/api/workspaces/<str:slug>/issues/,GET|HEAD|OPTIONS,apps/api/plane/app/views/view/base.py,W4,BE-11
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/user-favorite-views/,GET|HEAD|POST|OPTIONS,apps/api/plane/app/views/view/base.py,W4,BE-11
+route:app,/api/workspaces/<str:slug>/projects/<uuid:project_id>/user-favorite-views/<uuid:view_id>/,DELETE|OPTIONS,apps/api/plane/app/views/view/base.py,W4,BE-11
+route:app,/api/workspace-slug-check/,GET|HEAD|OPTIONS,apps/api/plane/app/views/workspace/base.py,W3,BE-07
+route:app,/api/workspaces/,GET|HEAD|POST|OPTIONS,apps/api/plane/app/views/workspace/base.py,W3,BE-07
+route:app,/api/workspaces/<str:slug>/,GET|HEAD|PUT|PATCH|DELETE|OPTIONS,apps/api/plane/app/views/workspace/base.py,W3,BE-07
+route:app,/api/workspaces/<str:slug>/invitations/,GET|HEAD|POST|OPTIONS,apps/api/plane/app/views/workspace/invite.py,W3,BE-07
+route:app,/api/workspaces/<str:slug>/invitations/<uuid:pk>/,GET|HEAD|PATCH|DELETE|OPTIONS,apps/api/plane/app/views/workspace/invite.py,W3,BE-07
+route:app,/api/users/me/workspaces/invitations/,GET|HEAD|POST|OPTIONS,apps/api/plane/app/views/workspace/invite.py,W3,BE-07
+route:app,/api/workspaces/<str:slug>/invitations/<uuid:pk>/join/,GET|HEAD|POST|OPTIONS,apps/api/plane/app/views/workspace/invite.py,W3,BE-07
+route:app,/api/workspaces/<str:slug>/members/,GET|HEAD|OPTIONS,apps/api/plane/app/views/workspace/member.py,W3,BE-07
+route:app,/api/workspaces/<str:slug>/project-members/,GET|HEAD|OPTIONS,apps/api/plane/app/views/workspace/member.py,W3,BE-08
+route:app,/api/workspaces/<str:slug>/members/<uuid:pk>/,GET|HEAD|PATCH|DELETE|OPTIONS,apps/api/plane/app/views/workspace/member.py,W3,BE-07
+route:app,/api/workspaces/<str:slug>/members/leave/,POST|OPTIONS,apps/api/plane/app/views/workspace/member.py,W3,BE-07
+route:app,/api/users/last-visited-workspace/,GET|HEAD|OPTIONS,apps/api/plane/app/views/workspace/user.py,W3,BE-09
+route:app,/api/workspaces/<str:slug>/workspace-members/me/,GET|HEAD|OPTIONS,apps/api/plane/app/views/workspace/member.py,W3,BE-07
+route:app,/api/workspaces/<str:slug>/workspace-views/,POST|OPTIONS,apps/api/plane/app/views/workspace/member.py,W4,BE-11
+route:app,/api/workspaces/<str:slug>/workspace-themes/,GET|HEAD|POST|OPTIONS,apps/api/plane/app/views/workspace/base.py,W3,BE-09
+route:app,/api/workspaces/<str:slug>/workspace-themes/<uuid:pk>/,GET|HEAD|PATCH|DELETE|OPTIONS,apps/api/plane/app/views/workspace/base.py,W3,BE-09
+route:app,/api/workspaces/<str:slug>/user-stats/<uuid:user_id>/,GET|HEAD|OPTIONS,apps/api/plane/app/views/workspace/user.py,W6,BE-17
+route:app,/api/workspaces/<str:slug>/user-activity/<uuid:user_id>/,GET|HEAD|OPTIONS,apps/api/plane/app/views/workspace/user.py,W6,BE-17
+route:app,/api/workspaces/<str:slug>/user-activity/<uuid:user_id>/export/,POST|OPTIONS,apps/api/plane/app/views/workspace/base.py,W6,BE-17
+route:app,/api/workspaces/<str:slug>/user-profile/<uuid:user_id>/,GET|HEAD|OPTIONS,apps/api/plane/app/views/workspace/user.py,W3,BE-09
+route:app,/api/workspaces/<str:slug>/user-issues/<uuid:user_id>/,GET|HEAD|OPTIONS,apps/api/plane/app/views/workspace/user.py,W4,BE-11
+route:app,/api/workspaces/<str:slug>/labels/,GET|HEAD|OPTIONS,apps/api/plane/app/views/workspace/label.py,W4,BE-10
+route:app,/api/workspaces/<str:slug>/user-properties/,GET|HEAD|PATCH|OPTIONS,apps/api/plane/app/views/workspace/user.py,W3,BE-09
+route:app,/api/workspaces/<str:slug>/states/,GET|HEAD|OPTIONS,apps/api/plane/app/views/workspace/state.py,W4,BE-10
+route:app,/api/workspaces/<str:slug>/estimates/,GET|HEAD|OPTIONS,apps/api/plane/app/views/workspace/estimate.py,W4,BE-10
+route:app,/api/workspaces/<str:slug>/modules/,GET|HEAD|OPTIONS,apps/api/plane/app/views/workspace/module.py,W4,BE-13
+route:app,/api/workspaces/<str:slug>/cycles/,GET|HEAD|OPTIONS,apps/api/plane/app/views/workspace/cycle.py,W4,BE-13
+route:app,/api/workspaces/<str:slug>/user-favorites/,GET|HEAD|POST|PATCH|DELETE|OPTIONS,apps/api/plane/app/views/workspace/favorite.py,W3,BE-09
+route:app,/api/workspaces/<str:slug>/user-favorites/<uuid:favorite_id>/,GET|HEAD|POST|PATCH|DELETE|OPTIONS,apps/api/plane/app/views/workspace/favorite.py,W3,BE-09
+route:app,/api/workspaces/<str:slug>/user-favorites/<uuid:favorite_id>/group/,GET|HEAD|OPTIONS,apps/api/plane/app/views/workspace/favorite.py,W3,BE-09
+route:app,/api/workspaces/<str:slug>/draft-issues/,GET|HEAD|POST|OPTIONS,apps/api/plane/app/views/workspace/draft.py,W4,BE-11
+route:app,/api/workspaces/<str:slug>/draft-issues/<uuid:pk>/,GET|HEAD|PATCH|DELETE|OPTIONS,apps/api/plane/app/views/workspace/draft.py,W4,BE-11
+route:app,/api/workspaces/<str:slug>/draft-to-issue/<uuid:draft_id>/,POST|OPTIONS,apps/api/plane/app/views/workspace/draft.py,W4,BE-11
+route:app,/api/workspaces/<str:slug>/quick-links/,GET|HEAD|POST|OPTIONS,apps/api/plane/app/views/workspace/quick_link.py,W3,BE-09
+route:app,/api/workspaces/<str:slug>/quick-links/<uuid:pk>/,GET|HEAD|PATCH|DELETE|OPTIONS,apps/api/plane/app/views/workspace/quick_link.py,W3,BE-09
+route:app,/api/workspaces/<str:slug>/home-preferences/,GET|HEAD|PATCH|OPTIONS,apps/api/plane/app/views/workspace/home.py,W3,BE-09
+route:app,/api/workspaces/<str:slug>/home-preferences/<str:key>/,GET|HEAD|PATCH|OPTIONS,apps/api/plane/app/views/workspace/home.py,W3,BE-09
+route:app,/api/workspaces/<str:slug>/recent-visits/,GET|HEAD|OPTIONS,apps/api/plane/app/views/workspace/recent_visit.py,W3,BE-09
+route:app,/api/workspaces/<str:slug>/stickies/,GET|HEAD|POST|OPTIONS,apps/api/plane/app/views/workspace/sticky.py,W3,BE-09
+route:app,/api/workspaces/<str:slug>/stickies/<uuid:pk>/,GET|HEAD|PATCH|DELETE|OPTIONS,apps/api/plane/app/views/workspace/sticky.py,W3,BE-09
+route:app,/api/workspaces/<str:slug>/sidebar-preferences/,GET|HEAD|PATCH|OPTIONS,apps/api/plane/app/views/workspace/user_preference.py,W3,BE-09
+route:app,/api/users/api-tokens/,GET|HEAD|POST|PATCH|DELETE|OPTIONS,apps/api/plane/app/views/api.py,W2,BE-06
+route:app,/api/users/api-tokens/<uuid:pk>/,GET|HEAD|POST|PATCH|DELETE|OPTIONS,apps/api/plane/app/views/api.py,W2,BE-06
+route:app,/api/workspaces/<str:slug>/webhooks/,GET|HEAD|POST|PATCH|DELETE|OPTIONS,apps/api/plane/app/views/webhook/base.py,W6,BE-19
+route:app,/api/workspaces/<str:slug>/webhooks/<uuid:pk>/,GET|HEAD|POST|PATCH|DELETE|OPTIONS,apps/api/plane/app/views/webhook/base.py,W6,BE-19
+route:app,/api/workspaces/<str:slug>/webhooks/<uuid:pk>/regenerate/,POST|OPTIONS,apps/api/plane/app/views/webhook/base.py,W6,BE-19
+route:app,/api/workspaces/<str:slug>/webhook-logs/<uuid:webhook_id>/,GET|HEAD|OPTIONS,apps/api/plane/app/views/webhook/base.py,W6,BE-19
+route:app,/api/timezones/,GET|HEAD|OPTIONS,apps/api/plane/app/views/timezone/base.py,W1,BE-01
+route:app,/api/workspaces/<str:slug>/export-issues/,GET|HEAD|POST|OPTIONS,apps/api/plane/app/views/exporter/base.py,W6,BE-17
+route:space,/api/public/anchor/<str:anchor>/intakes/<uuid:intake_id>/intake-issues/,GET|HEAD|POST|OPTIONS,apps/api/plane/space/views/intake.py,W7,BE-21
+route:space,/api/public/anchor/<str:anchor>/intakes/<uuid:intake_id>/inbox-issues/,GET|HEAD|POST|OPTIONS,apps/api/plane/space/views/intake.py,W7,BE-21
+route:space,/api/public/anchor/<str:anchor>/intakes/<uuid:intake_id>/intake-issues/<uuid:pk>/,GET|HEAD|PATCH|DELETE|OPTIONS,apps/api/plane/space/views/intake.py,W7,BE-21
+route:space,/api/public/workspaces/<str:slug>/project-boards/,GET|HEAD|OPTIONS,apps/api/plane/space/views/project.py,W7,BE-20
+route:space,/api/public/anchor/<str:anchor>/issues/<uuid:issue_id>/,GET|HEAD|OPTIONS,apps/api/plane/space/views/issue.py,W7,BE-20
+route:space,/api/public/anchor/<str:anchor>/issues/<uuid:issue_id>/comments/,GET|HEAD|POST|OPTIONS,apps/api/plane/space/views/issue.py,W7,BE-21
+route:space,/api/public/anchor/<str:anchor>/issues/<uuid:issue_id>/comments/<uuid:pk>/,GET|HEAD|PATCH|DELETE|OPTIONS,apps/api/plane/space/views/issue.py,W7,BE-21
+route:space,/api/public/anchor/<str:anchor>/issues/<uuid:issue_id>/reactions/,GET|HEAD|POST|OPTIONS,apps/api/plane/space/views/issue.py,W7,BE-21
+route:space,/api/public/anchor/<str:anchor>/issues/<uuid:issue_id>/reactions/<str:reaction_code>/,DELETE|OPTIONS,apps/api/plane/space/views/issue.py,W7,BE-21
+route:space,/api/public/anchor/<str:anchor>/comments/<uuid:comment_id>/reactions/,GET|HEAD|POST|OPTIONS,apps/api/plane/space/views/issue.py,W7,BE-21
+route:space,/api/public/anchor/<str:anchor>/comments/<uuid:comment_id>/reactions/<str:reaction_code>/,DELETE|OPTIONS,apps/api/plane/space/views/issue.py,W7,BE-21
+route:space,/api/public/anchor/<str:anchor>/issues/<uuid:issue_id>/votes/,GET|HEAD|POST|DELETE|OPTIONS,apps/api/plane/space/views/issue.py,W7,BE-21
+route:space,/api/public/anchor/<str:anchor>/meta/,GET|HEAD|OPTIONS,apps/api/plane/space/views/meta.py,W7,BE-20
+route:space,/api/public/anchor/<str:anchor>/settings/,GET|HEAD|OPTIONS,apps/api/plane/space/views/project.py,W7,BE-20
+route:space,/api/public/anchor/<str:anchor>/issues/,GET|HEAD|OPTIONS,apps/api/plane/space/views/issue.py,W7,BE-20
+route:space,/api/public/workspaces/<str:slug>/projects/<uuid:project_id>/anchor/,GET|HEAD|OPTIONS,apps/api/plane/space/views/project.py,W7,BE-20
+route:space,/api/public/anchor/<str:anchor>/cycles/,GET|HEAD|OPTIONS,apps/api/plane/space/views/cycle.py,W7,BE-20
+route:space,/api/public/anchor/<str:anchor>/modules/,GET|HEAD|OPTIONS,apps/api/plane/space/views/module.py,W7,BE-20
+route:space,/api/public/anchor/<str:anchor>/states/,GET|HEAD|OPTIONS,apps/api/plane/space/views/state.py,W7,BE-20
+route:space,/api/public/anchor/<str:anchor>/labels/,GET|HEAD|OPTIONS,apps/api/plane/space/views/label.py,W7,BE-20
+route:space,/api/public/anchor/<str:anchor>/members/,GET|HEAD|OPTIONS,apps/api/plane/space/views/project.py,W7,BE-20
+route:space,/api/public/assets/v2/anchor/<str:anchor>/,GET|HEAD|POST|PATCH|DELETE|OPTIONS,apps/api/plane/space/views/asset.py,W7,BE-21
+route:space,/api/public/assets/v2/anchor/<str:anchor>/<uuid:pk>/,GET|HEAD|POST|PATCH|DELETE|OPTIONS,apps/api/plane/space/views/asset.py,W7,BE-21
+route:space,/api/public/assets/v2/anchor/<str:anchor>/restore/<uuid:pk>/,POST|OPTIONS,apps/api/plane/space/views/asset.py,W7,BE-21
+route:space,/api/public/assets/v2/anchor/<str:anchor>/<uuid:entity_id>/bulk/,POST|OPTIONS,apps/api/plane/space/views/asset.py,W7,BE-21
+route:instance,/api/instances/,GET|HEAD|PATCH|OPTIONS,apps/api/plane/license/api/views/instance.py,W2,BE-02
+route:instance,/api/instances/admins/csrf/,GET|HEAD|OPTIONS,apps/api/plane/authentication/views/common.py,W2,BE-02
+route:instance,/api/instances/admins/,GET|HEAD|POST|DELETE|OPTIONS,apps/api/plane/license/api/views/admin.py,W2,BE-02
+route:instance,/api/instances/admins/me/,GET|HEAD|OPTIONS,apps/api/plane/license/api/views/admin.py,W2,BE-02
+route:instance,/api/instances/admins/session/,GET|HEAD|OPTIONS,apps/api/plane/license/api/views/admin.py,W2,BE-02
+route:instance,/api/instances/admins/sign-out/,POST|OPTIONS,apps/api/plane/license/api/views/admin.py,W2,BE-02
+route:instance,/api/instances/admins/<uuid:pk>/,GET|HEAD|POST|DELETE|OPTIONS,apps/api/plane/license/api/views/admin.py,W2,BE-02
+route:instance,/api/instances/configurations/,GET|HEAD|PATCH|OPTIONS,apps/api/plane/license/api/views/configuration.py,W2,BE-02
+route:instance,/api/instances/configurations/disable-email-feature/,DELETE|OPTIONS,apps/api/plane/license/api/views/configuration.py,W2,BE-02
+route:instance,/api/instances/admins/sign-in/,POST|OPTIONS,apps/api/plane/license/api/views/admin.py,W2,BE-02
+route:instance,/api/instances/admins/sign-up/,POST|OPTIONS,apps/api/plane/license/api/views/admin.py,W2,BE-02
+route:instance,/api/instances/admins/sign-up-screen-visited/,POST|OPTIONS,apps/api/plane/license/api/views/instance.py,W2,BE-02
+route:instance,/api/instances/email-credentials-check/,POST|OPTIONS,apps/api/plane/license/api/views/configuration.py,W2,BE-02
+route:instance,/api/instances/workspace-slug-check/,GET|HEAD|OPTIONS,apps/api/plane/license/api/views/workspace.py,W2,BE-02
+route:instance,/api/instances/workspaces/,GET|HEAD|POST|OPTIONS,apps/api/plane/license/api/views/workspace.py,W2,BE-02
+route:api-v1,/api/v1/assets/user-assets/,POST,apps/api/plane/api/views/asset.py,W5,BE-15
+route:api-v1,/api/v1/assets/user-assets/<uuid:asset_id>/,PATCH|DELETE,apps/api/plane/api/views/asset.py,W5,BE-15
+route:api-v1,/api/v1/assets/user-assets/server/,POST,apps/api/plane/api/views/asset.py,W5,BE-15
+route:api-v1,/api/v1/assets/user-assets/<uuid:asset_id>/server/,PATCH|DELETE,apps/api/plane/api/views/asset.py,W5,BE-15
+route:api-v1,/api/v1/workspaces/<str:slug>/assets/,POST,apps/api/plane/api/views/asset.py,W5,BE-15
+route:api-v1,/api/v1/workspaces/<str:slug>/assets/<uuid:asset_id>/,GET|PATCH,apps/api/plane/api/views/asset.py,W5,BE-15
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/cycles/,GET|POST,apps/api/plane/api/views/cycle.py,W4,BE-13
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/cycles-lite/,GET,apps/api/plane/api/views/cycle.py,W4,BE-13
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/cycles/<uuid:pk>/,GET|PATCH|DELETE,apps/api/plane/api/views/cycle.py,W4,BE-13
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/cycles/<uuid:cycle_id>/cycle-issues/,GET|POST,apps/api/plane/api/views/cycle.py,W4,BE-13
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/cycles/<uuid:cycle_id>/cycle-issues/<uuid:issue_id>/,GET|DELETE,apps/api/plane/api/views/cycle.py,W4,BE-13
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/cycles/<uuid:cycle_id>/transfer-issues/,POST,apps/api/plane/api/views/cycle.py,W4,BE-13
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/cycles/<uuid:cycle_id>/archive/,POST,apps/api/plane/api/views/cycle.py,W4,BE-13
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/archived-cycles/,GET,apps/api/plane/api/views/cycle.py,W4,BE-13
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/archived-cycles/<uuid:cycle_id>/unarchive/,DELETE,apps/api/plane/api/views/cycle.py,W4,BE-13
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/intake-issues/,GET|POST,apps/api/plane/api/views/intake.py,W4,BE-14
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/intake-issues/<uuid:issue_id>/,GET|PATCH|DELETE,apps/api/plane/api/views/intake.py,W4,BE-14
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/labels/,GET|POST,apps/api/plane/api/views/issue.py,W4,BE-10
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/labels/<uuid:pk>/,GET|PATCH|DELETE,apps/api/plane/api/views/issue.py,W4,BE-10
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/members/,GET|POST,apps/api/plane/api/views/member.py,W3,BE-08
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/members/<uuid:pk>/,GET|PATCH|DELETE,apps/api/plane/api/views/member.py,W3,BE-08
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/project-members/,GET|POST,apps/api/plane/api/views/member.py,W3,BE-08
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/project-members-lite/,GET,apps/api/plane/api/views/member.py,W3,BE-08
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/project-members/<uuid:pk>/,GET|PATCH|DELETE,apps/api/plane/api/views/member.py,W3,BE-08
+route:api-v1,/api/v1/workspaces/<str:slug>/members/,GET,apps/api/plane/api/views/member.py,W3,BE-07
+route:api-v1,/api/v1/workspaces/<str:slug>/members-lite/,GET,apps/api/plane/api/views/member.py,W3,BE-07
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/modules/,GET|POST,apps/api/plane/api/views/module.py,W4,BE-13
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/modules-lite/,GET,apps/api/plane/api/views/module.py,W4,BE-13
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/modules/<uuid:pk>/,GET|PATCH|DELETE,apps/api/plane/api/views/module.py,W4,BE-13
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/modules/<uuid:module_id>/module-issues/,GET|POST,apps/api/plane/api/views/module.py,W4,BE-13
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/modules/<uuid:module_id>/module-issues/<uuid:issue_id>/,DELETE,apps/api/plane/api/views/module.py,W4,BE-13
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/modules/<uuid:pk>/archive/,POST,apps/api/plane/api/views/module.py,W4,BE-13
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/archived-modules/,GET,apps/api/plane/api/views/module.py,W4,BE-13
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/archived-modules/<uuid:pk>/unarchive/,DELETE,apps/api/plane/api/views/module.py,W4,BE-13
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/,GET|POST,apps/api/plane/api/views/project.py,W3,BE-08
+route:api-v1,/api/v1/workspaces/<str:slug>/projects-lite/,GET,apps/api/plane/api/views/project.py,W3,BE-08
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:pk>/,GET|PATCH|DELETE,apps/api/plane/api/views/project.py,W3,BE-08
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/archive/,POST|DELETE,apps/api/plane/api/views/project.py,W3,BE-08
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/summary/,GET,apps/api/plane/api/views/project.py,W3,BE-08
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/states/,GET|POST,apps/api/plane/api/views/state.py,W4,BE-10
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/states/<uuid:state_id>/,GET|PATCH|DELETE,apps/api/plane/api/views/state.py,W4,BE-10
+route:api-v1,/api/v1/users/me/,GET,apps/api/plane/api/views/user.py,W2,BE-06
+route:api-v1,/api/v1/workspaces/<str:slug>/issues/search/,GET,apps/api/plane/api/views/issue.py,W4,BE-11
+route:api-v1,/api/v1/workspaces/<str:slug>/issues/<str:project_identifier>-<str:issue_identifier>/,GET,apps/api/plane/api/views/issue.py,W4,BE-11
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/issues/,GET|POST,apps/api/plane/api/views/issue.py,W4,BE-11
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:pk>/,GET|PATCH|DELETE,apps/api/plane/api/views/issue.py,W4,BE-11
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:issue_id>/links/,GET|POST,apps/api/plane/api/views/issue.py,W4,BE-12
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:issue_id>/links/<uuid:pk>/,GET|PATCH|DELETE,apps/api/plane/api/views/issue.py,W4,BE-12
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:issue_id>/comments/,GET|POST,apps/api/plane/api/views/issue.py,W4,BE-12
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:issue_id>/comments/<uuid:pk>/,GET|PATCH|DELETE,apps/api/plane/api/views/issue.py,W4,BE-12
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:issue_id>/activities/,GET,apps/api/plane/api/views/issue.py,W4,BE-12
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:issue_id>/activities/<uuid:pk>/,GET,apps/api/plane/api/views/issue.py,W4,BE-12
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:issue_id>/issue-attachments/,GET|POST,apps/api/plane/api/views/issue.py,W5,BE-15
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:issue_id>/issue-attachments/<uuid:pk>/,GET|PATCH|DELETE,apps/api/plane/api/views/issue.py,W5,BE-15
+route:api-v1,/api/v1/workspaces/<str:slug>/work-items/search/,GET,apps/api/plane/api/views/issue.py,W4,BE-11
+route:api-v1,/api/v1/workspaces/<str:slug>/work-items/<str:project_identifier>-<str:issue_identifier>/,GET,apps/api/plane/api/views/issue.py,W4,BE-11
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/work-items/,GET|POST,apps/api/plane/api/views/issue.py,W4,BE-11
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/work-items/<uuid:pk>/,GET|PATCH|DELETE,apps/api/plane/api/views/issue.py,W4,BE-11
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/work-items/<uuid:issue_id>/links/,GET|POST,apps/api/plane/api/views/issue.py,W4,BE-12
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/work-items/<uuid:issue_id>/links/<uuid:pk>/,GET|PATCH|DELETE,apps/api/plane/api/views/issue.py,W4,BE-12
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/work-items/<uuid:issue_id>/comments/,GET|POST,apps/api/plane/api/views/issue.py,W4,BE-12
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/work-items/<uuid:issue_id>/comments/<uuid:pk>/,GET|PATCH|DELETE,apps/api/plane/api/views/issue.py,W4,BE-12
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/work-items/<uuid:issue_id>/activities/,GET,apps/api/plane/api/views/issue.py,W4,BE-12
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/work-items/<uuid:issue_id>/activities/<uuid:pk>/,GET,apps/api/plane/api/views/issue.py,W4,BE-12
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/work-items/<uuid:issue_id>/attachments/,GET|POST,apps/api/plane/api/views/issue.py,W5,BE-15
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/work-items/<uuid:issue_id>/attachments/<uuid:pk>/,GET|PATCH|DELETE,apps/api/plane/api/views/issue.py,W5,BE-15
+route:api-v1,/api/v1/workspaces/<str:slug>/projects/<uuid:project_id>/work-items/<uuid:issue_id>/relations/,GET|POST,apps/api/plane/api/views/issue.py,W4,BE-12
+route:api-v1,/api/v1/workspaces/<str:slug>/invitations/$,GET|HEAD|POST|OPTIONS,apps/api/plane/api/views/invite.py,W3,BE-07
+route:api-v1,/api/v1/workspaces/<str:slug>/invitations\.(?P<format>[a-z0-9]+)/?$,GET|HEAD|POST|OPTIONS,apps/api/plane/api/views/invite.py,W3,BE-07
+route:api-v1,/api/v1/workspaces/<str:slug>/invitations/(?P<pk>[^/.]+)/$,GET|HEAD|PUT|PATCH|DELETE|OPTIONS,apps/api/plane/api/views/invite.py,W3,BE-07
+route:api-v1,/api/v1/workspaces/<str:slug>/invitations/(?P<pk>[^/.]+)\.(?P<format>[a-z0-9]+)/?$,GET|HEAD|PUT|PATCH|DELETE|OPTIONS,apps/api/plane/api/views/invite.py,W3,BE-07
+route:api-v1,/api/v1/workspaces/<str:slug>/,GET|HEAD|OPTIONS,apps/api/plane/api/urls/invite.py,W3,BE-07
+route:api-v1,/api/v1/workspaces/<str:slug>/<drf_format_suffix:format>,GET|HEAD|OPTIONS,apps/api/plane/api/urls/invite.py,W3,BE-07
+route:api-v1,/api/v1/workspaces/<str:slug>/stickies/$,GET|HEAD|POST|OPTIONS,apps/api/plane/api/views/sticky.py,W3,BE-09
+route:api-v1,/api/v1/workspaces/<str:slug>/stickies\.(?P<format>[a-z0-9]+)/?$,GET|HEAD|POST|OPTIONS,apps/api/plane/api/views/sticky.py,W3,BE-09
+route:api-v1,/api/v1/workspaces/<str:slug>/stickies/(?P<pk>[^/.]+)/$,GET|HEAD|PUT|PATCH|DELETE|OPTIONS,apps/api/plane/api/views/sticky.py,W3,BE-09
+route:api-v1,/api/v1/workspaces/<str:slug>/stickies/(?P<pk>[^/.]+)\.(?P<format>[a-z0-9]+)/?$,GET|HEAD|PUT|PATCH|DELETE|OPTIONS,apps/api/plane/api/views/sticky.py,W3,BE-09
+route:api-v1,/api/v1/workspaces/<str:slug>/,GET|HEAD|OPTIONS,apps/api/plane/api/urls/sticky.py,W3,BE-09
+route:api-v1,/api/v1/workspaces/<str:slug>/<drf_format_suffix:format>,GET|HEAD|OPTIONS,apps/api/plane/api/urls/sticky.py,W3,BE-09
+route:auth,/auth/sign-in/,POST|OPTIONS,apps/api/plane/authentication/views/app/email.py,W2,BE-03
+route:auth,/auth/sign-up/,POST|OPTIONS,apps/api/plane/authentication/views/app/email.py,W2,BE-03
+route:auth,/auth/spaces/sign-in/,POST|OPTIONS,apps/api/plane/authentication/views/space/email.py,W2,BE-03
+route:auth,/auth/spaces/sign-up/,POST|OPTIONS,apps/api/plane/authentication/views/space/email.py,W2,BE-03
+route:auth,/auth/sign-out/,POST|OPTIONS,apps/api/plane/authentication/views/app/signout.py,W2,BE-03
+route:auth,/auth/spaces/sign-out/,POST|OPTIONS,apps/api/plane/authentication/views/space/signout.py,W2,BE-03
+route:auth,/auth/get-csrf-token/,GET|HEAD|OPTIONS,apps/api/plane/authentication/views/common.py,W2,BE-03
+route:auth,/auth/magic-generate/,POST|OPTIONS,apps/api/plane/authentication/views/app/magic.py,W2,BE-04
+route:auth,/auth/magic-sign-in/,POST|OPTIONS,apps/api/plane/authentication/views/app/magic.py,W2,BE-04
+route:auth,/auth/magic-sign-up/,POST|OPTIONS,apps/api/plane/authentication/views/app/magic.py,W2,BE-04
+route:auth,/auth/spaces/magic-generate/,POST|OPTIONS,apps/api/plane/authentication/views/space/magic.py,W2,BE-04
+route:auth,/auth/spaces/magic-sign-in/,POST|OPTIONS,apps/api/plane/authentication/views/space/magic.py,W2,BE-04
+route:auth,/auth/spaces/magic-sign-up/,POST|OPTIONS,apps/api/plane/authentication/views/space/magic.py,W2,BE-04
+route:auth,/auth/google/,GET|HEAD|OPTIONS,apps/api/plane/authentication/laravel_oauth.py,W2,BE-05
+route:auth,/auth/google/callback/,GET|HEAD|OPTIONS,apps/api/plane/authentication/laravel_oauth.py,W2,BE-05
+route:auth,/auth/spaces/google/,GET|HEAD|OPTIONS,apps/api/plane/authentication/laravel_oauth.py,W2,BE-05
+route:auth,/auth/spaces/google/callback/,GET|HEAD|OPTIONS,apps/api/plane/authentication/laravel_oauth.py,W2,BE-05
+route:auth,/auth/github/,GET|HEAD|OPTIONS,apps/api/plane/authentication/laravel_oauth.py,W2,BE-05
+route:auth,/auth/github/callback/,GET|HEAD|OPTIONS,apps/api/plane/authentication/laravel_oauth.py,W2,BE-05
+route:auth,/auth/spaces/github/,GET|HEAD|OPTIONS,apps/api/plane/authentication/laravel_oauth.py,W2,BE-05
+route:auth,/auth/spaces/github/callback/,GET|HEAD|OPTIONS,apps/api/plane/authentication/laravel_oauth.py,W2,BE-05
+route:auth,/auth/gitlab/,GET|HEAD|OPTIONS,apps/api/plane/authentication/laravel_oauth.py,W2,BE-05
+route:auth,/auth/gitlab/callback/,GET|HEAD|OPTIONS,apps/api/plane/authentication/laravel_oauth.py,W2,BE-05
+route:auth,/auth/spaces/gitlab/,GET|HEAD|OPTIONS,apps/api/plane/authentication/laravel_oauth.py,W2,BE-05
+route:auth,/auth/spaces/gitlab/callback/,GET|HEAD|OPTIONS,apps/api/plane/authentication/laravel_oauth.py,W2,BE-05
+route:auth,/auth/email-check/,POST|OPTIONS,apps/api/plane/authentication/views/app/check.py,W2,BE-03
+route:auth,/auth/spaces/email-check/,POST|OPTIONS,apps/api/plane/authentication/views/space/check.py,W2,BE-03
+route:auth,/auth/forgot-password/,POST|OPTIONS,apps/api/plane/authentication/views/app/password_management.py,W2,BE-04
+route:auth,/auth/reset-password/<uidb64>/<token>/,POST|OPTIONS,apps/api/plane/authentication/views/app/password_management.py,W2,BE-04
+route:auth,/auth/spaces/forgot-password/,POST|OPTIONS,apps/api/plane/authentication/views/space/password_management.py,W2,BE-04
+route:auth,/auth/spaces/reset-password/<uidb64>/<token>/,POST|OPTIONS,apps/api/plane/authentication/views/space/password_management.py,W2,BE-04
+route:auth,/auth/change-password/,POST|OPTIONS,apps/api/plane/authentication/views/common.py,W2,BE-03
+route:auth,/auth/set-password/,POST|OPTIONS,apps/api/plane/authentication/views/common.py,W2,BE-03
+route:auth,/auth/gitea/,GET|HEAD|OPTIONS,apps/api/plane/authentication/laravel_oauth.py,W2,BE-05
+route:auth,/auth/gitea/callback/,GET|HEAD|OPTIONS,apps/api/plane/authentication/laravel_oauth.py,W2,BE-05
+route:auth,/auth/spaces/gitea/,GET|HEAD|OPTIONS,apps/api/plane/authentication/laravel_oauth.py,W2,BE-05
+route:auth,/auth/spaces/gitea/callback/,GET|HEAD|OPTIONS,apps/api/plane/authentication/laravel_oauth.py,W2,BE-05
+route:root,/robots.txt,ANY (no method restriction in view),apps/api/plane/web/views.py,W1,BE-01
+route:root,/,ANY (no method restriction in view),apps/api/plane/web/views.py,W1,BE-01
+conditional:debug-toolbar,/__debug__/render_panel/,inspect actions,apps/api/plane/urls.py,W1,BE-01
+conditional:debug-toolbar,/__debug__/history_sidebar/,inspect actions,apps/api/plane/urls.py,W1,BE-01
+conditional:debug-toolbar,/__debug__/history_refresh/,inspect actions,apps/api/plane/urls.py,W1,BE-01
+conditional:debug-toolbar,/__debug__/sql_select/,inspect actions,apps/api/plane/urls.py,W1,BE-01
+conditional:debug-toolbar,/__debug__/sql_explain/,inspect actions,apps/api/plane/urls.py,W1,BE-01
+conditional:debug-toolbar,/__debug__/sql_profile/,inspect actions,apps/api/plane/urls.py,W1,BE-01
+conditional:debug-toolbar,/__debug__/template_source/,inspect actions,apps/api/plane/urls.py,W1,BE-01
+conditional:openapi,/api/schema/,GET|HEAD|OPTIONS,apps/api/plane/urls.py,W1,BE-01
+conditional:openapi,/api/schema/swagger-ui/,GET|HEAD|OPTIONS,apps/api/plane/urls.py,W1,BE-01
+conditional:openapi,/api/schema/redoc/,GET|HEAD|OPTIONS,apps/api/plane/urls.py,W1,BE-01
+model:db,db.Account,table: accounts,apps/api/plane/db/models/user.py,W2,BE-05
+model:db,db.AnalyticView,table: analytic_views,apps/api/plane/db/models/analytic.py,W6,BE-17
+model:db,db.APIActivityLog,table: api_activity_logs,apps/api/plane/db/models/api.py,W2,BE-06
+model:db,db.APIToken,table: api_tokens,apps/api/plane/db/models/api.py,W2,BE-06
+model:db,db.CommentReaction,table: comment_reactions,apps/api/plane/db/models/issue.py,W4,BE-12
+model:db,db.Cycle,table: cycles,apps/api/plane/db/models/cycle.py,W4,BE-13
+model:db,db.CycleIssue,table: cycle_issues,apps/api/plane/db/models/cycle.py,W4,BE-13
+model:db,db.CycleUserProperties,table: cycle_user_properties,apps/api/plane/db/models/cycle.py,W4,BE-13
+model:db,db.DeployBoard,table: deploy_boards,apps/api/plane/db/models/deploy_board.py,W7,BE-20
+model:db,db.Description,table: descriptions,apps/api/plane/db/models/description.py,W5,BE-16
+model:db,db.DescriptionVersion,table: description_versions,apps/api/plane/db/models/description.py,W5,BE-16
+model:db,db.Device,table: devices,apps/api/plane/db/models/device.py,W2,BE-03
+model:db,db.DeviceSession,table: device_sessions,apps/api/plane/db/models/device.py,W2,BE-03
+model:db,db.DraftIssue,table: draft_issues,apps/api/plane/db/models/draft.py,W4,BE-11
+model:db,db.DraftIssueAssignee,table: draft_issue_assignees,apps/api/plane/db/models/draft.py,W4,BE-11
+model:db,db.DraftIssueCycle,table: draft_issue_cycles,apps/api/plane/db/models/draft.py,W4,BE-11
+model:db,db.DraftIssueLabel,table: draft_issue_labels,apps/api/plane/db/models/draft.py,W4,BE-11
+model:db,db.DraftIssueModule,table: draft_issue_modules,apps/api/plane/db/models/draft.py,W4,BE-11
+model:db,db.EmailNotificationLog,table: email_notification_logs,apps/api/plane/db/models/notification.py,W6,BE-18
+model:db,db.Estimate,table: estimates,apps/api/plane/db/models/estimate.py,W4,BE-10
+model:db,db.EstimatePoint,table: estimate_points,apps/api/plane/db/models/estimate.py,W4,BE-10
+model:db,db.ExporterHistory,table: exporters,apps/api/plane/db/models/exporter.py,W6,BE-17
+model:db,db.FileAsset,table: file_assets,apps/api/plane/db/models/asset.py,W5,BE-15
+model:db,db.GithubCommentSync,table: github_comment_syncs,apps/api/plane/db/models/integration/github.py,W6,BE-19
+model:db,db.GithubIssueSync,table: github_issue_syncs,apps/api/plane/db/models/integration/github.py,W6,BE-19
+model:db,db.GithubRepository,table: github_repositories,apps/api/plane/db/models/integration/github.py,W6,BE-19
+model:db,db.GithubRepositorySync,table: github_repository_syncs,apps/api/plane/db/models/integration/github.py,W6,BE-19
+model:db,db.Importer,table: importers,apps/api/plane/db/models/importer.py,W6,BE-19
+model:db,db.Intake,table: intakes,apps/api/plane/db/models/intake.py,W4,BE-14
+model:db,db.IntakeIssue,table: intake_issues,apps/api/plane/db/models/intake.py,W4,BE-14
+model:db,db.Integration,table: integrations,apps/api/plane/db/models/integration/base.py,W6,BE-19
+model:db,db.Issue,table: issues,apps/api/plane/db/models/issue.py,W4,BE-11
+model:db,db.IssueActivity,table: issue_activities,apps/api/plane/db/models/issue.py,W4,BE-12
+model:db,db.IssueAssignee,table: issue_assignees,apps/api/plane/db/models/issue.py,W4,BE-11
+model:db,db.IssueAttachment,table: issue_attachments,apps/api/plane/db/models/issue.py,W5,BE-15
+model:db,db.IssueBlocker,table: issue_blockers,apps/api/plane/db/models/issue.py,W4,BE-12
+model:db,db.IssueComment,table: issue_comments,apps/api/plane/db/models/issue.py,W4,BE-12
+model:db,db.IssueDescriptionVersion,table: issue_description_versions,apps/api/plane/db/models/issue.py,W5,BE-16
+model:db,db.IssueLabel,table: issue_labels,apps/api/plane/db/models/issue.py,W4,BE-11
+model:db,db.IssueLink,table: issue_links,apps/api/plane/db/models/issue.py,W4,BE-12
+model:db,db.IssueMention,table: issue_mentions,apps/api/plane/db/models/issue.py,W4,BE-12
+model:db,db.IssueReaction,table: issue_reactions,apps/api/plane/db/models/issue.py,W4,BE-12
+model:db,db.IssueRelation,table: issue_relations,apps/api/plane/db/models/issue.py,W4,BE-12
+model:db,db.IssueSequence,table: issue_sequences,apps/api/plane/db/models/issue.py,W4,BE-11
+model:db,db.IssueSubscriber,table: issue_subscribers,apps/api/plane/db/models/issue.py,W4,BE-12
+model:db,db.IssueType,table: issue_types,apps/api/plane/db/models/issue_type.py,W4,BE-10
+model:db,db.IssueVersion,table: issue_versions,apps/api/plane/db/models/issue.py,W4,BE-12
+model:db,db.IssueView,table: issue_views,apps/api/plane/db/models/view.py,W4,BE-11
+model:db,db.IssueVote,table: issue_votes,apps/api/plane/db/models/issue.py,W7,BE-21
+model:db,db.Label,table: labels,apps/api/plane/db/models/label.py,W4,BE-10
+model:db,db.Module,table: modules,apps/api/plane/db/models/module.py,W4,BE-13
+model:db,db.ModuleIssue,table: module_issues,apps/api/plane/db/models/module.py,W4,BE-13
+model:db,db.ModuleLink,table: module_links,apps/api/plane/db/models/module.py,W4,BE-13
+model:db,db.ModuleMember,table: module_members,apps/api/plane/db/models/module.py,W4,BE-13
+model:db,db.ModuleUserProperties,table: module_user_properties,apps/api/plane/db/models/module.py,W4,BE-13
+model:db,db.Notification,table: notifications,apps/api/plane/db/models/notification.py,W6,BE-18
+model:db,db.Page,table: pages,apps/api/plane/db/models/page.py,W5,BE-16
+model:db,db.PageLabel,table: page_labels,apps/api/plane/db/models/page.py,W5,BE-16
+model:db,db.PageLog,table: page_logs,apps/api/plane/db/models/page.py,W5,BE-16
+model:db,db.PageVersion,table: page_versions,apps/api/plane/db/models/page.py,W5,BE-16
+model:db,db.Profile,table: profiles,apps/api/plane/db/models/user.py,W2,BE-03
+model:db,db.Project,table: projects,apps/api/plane/db/models/project.py,W3,BE-08
+model:db,db.ProjectDeployBoard,table: project_deploy_boards,apps/api/plane/db/models/project.py,W7,BE-20
+model:db,db.ProjectIdentifier,table: project_identifiers,apps/api/plane/db/models/project.py,W3,BE-08
+model:db,db.ProjectIssueType,table: project_issue_types,apps/api/plane/db/models/issue_type.py,W4,BE-10
+model:db,db.ProjectMember,table: project_members,apps/api/plane/db/models/project.py,W3,BE-08
+model:db,db.ProjectMemberInvite,table: project_member_invites,apps/api/plane/db/models/project.py,W3,BE-08
+model:db,db.ProjectPage,table: project_pages,apps/api/plane/db/models/page.py,W5,BE-16
+model:db,db.ProjectPublicMember,table: project_public_members,apps/api/plane/db/models/project.py,W7,BE-20
+model:db,db.ProjectUserProperty,table: project_user_properties,apps/api/plane/db/models/project.py,W3,BE-08
+model:db,db.ProjectWebhook,table: project_webhooks,apps/api/plane/db/models/webhook.py,W6,BE-19
+model:db,db.Session,table: sessions,apps/api/plane/db/models/session.py,W2,BE-03
+model:db,db.SlackProjectSync,table: slack_project_syncs,apps/api/plane/db/models/integration/slack.py,W6,BE-19
+model:db,db.SocialLoginConnection,table: social_login_connections,apps/api/plane/db/models/social_connection.py,W2,BE-05
+model:db,db.State,table: states,apps/api/plane/db/models/state.py,W4,BE-10
+model:db,db.Sticky,table: stickies,apps/api/plane/db/models/sticky.py,W3,BE-09
+model:db,db.Team,table: teams,apps/api/plane/db/models/workspace.py,W3,BE-07
+model:db,db.User,table: users,apps/api/plane/db/models/user.py,W2,BE-03
+model:db,db.UserFavorite,table: user_favorites,apps/api/plane/db/models/favorite.py,W3,BE-09
+model:db,db.UserNotificationPreference,table: user_notification_preferences,apps/api/plane/db/models/notification.py,W6,BE-18
+model:db,db.UserRecentVisit,table: user_recent_visits,apps/api/plane/db/models/recent_visit.py,W3,BE-09
+model:db,db.Webhook,table: webhooks,apps/api/plane/db/models/webhook.py,W6,BE-19
+model:db,db.WebhookLog,table: webhook_logs,apps/api/plane/db/models/webhook.py,W6,BE-19
+model:db,db.Workspace,table: workspaces,apps/api/plane/db/models/workspace.py,W3,BE-07
+model:db,db.WorkspaceHomePreference,table: workspace_home_preferences,apps/api/plane/db/models/workspace.py,W3,BE-09
+model:db,db.WorkspaceIntegration,table: workspace_integrations,apps/api/plane/db/models/integration/base.py,W6,BE-19
+model:db,db.WorkspaceMember,table: workspace_members,apps/api/plane/db/models/workspace.py,W3,BE-07
+model:db,db.WorkspaceMemberInvite,table: workspace_member_invites,apps/api/plane/db/models/workspace.py,W3,BE-07
+model:db,db.WorkspaceTheme,table: workspace_themes,apps/api/plane/db/models/workspace.py,W3,BE-09
+model:db,db.WorkspaceUserLink,table: workspace_user_links,apps/api/plane/db/models/workspace.py,W3,BE-09
+model:db,db.WorkspaceUserPreference,table: workspace_user_preferences,apps/api/plane/db/models/workspace.py,W3,BE-09
+model:db,db.WorkspaceUserProperties,table: workspace_user_properties,apps/api/plane/db/models/workspace.py,W3,BE-09
+model:license,license.ChangeLog,table: changelogs,apps/api/plane/license/models/instance.py,W2,BE-02
+model:license,license.Instance,table: instances,apps/api/plane/license/models/instance.py,W2,BE-02
+model:license,license.InstanceAdmin,table: instance_admins,apps/api/plane/license/models/instance.py,W2,BE-02
+model:license,license.InstanceConfiguration,table: instance_configurations,apps/api/plane/license/models/instance.py,W2,BE-02
+laravel-route:public-admin,/api/instances/admins/csrf/,GET|HEAD,apps/laravel/app/Http/AdminSessionController.php,W2,BE-02
+laravel-route:public-admin,/api/instances/admins/sign-in/,POST,apps/laravel/app/Http/AdminSessionController.php,W2,BE-02
+laravel-route:public-admin,/api/instances/admins/sign-out/,POST,apps/laravel/app/Http/AdminSessionController.php,W2,BE-02
+laravel-route:bridge-retire-to-in-process,/internal/auth/admin-session,POST,apps/laravel/app/Http/AdminSessionController.php,W2,BE-02
+laravel-route:bridge-retire-to-in-process,/internal/auth/inbox-state,POST,apps/laravel/app/Http/InboxStateController.php,W6,BE-18
+laravel-route:bridge-retire-to-in-process,/internal/auth/mail,POST,apps/laravel/app/Http/AuthMailController.php,W6,BE-18
+laravel-route:bridge-retire-to-in-process,/internal/auth/member-change-password,POST,apps/laravel/app/Http/CredentialController.php,W2,BE-03
+laravel-route:bridge-retire-to-in-process,/internal/auth/member-email-consume,POST,apps/laravel/app/Http/EmailChangeController.php,W2,BE-04
+laravel-route:bridge-retire-to-in-process,/internal/auth/member-email-issue,POST,apps/laravel/app/Http/EmailChangeController.php,W2,BE-04
+laravel-route:bridge-retire-to-in-process,/internal/auth/member-login,POST,apps/laravel/app/Http/MemberSessionController.php,W2,BE-03
+laravel-route:bridge-retire-to-in-process,/internal/auth/member-logout,POST,apps/laravel/app/Http/MemberSessionController.php,W2,BE-03
+laravel-route:bridge-retire-to-in-process,/internal/auth/member-magic-consume,POST,apps/laravel/app/Http/MagicCodeController.php,W2,BE-04
+laravel-route:bridge-retire-to-in-process,/internal/auth/member-magic-issue,POST,apps/laravel/app/Http/MagicCodeController.php,W2,BE-04
+laravel-route:bridge-retire-to-in-process,/internal/auth/member-operator-password,POST,apps/laravel/app/Http/CredentialController.php,W2,BE-03
+laravel-route:bridge-retire-to-in-process,/internal/auth/member-password,POST,apps/laravel/app/Http/MemberSessionController.php,W2,BE-03
+laravel-route:bridge-retire-to-in-process,/internal/auth/member-provision-verifier,POST,apps/laravel/app/Http/CredentialController.php,W2,BE-03
+laravel-route:bridge-retire-to-in-process,/internal/auth/member-reset-check,POST,apps/laravel/app/Http/PasswordRecoveryController.php,W2,BE-04
+laravel-route:bridge-retire-to-in-process,/internal/auth/member-reset-consume,POST,apps/laravel/app/Http/PasswordRecoveryController.php,W2,BE-04
+laravel-route:bridge-retire-to-in-process,/internal/auth/member-reset-issue,POST,apps/laravel/app/Http/PasswordRecoveryController.php,W2,BE-04
+laravel-route:bridge-retire-to-in-process,/internal/auth/member-reset-queued,POST,apps/laravel/app/Http/PasswordRecoveryController.php,W2,BE-04
+laravel-route:bridge-retire-to-in-process,/internal/auth/member-session,POST,apps/laravel/app/Http/MemberSessionController.php,W2,BE-03
+laravel-route:bridge-retire-to-in-process,/internal/auth/member-set-password,POST,apps/laravel/app/Http/CredentialController.php,W2,BE-03
+laravel-route:bridge-retire-to-in-process,/internal/auth/oauth-callback,POST,apps/laravel/app/Http/OAuthController.php,W2,BE-05
+laravel-route:bridge-retire-to-in-process,/internal/auth/oauth-start,POST,apps/laravel/app/Http/OAuthController.php,W2,BE-05
+laravel-route:private-health,/internal/health,GET|HEAD,apps/laravel/routes/auth.php,W1,BE-01
+laravel-route:framework-local-disk,/storage/{path},GET|HEAD,apps/laravel/bootstrap/app.php,W5,BE-15
+laravel-route:framework-local-disk,/storage/{path},PUT,apps/laravel/bootstrap/app.php,W5,BE-15
+model:auto-through,db.User_groups,table: users_groups (db.User to auth.Group),apps/api/plane/db/models/user.py,W2,BE-03
+model:auto-through,db.User_user_permissions,table: users_user_permissions (db.User to auth.Permission),apps/api/plane/db/models/user.py,W2,BE-03

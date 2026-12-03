@@ -4,7 +4,7 @@
  * See the LICENSE file for details.
  */
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { observer } from "mobx-react";
 import { createPortal } from "react-dom";
 // plane imports
@@ -41,7 +41,8 @@ interface IIssueView {
   is_archived: boolean;
   disabled?: boolean;
   embedIssue?: boolean;
-  embedRemoveCurrentNotification?: () => void;
+  onDismiss: () => void;
+  withinProject: boolean;
   issueOperations: TIssueOperations;
 }
 
@@ -55,7 +56,8 @@ export const IssueView = observer(function IssueView(props: IIssueView) {
     is_archived,
     disabled = false,
     embedIssue = false,
-    embedRemoveCurrentNotification,
+    onDismiss: removeRoutePeekId,
+    withinProject,
     issueOperations,
   } = props;
   // translation
@@ -72,17 +74,14 @@ export const IssueView = observer(function IssueView(props: IIssueView) {
   const editorRef = useRef<EditorRefApi>(null);
   // store hooks
   const {
-    setPeekIssue,
     isAnyModalOpen,
     issue: { getIssueById },
   } = useIssueDetail();
   const { isAnyModalOpen: isAnyEpicModalOpen } = useIssueDetail(EIssueServiceType.EPICS);
   const issue = getIssueById(issueId);
-  // remove peek id
-  const removeRoutePeekId = () => {
-    setPeekIssue(undefined);
-    if (embedIssue && embedRemoveCurrentNotification) embedRemoveCurrentNotification();
-  };
+  useEffect(() => {
+    if (withinProject) issuePeekOverviewRef.current?.focus({ preventScroll: true });
+  }, [withinProject, issueId]);
 
   const toggleDeleteIssueModal = (value: boolean) => setIsDeleteIssueModalOpen(value);
   const toggleArchiveIssueModal = (value: boolean) => setIsArchiveIssueModalOpen(value);
@@ -136,7 +135,7 @@ export const IssueView = observer(function IssueView(props: IIssueView) {
     }
   );
 
-  const shouldUsePortal = !embedIssue;
+  const shouldUsePortal = !embedIssue && !withinProject;
 
   const portalContainer = document.getElementById("full-screen-portal") as HTMLElement;
 
@@ -149,6 +148,9 @@ export const IssueView = observer(function IssueView(props: IIssueView) {
       {issueId && (
         <div
           ref={issuePeekOverviewRef}
+          tabIndex={withinProject ? -1 : undefined}
+          role={withinProject ? "region" : undefined}
+          aria-label={withinProject ? t("issue.label", { count: 1 }) : undefined}
           className={peekOverviewIssueClassName}
           style={{
             boxShadow:
@@ -181,6 +183,7 @@ export const IssueView = observer(function IssueView(props: IIssueView) {
                 isSubmitting={isSubmitting}
                 disabled={disabled}
                 embedIssue={embedIssue}
+                withinProject={withinProject}
               />
               {is_archived && (
                 <Banner

@@ -82,22 +82,22 @@ def create_project_members(workspace, project, members):
 def create_states(workspace, project, user_id):
     states = [
         {
-            "name": "Backlog",
+            "name": "未対応",
             "color": "#A3A3A3",
             "sequence": 15000,
             "group": "backlog",
             "default": True,
         },
-        {"name": "Todo", "color": "#3A3A3A", "sequence": 25000, "group": "unstarted"},
+        {"name": "未着手", "color": "#3A3A3A", "sequence": 25000, "group": "unstarted"},
         {
-            "name": "In Progress",
+            "name": "進行中",
             "color": "#F59E0B",
             "sequence": 35000,
             "group": "started",
         },
-        {"name": "Done", "color": "#16A34A", "sequence": 45000, "group": "completed"},
+        {"name": "完了", "color": "#16A34A", "sequence": 45000, "group": "completed"},
         {
-            "name": "Cancelled",
+            "name": "中止",
             "color": "#EF4444",
             "sequence": 55000,
             "group": "cancelled",

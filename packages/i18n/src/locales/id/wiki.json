@@ -109,5 +109,21 @@
     "nested_pages_download_banner": {
       "title": "Halaman bertingkat memerlukan paket berbayar. Tingkatkan untuk membukanya."
     }
+  },
+  "project_wiki": {
+    "tree": "Pohon halaman",
+    "tags": "Tag",
+    "trash": "Sampah",
+    "recent": "Terakhir dilihat",
+    "conflict": "Halaman telah berubah. Bandingkan draf dengan versi terbaru.",
+    "compare": "Bandingkan perubahan",
+    "continue_draft": "Lanjutkan menyunting draf",
+    "discard": "Buang perubahan yang belum disimpan?",
+    "position": "Urutan",
+    "compare_from": "Versi sebelumnya",
+    "compare_to": "Versi berikutnya",
+    "move_children": "Pindahkan halaman anak terlebih dahulu.",
+    "notify": "Beri tahu anggota proyek",
+    "visibility": "Visibilitas"
   }
 }

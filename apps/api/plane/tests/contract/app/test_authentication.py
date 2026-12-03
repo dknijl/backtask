@@ -1021,3 +1021,76 @@ class TestBotUserAdminSignInBlocked:
         assert response.status_code == 302
         assert "ADMIN_AUTHENTICATION_FAILED" in response.url
         assert "_auth_user_id" not in django_client.session
+
+
+@pytest.mark.contract
+@pytest.mark.django_db
+@pytest.mark.parametrize("route", ["magic-generate", "space-magic-generate"])
+@pytest.mark.parametrize("mail_driver", ["laravel", "celery"])
+def test_native_magic_generation_uses_one_delivery_driver(api_client, setup_instance, settings, route, mail_driver):
+    settings.PLANE_USER_AUTH_DRIVER = "laravel"
+    settings.PLANE_AUTH_MAIL_DRIVER = mail_driver
+    email = "member@example.test"
+    module = "plane.authentication.provider.credentials.magic_code"
+    with (
+        patch(module + ".private_post") as bridge,
+        patch(module + ".redis_instance") as legacy,
+        patch("plane.bgtasks.magic_link_code_task.magic_link.delay") as send,
+    ):
+        bridge.return_value.status_code = 202 if mail_driver == "laravel" else 200
+        bridge.return_value.json.return_value = {"code": "12345678"}
+        result = api_client.post(reverse(route), {"email": email.upper()}, format="json")
+        assert result.status_code == 200
+        assert result.json() == {"key": f"magic_{email}"}
+        bridge.assert_called_once_with(
+            "member-magic-issue", body={"mail_driver": mail_driver, "email": email, "epoch": MagicCodeProvider._epoch()}
+        )
+        if mail_driver == "celery":
+            send.assert_called_once_with(email, f"magic_{email}", "12345678")
+        else:
+            send.assert_not_called()
+        legacy.assert_not_called()
+
+
+@pytest.mark.contract
+@pytest.mark.django_db
+@pytest.mark.parametrize("prefix", ["", "space-"])
+@pytest.mark.parametrize(
+    ("status_code", "error"),
+    [(410, "EXPIRED_MAGIC_CODE"), (429, "EMAIL_CODE_ATTEMPT_EXHAUSTED"), (401, "INVALID_MAGIC_CODE"), (403, None)],
+)
+def test_native_magic_form_binds_email_and_preserves_errors(
+    django_client, setup_instance, settings, prefix, status_code, error
+):
+    settings.PLANE_USER_AUTH_DRIVER = "laravel"
+    email = "member@example.test"
+    module = "plane.authentication.provider.credentials.magic_code"
+    with patch(module + ".private_post") as bridge, patch(module + ".redis_instance") as legacy:
+        bridge.return_value.status_code = status_code
+        result = django_client.post(reverse(prefix + "magic-sign-up"), {"email": email, "code": "12345678"})
+        if error:
+            assert result.status_code == 302
+            assert error + "_SIGN_UP" in result.url
+        else:
+            assert result.status_code == 503
+        bridge.assert_called_once_with(
+            "member-magic-consume", body={"email": email, "code": "12345678", "epoch": MagicCodeProvider._epoch()}
+        )
+        legacy.assert_not_called()
+
+
+@pytest.mark.contract
+@pytest.mark.django_db
+def test_django_rollback_epoch_requires_fresh_magic_code(api_client, django_client, setup_instance, settings):
+    settings.PLANE_USER_AUTH_DRIVER = "django"
+    settings.PLANE_AUTH_MAIL_DRIVER = "celery"
+    settings.PLANE_USER_SESSION_EPOCH = "before-cutover"
+    email = "rollback-" + str(uuid.uuid4()) + "@example.test"
+    with patch("plane.bgtasks.magic_link_code_task.magic_link.delay") as send:
+        generated = api_client.post(reverse("magic-generate"), {"email": email}, format="json")
+    assert generated.json() == {"key": f"magic_{email}"}
+    code = send.call_args.args[2]
+    settings.PLANE_USER_SESSION_EPOCH = "after-rollback"
+    result = django_client.post(reverse("space-magic-sign-up"), {"email": email, "code": code})
+    assert result.status_code == 302
+    assert "EXPIRED_MAGIC_CODE_SIGN_UP" in result.url

@@ -63,6 +63,30 @@
     }
   },
   "formatting_toolbar": {
-    "label": "Định dạng"
+    "label": "Định dạng",
+    "paragraph": "Đoạn văn",
+    "heading": "Tiêu đề",
+    "bold": "In đậm",
+    "italic": "In nghiêng",
+    "underline": "Gạch chân",
+    "strike": "Gạch ngang",
+    "code": "Mã nội dòng",
+    "bulletList": "Danh sách dấu đầu dòng",
+    "orderedList": "Danh sách đánh số",
+    "taskList": "Danh sách kiểm tra",
+    "blockquote": "Trích dẫn",
+    "codeBlock": "Khối mã",
+    "horizontalRule": "Đường phân cách",
+    "table": "Bảng",
+    "image": "Hình ảnh",
+    "link": "Liên kết",
+    "portrait": "Dọc",
+    "landscape": "Ngang",
+    "pageSize": "Khổ giấy",
+    "orientation": "Hướng giấy",
+    "calloutComponent": "Khung chú thích",
+    "emoji": "Biểu tượng cảm xúc",
+    "full_width": "Toàn chiều rộng",
+    "sticky_toolbar": "Ghim thanh công cụ"
   }
 }

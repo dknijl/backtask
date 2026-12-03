@@ -3,6 +3,8 @@
 # See the LICENSE file for details.
 
 # Django imports
+from django.conf import settings
+from django.shortcuts import get_object_or_404
 from django.db.models import Exists, OuterRef, Q, Case, When, BooleanField
 from django.utils import timezone
 
@@ -10,6 +12,7 @@ from django.utils import timezone
 from rest_framework import status
 from rest_framework.response import Response
 
+from plane.authentication.laravel_bridge import SessionAuthorityUnavailable, private_post
 from plane.app.serializers import (
     NotificationSerializer,
     UserNotificationPreferenceSerializer,
@@ -165,37 +168,51 @@ class NotificationViewSet(BaseViewSet, BasePaginator):
             return Response(serializer.data, status=status.HTTP_200_OK)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
+    def _set_state(self, request, slug, pk, field, present):
+        rows = Notification.objects.using("default").filter(receiver=request.user, workspace__slug=slug)
+        if settings.PLANE_NOTIFICATION_DRIVER == "laravel":
+            # Only the authenticated request determines the recipient.
+            try:
+                result = private_post(
+                    "inbox-state",
+                    body={
+                        "notification_id": str(pk),
+                        "workspace_slug": slug,
+                        "receiver_id": str(request.user.id),
+                        "field": field,
+                        "present": present,
+                    },
+                )
+            except SessionAuthorityUnavailable:
+                result = None
+            if result is None or result.status_code not in {204, 404}:
+                return Response(
+                    {"detail": "Notification service unavailable."}, status=status.HTTP_503_SERVICE_UNAVAILABLE
+                )
+            if result.status_code == 404:
+                return Response(status=status.HTTP_404_NOT_FOUND)
+            notification = get_object_or_404(rows, pk=pk)
+        else:
+            notification = get_object_or_404(rows, pk=pk)
+            setattr(notification, field, timezone.now() if present else None)
+            notification.save(update_fields=[field, "updated_at", "updated_by"])
+        return Response(NotificationSerializer(notification).data, status=status.HTTP_200_OK)
+
     @allow_permission(allowed_roles=[ROLE.ADMIN, ROLE.MEMBER, ROLE.GUEST], level="WORKSPACE")
     def mark_read(self, request, slug, pk):
-        notification = Notification.objects.get(receiver=request.user, workspace__slug=slug, pk=pk)
-        notification.read_at = timezone.now()
-        notification.save()
-        serializer = NotificationSerializer(notification)
-        return Response(serializer.data, status=status.HTTP_200_OK)
+        return self._set_state(request, slug, pk, "read_at", True)
 
     @allow_permission(allowed_roles=[ROLE.ADMIN, ROLE.MEMBER, ROLE.GUEST], level="WORKSPACE")
     def mark_unread(self, request, slug, pk):
-        notification = Notification.objects.get(receiver=request.user, workspace__slug=slug, pk=pk)
-        notification.read_at = None
-        notification.save()
-        serializer = NotificationSerializer(notification)
-        return Response(serializer.data, status=status.HTTP_200_OK)
+        return self._set_state(request, slug, pk, "read_at", False)
 
     @allow_permission(allowed_roles=[ROLE.ADMIN, ROLE.MEMBER, ROLE.GUEST], level="WORKSPACE")
     def archive(self, request, slug, pk):
-        notification = Notification.objects.get(receiver=request.user, workspace__slug=slug, pk=pk)
-        notification.archived_at = timezone.now()
-        notification.save()
-        serializer = NotificationSerializer(notification)
-        return Response(serializer.data, status=status.HTTP_200_OK)
+        return self._set_state(request, slug, pk, "archived_at", True)
 
     @allow_permission(allowed_roles=[ROLE.ADMIN, ROLE.MEMBER, ROLE.GUEST], level="WORKSPACE")
     def unarchive(self, request, slug, pk):
-        notification = Notification.objects.get(receiver=request.user, workspace__slug=slug, pk=pk)
-        notification.archived_at = None
-        notification.save()
-        serializer = NotificationSerializer(notification)
-        return Response(serializer.data, status=status.HTTP_200_OK)
+        return self._set_state(request, slug, pk, "archived_at", False)
 
 
 class UnreadNotificationEndpoint(BaseAPIView):

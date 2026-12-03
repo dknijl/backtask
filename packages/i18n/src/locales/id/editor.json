@@ -63,6 +63,30 @@
     }
   },
   "formatting_toolbar": {
-    "label": "Pemformatan"
+    "label": "Pemformatan",
+    "paragraph": "Paragraf",
+    "heading": "Judul",
+    "bold": "Tebal",
+    "italic": "Miring",
+    "underline": "Garis bawah",
+    "strike": "Coret",
+    "code": "Kode sebaris",
+    "bulletList": "Daftar berpoin",
+    "orderedList": "Daftar bernomor",
+    "taskList": "Daftar periksa",
+    "blockquote": "Kutipan",
+    "codeBlock": "Blok kode",
+    "horizontalRule": "Pemisah",
+    "table": "Tabel",
+    "image": "Gambar",
+    "link": "Tautan",
+    "portrait": "Potret",
+    "landscape": "Lanskap",
+    "pageSize": "Ukuran kertas",
+    "orientation": "Orientasi",
+    "calloutComponent": "Kotak sorotan",
+    "emoji": "Emoji",
+    "full_width": "Lebar penuh",
+    "sticky_toolbar": "Sematkan bilah alat"
   }
 }

@@ -30,8 +30,9 @@ export class AuthService extends APIService {
    * @throws {Error} Throws the complete error object if the request fails
    * @remarks This method uses the validateStatus: null option to bypass interceptors for unauthorized errors.
    */
-  async requestCSRFToken(): Promise<ICsrfTokenData> {
-    return this.get("/auth/get-csrf-token/", { validateStatus: null })
+  async requestCSRFToken(guard: "web" | "instance-admin" = "web"): Promise<ICsrfTokenData> {
+    const path = guard === "instance-admin" ? "/api/instances/admins/csrf/" : "/auth/get-csrf-token/";
+    return this.get(path, { validateStatus: null })
       .then((response) => response.data)
       .catch((error) => {
         throw error;
@@ -58,8 +59,8 @@ export class AuthService extends APIService {
    * @returns {Promise<any>} Response from the password reset request
    * @throws {Error} Throws response object if the request fails
    */
-  async sendResetPasswordLink(data: { email: string }): Promise<any> {
-    return this.post(`/auth/forgot-password/`, data)
+  async sendResetPasswordLink(data: { email: string }, surface: "web" | "space" = "web"): Promise<unknown> {
+    return this.post(surface === "space" ? "/auth/spaces/forgot-password/" : "/auth/forgot-password/", data)
       .then((response) => response?.data)
       .catch((error) => {
         throw error?.response;

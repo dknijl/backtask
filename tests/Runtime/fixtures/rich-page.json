@@ -1,0 +1,199 @@
+{
+  "title": "形式",
+  "snapshot": "AgTnzNjXDgAHAQV0aXRsZQMHaGVhZGluZwcA58zY1w4ABgQA58zY1w4BBuW9ouW8jygA58zY1w4ABWxldmVsAX0BOajQ8cIMAAcBB2RlZmF1bHQDB2hlYWRpbmcHAKjQ8cIMAAYEAKjQ8cIMAQnorbDkuovpjLIoAKjQ8cIMAAl0ZXh0QWxpZ24BdwZjZW50ZXIoAKjQ8cIMAAVsZXZlbAF9A4eo0PHCDAADCXBhcmFncmFwaAcAqNDxwgwHBgYAqNDxwgwIBGJvbGQCe32EqNDxwgwJBuWkquWtl4ao0PHCDAsEYm9sZARudWxshqjQ8cIMDARib2xkAnt9hqjQ8cIMDQZpdGFsaWMCe32EqNDxwgwOBuS4oeaWuYao0PHCDBAEYm9sZARudWxshqjQ8cIMEQZpdGFsaWMEbnVsbIao0PHCDBIJdW5kZXJsaW5lAnt9hKjQ8cIMEwFVhqjQ8cIMFAl1bmRlcmxpbmUEbnVsbIao0PHCDBUGc3RyaWtlAnt9hKjQ8cIMFgNkZWyGqNDxwgwZBnN0cmlrZQRudWxsh6jQ8cIMCAMJaGFyZEJyZWFrh6jQ8cIMGwYGAKjQ8cIMHARjb2RlAnt9hKjQ8cIMHQVzcmMgJoao0PHCDCIEY29kZQRudWxsh6jQ8cIMBwMKYmxvY2txdW90ZQcAqNDxwgwkAwlwYXJhZ3JhcGgHAKjQ8cIMJQYEAKjQ8cIMJgblvJXnlKiHqNDxwgwkAwpidWxsZXRMaXN0BwCo0PHCDCkDCGxpc3RJdGVtBwCo0PHCDCoDCXBhcmFncmFwaAcAqNDxwgwrBgQAqNDxwgwsBkJ1bGxldIeo0PHCDCkDC29yZGVyZWRMaXN0BwCo0PHCDDMDCGxpc3RJdGVtBwCo0PHCDDQDCXBhcmFncmFwaAcAqNDxwgw1BgQAqNDxwgw2BueVquWPtygAqNDxwgwzBXN0YXJ0AX0Dh6jQ8cIMMwMJY29kZUJsb2NrBwCo0PHCDDoGBACo0PHCDDsEY29kZSgAqNDxwgw6CGxhbmd1YWdlAXcCanOHqNDxwgw6Aw5ob3Jpem9udGFsUnVsZYeo0PHCDEEDDmltYWdlQ29tcG9uZW50KACo0PHCDEIDc3JjAXdLL2FwaS9hc3NldHMvdjIvd29ya3NwYWNlcy90ZXN0L2Fzc2V0cy8wMDAwMDAwMC0wMDAwLTAwMDAtMDAwMC0wMDAwMDAwMDAwMDEvKACo0PHCDEIFd2lkdGgBdwMzNSUoAKjQ8cIMQgZoZWlnaHQBdwRhdXRvKACo0PHCDEIJYWxpZ25tZW50AXcEbGVmdCgAqNDxwgxCBnN0YXR1cwF3CHVwbG9hZGVkh6jQ8cIMQgMJcGFyYWdyYXBoBwCo0PHCDEgGBgCo0PHCDEkEbGlua9IBeyJocmVmIjoiaHR0cHM6Ly9leGFtcGxlLnRlc3QiLCJ0YXJnZXQiOiJfYmxhbmsiLCJyZWwiOiJub29wZW5lciBub3JlZmVycmVyIG5vZm9sbG93IiwiY2xhc3MiOiJ0ZXh0LWFjY2VudC1zZWNvbmRhcnkgdW5kZXJsaW5lIHVuZGVybGluZS1vZmZzZXQtWzNweF0gaG92ZXI6dGV4dC1hY2NlbnQtcHJpbWFyeSB0cmFuc2l0aW9uLWNvbG9ycyBjdXJzb3ItcG9pbnRlciJ9hKjQ8cIMSgRsaW5rhqjQ8cIMTgRsaW5rBG51bGwA",
+  "html": "<h3 class=\"editor-heading-block\" style=\"text-align: center;\">議事録</h3><p class=\"editor-paragraph-block\"><strong>太字<em>両方</em></strong><u>U</u><s>del</s><br><code class=\"rounded-sm bg-layer-3 px-[6px] py-[1.5px] font-code font-medium text-(--extended-color-orange-600) border-[0.5px] border-subtle\" spellcheck=\"false\">src &amp;</code></p><blockquote><p class=\"editor-paragraph-block\">引用</p></blockquote><ul class=\"list-disc pl-7 space-y-(--list-spacing-y)\"><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Bullet</p></li></ul><ol class=\"list-decimal pl-7 space-y-(--list-spacing-y)\" start=\"3\"><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">番号</p></li></ol><pre><code class=\"language-js\">code</code></pre><div class=\"py-4 border-strong-1\" data-type=\"horizontalRule\"><div></div></div><image-component src=\"/api/assets/v2/workspaces/test/assets/00000000-0000-0000-0000-000000000001/\" width=\"35%\" height=\"auto\" alignment=\"left\" status=\"uploaded\"></image-component><p class=\"editor-paragraph-block\"><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" class=\"text-accent-secondary underline underline-offset-[3px] hover:text-accent-primary transition-colors cursor-pointer\" href=\"https://example.test\">link</a></p>",
+  "json": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "heading",
+        "attrs": {
+          "textAlign": "center",
+          "level": 3
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "議事録"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "attrs": {
+          "textAlign": null
+        },
+        "content": [
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ],
+            "text": "太字"
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "bold"
+              },
+              {
+                "type": "italic"
+              }
+            ],
+            "text": "両方"
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "underline"
+              }
+            ],
+            "text": "U"
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "strike"
+              }
+            ],
+            "text": "del"
+          },
+          {
+            "type": "hardBreak"
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "code"
+              }
+            ],
+            "text": "src &"
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "attrs": {
+              "textAlign": null
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "引用"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "bulletList",
+        "content": [
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "attrs": {
+                  "textAlign": null
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Bullet"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "orderedList",
+        "attrs": {
+          "start": 3,
+          "type": null
+        },
+        "content": [
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "attrs": {
+                  "textAlign": null
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "番号"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "codeBlock",
+        "attrs": {
+          "language": "js"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "code"
+          }
+        ]
+      },
+      {
+        "type": "horizontalRule"
+      },
+      {
+        "type": "imageComponent",
+        "attrs": {
+          "src": "/api/assets/v2/workspaces/test/assets/00000000-0000-0000-0000-000000000001/",
+          "alt": null,
+          "title": null,
+          "width": "35%",
+          "height": "auto",
+          "id": null,
+          "aspectRatio": null,
+          "alignment": "left",
+          "status": "uploaded"
+        }
+      },
+      {
+        "type": "paragraph",
+        "attrs": {
+          "textAlign": null
+        },
+        "content": [
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "link",
+                "attrs": {
+                  "href": "https://example.test",
+                  "target": "_blank",
+                  "rel": "noopener noreferrer nofollow",
+                  "class": "text-accent-secondary underline underline-offset-[3px] hover:text-accent-primary transition-colors cursor-pointer"
+                }
+              }
+            ],
+            "text": "link"
+          }
+        ]
+      }
+    ]
+  }
+}

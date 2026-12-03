@@ -165,3 +165,48 @@ class TestUserEmailChangeVerification:
         response = request_from_new_account(CODES_PER_TARGET)
         assert response.status_code == status.HTTP_429_TOO_MANY_REQUESTS
         assert mock_email_tasks.call_count == CODES_PER_TARGET
+
+
+@pytest.mark.contract
+@pytest.mark.django_db
+def test_django_verifies_and_laravel_delivers_code_and_confirmations(
+    session_client, create_user, settings, mock_email_tasks
+):
+    from django.db import connection
+    from plane.authentication.auth_mail import AuthMailUnavailable, record_account_notice
+
+    settings.PLANE_USER_AUTH_DRIVER = "django"
+    settings.PLANE_AUTH_MAIL_DRIVER = "laravel"
+    with connection.cursor() as cursor:
+        cursor.execute("""CREATE TEMP TABLE laravel_account_notices
+            (id uuid PRIMARY KEY, kind text, recipient text, site text)""")
+    with patch("plane.app.views.user.base.enqueue_mail") as queued:
+        response = session_client.post(reverse("user-email-verify-code"), {"email": NEW_EMAIL}, format="json")
+        assert response.status_code == 200
+        payload = queued.call_args.args[0]
+        assert payload == {"kind": "email-code", "to": NEW_EMAIL, "code": payload["code"]}
+        assert len(payload["code"]) == 6
+        mock_email_tasks.assert_not_called()
+
+    old_email = create_user.email
+    fields = {"email": NEW_EMAIL, "code": payload["code"]}
+
+    def fail_second(kind, email):
+        if email == old_email:
+            raise AuthMailUnavailable()
+        record_account_notice(kind, email)
+
+    with patch("plane.app.views.user.base.record_account_notice", side_effect=fail_second):
+        assert session_client.patch(reverse("user-email-update"), fields, format="json").status_code == 503
+    create_user.refresh_from_db()
+    assert create_user.email == old_email
+    with connection.cursor() as cursor:
+        cursor.execute("SELECT count(*) FROM laravel_account_notices")
+        assert cursor.fetchone() == (0,)
+
+    assert session_client.patch(reverse("user-email-update"), fields, format="json").status_code == 200
+    with connection.cursor() as cursor:
+        cursor.execute("SELECT kind, recipient FROM laravel_account_notices")
+        assert set(cursor.fetchall()) == {("email-changed", NEW_EMAIL), ("email-changed", old_email)}
+    create_user.refresh_from_db()
+    assert create_user.email == NEW_EMAIL

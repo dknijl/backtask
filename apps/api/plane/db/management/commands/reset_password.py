@@ -6,9 +6,12 @@
 import getpass
 
 # Django imports
+from django.conf import settings
 from django.core.management import BaseCommand, CommandError
 
 # Module imports
+from plane.authentication.credentials import operator_reset_password
+from plane.authentication.laravel_bridge import SessionAuthorityUnavailable
 from plane.authentication.utils.password import is_password_strong
 from plane.db.models import User
 
@@ -54,9 +57,16 @@ class Command(BaseCommand):
         if not is_password_strong(password):
             raise CommandError("Password is too common please set a complex password")
 
-        # Set user password
-        user.set_password(password)
-        user.is_password_autoset = False
-        user.save()
+        if settings.PLANE_USER_AUTH_DRIVER == "laravel":
+            try:
+                accepted = operator_reset_password(user, password)
+            except SessionAuthorityUnavailable as exc:
+                raise CommandError("Laravel credential service is unavailable") from exc
+            if not accepted:
+                raise CommandError("Account or credential changed. Check the email and retry.")
+        else:
+            user.set_password(password)
+            user.is_password_autoset = False
+            user.save()
 
         self.stdout.write(self.style.SUCCESS("User password updated successfully"))

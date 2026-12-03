@@ -73,7 +73,7 @@ export const IssuesHeader = observer(function IssuesHeader() {
             <Breadcrumbs.Item
               component={
                 <BreadcrumbLink
-                  label="Work Items"
+                  label={t("issue.label", { count: 2 })}
                   href={`/${workspaceSlug}/projects/${projectId}/issues/`}
                   icon={<WorkItemsOutline className="h-4 w-4 text-tertiary" />}
                   isLast
@@ -82,7 +82,7 @@ export const IssuesHeader = observer(function IssuesHeader() {
               isLast
             />
           </Breadcrumbs>
-          {issuesCount && issuesCount > 0 ? (
+          {!currentProjectDetails?.issue_list_panel_enabled && issuesCount && issuesCount > 0 ? (
             <Tooltip
               label={`There are ${issuesCount} ${issuesCount > 1 ? "work items" : "work item"} in this project`}
               layout="stacked"
@@ -110,12 +110,14 @@ export const IssuesHeader = observer(function IssuesHeader() {
       </Header.LeftItem>
       <Header.RightItem>
         <div className="hidden gap-2 md:flex">
-          <HeaderFilters
-            projectId={projectId}
-            currentProjectDetails={currentProjectDetails}
-            workspaceSlug={workspaceSlug}
-            canUserCreateIssue={canUserCreateIssue}
-          />
+          {!currentProjectDetails?.issue_list_panel_enabled && (
+            <HeaderFilters
+              projectId={projectId}
+              currentProjectDetails={currentProjectDetails}
+              workspaceSlug={workspaceSlug}
+              canUserCreateIssue={canUserCreateIssue}
+            />
+          )}
         </div>
         {canUserCreateIssue && (
           <Button

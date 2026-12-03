@@ -5,6 +5,8 @@
  */
 
 import { useState } from "react";
+import { useTranslation } from "@plane/i18n";
+import { ja } from "react-day-picker/locale/ja";
 import { format } from "date-fns";
 import { Calendar } from "@makeplane/propel/components/calendar";
 import type { DateSelectCommonProps } from "./date-select-shell";
@@ -73,14 +75,20 @@ const MERGE_TOKENS: Record<string, { sameYear: MergeTokenPair; sameMonth: MergeT
  * "Jun 10 - 24, 2025"; two months in one year give "Jan 24 - Feb 02, 2025"; anything wider — or any
  * `formatToken` outside {@link MERGE_TOKENS} — stays whole.
  */
-function mergeRangeLabel(range: DateRangeValue, from: string, to: string, formatToken: string): string {
+function mergeRangeLabel(
+  range: DateRangeValue,
+  from: string,
+  to: string,
+  formatToken: string,
+  locale?: typeof ja
+): string {
   const joined = from && to ? `${from} - ${to}` : from || to;
   if (!range.from || !range.to || !from || !to) return joined;
   if (range.from.getFullYear() !== range.to.getFullYear()) return joined;
   const tokens = MERGE_TOKENS[formatToken];
   if (!tokens) return joined;
   const pair = range.from.getMonth() === range.to.getMonth() ? tokens.sameMonth : tokens.sameYear;
-  return `${format(range.from, pair.from)} - ${format(range.to, pair.to)}`;
+  return `${format(range.from, pair.from, { locale })} - ${format(range.to, pair.to, { locale })}`;
 }
 
 /**
@@ -90,10 +98,12 @@ function mergeRangeLabel(range: DateRangeValue, from: string, to: string, format
  * it — the two-month side-by-side layout needs the upstream prop before it can come back.
  */
 export function DateRangeSelect(props: DateRangeSelectProps) {
+  const { currentLocale } = useTranslation();
+  const locale = currentLocale === "ja" ? ja : undefined;
   const {
     value,
     onChange,
-    formatToken = DEFAULT_DATE_FORMAT_TOKEN,
+    formatToken = locale ? "yyyy/MM/dd" : DEFAULT_DATE_FORMAT_TOKEN,
     minDate,
     maxDate,
     weekStartsOn,
@@ -110,13 +120,13 @@ export function DateRangeSelect(props: DateRangeSelectProps) {
   // sees a range it did not ask for.
   const [draft, setDraft] = useState<DateRangeValue | null>(null);
   // derived values
-  const from = value.from ? format(value.from, formatToken) : "";
-  const to = value.to ? format(value.to, formatToken) : "";
+  const from = value.from ? format(value.from, formatToken, { locale }) : "";
+  const to = value.to ? format(value.to, formatToken, { locale }) : "";
   const joined = from && to ? `${from} - ${to}` : from || to;
   const formatted = props.formatLabel
     ? props.formatLabel(value, { from, to })
     : props.mergeDates
-      ? mergeRangeLabel(value, from, to, formatToken)
+      ? mergeRangeLabel(value, from, to, formatToken, locale)
       : joined;
   const isEmpty = !value.from && !value.to;
   const disabledMatchers = buildDisabledMatchers(minDate, maxDate);
@@ -144,6 +154,7 @@ export function DateRangeSelect(props: DateRangeSelectProps) {
       }}
     >
       <Calendar
+        locale={locale}
         mode="range"
         selected={shown.from ? { from: shown.from, to: shown.to ?? undefined } : undefined}
         defaultMonth={value.from ?? defaultMonth}

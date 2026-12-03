@@ -1,0 +1,28 @@
+{
+  "instance_settings": {
+    "name": "Numele instanței",
+    "id": "ID instanță",
+    "details": "Detalii despre instanță",
+    "saved": "Setările au fost salvate",
+    "authentication": "Autentificare",
+    "images": "Imagini",
+    "menu": "Meniu",
+    "back": "Înapoi la Plane",
+    "allow_signup": "Permiteți înregistrarea fără invitație",
+    "last_method": "Păstrați activă cel puțin o metodă de conectare.",
+    "restrict": "Numai administratorii instanței pot crea spații de lucru",
+    "test_email": "Trimiteți un e-mail de test",
+    "sender": "Adresa de e-mail a expeditorului",
+    "host": "Gazdă",
+    "port": "Port",
+    "model": "Model",
+    "api_key": "Cheie API",
+    "secret": "Secret client",
+    "client_id": "ID client",
+    "org_id": "ID organizație",
+    "sync": "Activați sincronizarea",
+    "setup": "Configurați Plane",
+    "company": "Numele companiei",
+    "load_error": "Setările nu au putut fi încărcate."
+  }
+}

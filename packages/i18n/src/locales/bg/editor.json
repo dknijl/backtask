@@ -63,6 +63,30 @@
     }
   },
   "formatting_toolbar": {
-    "label": "Форматиране"
+    "label": "Форматиране",
+    "paragraph": "Абзац",
+    "heading": "Заглавие",
+    "bold": "Получер",
+    "italic": "Курсив",
+    "underline": "Подчертаване",
+    "strike": "Зачертаване",
+    "code": "Вграден код",
+    "bulletList": "Списък с водещи знаци",
+    "orderedList": "Номериран списък",
+    "taskList": "Списък със задачи",
+    "blockquote": "Цитат",
+    "codeBlock": "Блок с код",
+    "horizontalRule": "Разделител",
+    "table": "Таблица",
+    "image": "Изображение",
+    "link": "Връзка",
+    "portrait": "Портретна",
+    "landscape": "Пейзажна",
+    "pageSize": "Размер на хартията",
+    "orientation": "Ориентация",
+    "calloutComponent": "Каре",
+    "emoji": "Емоджи",
+    "full_width": "Пълна ширина",
+    "sticky_toolbar": "Фиксиране на лентата с инструменти"
   }
 }

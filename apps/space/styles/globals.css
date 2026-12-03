@@ -1,4 +1,5 @@
 @import "@plane/tailwind-config/index.css";
+@source "../../../packages/blocks/src/auth/svelte/*.svelte";
 @import "@plane/editor/styles";
 @plugin "@tailwindcss/typography";
 

@@ -109,5 +109,21 @@
     "nested_pages_download_banner": {
       "title": "Trang lồng nhau yêu cầu gói trả phí. Nâng cấp để mở khóa."
     }
+  },
+  "project_wiki": {
+    "tree": "Cây trang",
+    "tags": "Thẻ",
+    "trash": "Thùng rác",
+    "recent": "Đã xem gần đây",
+    "conflict": "Trang đã thay đổi. Hãy so sánh bản nháp với phiên bản mới nhất.",
+    "compare": "So sánh thay đổi",
+    "continue_draft": "Tiếp tục chỉnh sửa bản nháp",
+    "discard": "Bỏ các thay đổi chưa lưu?",
+    "position": "Vị trí",
+    "compare_from": "Phiên bản cũ hơn",
+    "compare_to": "Phiên bản mới hơn",
+    "move_children": "Hãy di chuyển các trang con trước.",
+    "notify": "Thông báo cho thành viên dự án",
+    "visibility": "Phạm vi hiển thị"
   }
 }

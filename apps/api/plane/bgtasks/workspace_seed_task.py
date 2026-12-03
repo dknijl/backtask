@@ -528,7 +528,7 @@ def workspace_seed(workspace_id: uuid.UUID) -> None:
             is_bot=True,
             bot_type=BotTypeEnum.WORKSPACE_SEED,
             email=f"bot_user_{workspace.id}@{urlparse(settings.WEB_URL or 'https://plane.so').hostname or 'plane.so'}",
-            password=make_password(uuid.uuid4().hex),
+            password=make_password(None if settings.PLANE_USER_AUTH_DRIVER == "laravel" else uuid.uuid4().hex),
             is_password_autoset=True,
         )
 

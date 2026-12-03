@@ -4,7 +4,7 @@
  * See the LICENSE file for details.
  */
 
-import type { TLanguage, ILanguageOption } from "../types";
+import type { TLanguage, ILanguageOption } from "../types/language";
 
 export const DEFAULT_LANGUAGE: TLanguage = "ja";
 export const FALLBACK_LANGUAGE: TLanguage = "en";

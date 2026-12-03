@@ -54,6 +54,11 @@ services:
     networks:
       - dev_env
     command: postgres -c 'max_connections=1000'
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 30
     volumes:
       - pgdata:/var/lib/postgresql/data
     env_file:
@@ -77,12 +82,91 @@ services:
     command: ./bin/docker-entrypoint-api-local.sh
     env_file:
       - ./apps/api/.env
+    environment:
+      PLANE_ADMIN_AUTH_DRIVER: ${PLANE_ADMIN_AUTH_DRIVER:-django}
+      PLANE_USER_AUTH_DRIVER: ${PLANE_USER_AUTH_DRIVER:-django}
+      PLANE_AUTH_MAIL_DRIVER: ${PLANE_AUTH_MAIL_DRIVER:-celery}
+      PLANE_NOTIFICATION_DRIVER: ${PLANE_NOTIFICATION_DRIVER:-legacy}
+      PLANE_ADMIN_SESSION_EPOCH: ${PLANE_ADMIN_SESSION_EPOCH:-}
+      PLANE_USER_SESSION_EPOCH: ${PLANE_USER_SESSION_EPOCH:-}
+      PLANE_LARAVEL_URL: ${PLANE_LARAVEL_URL:-http://laravel:8080}
+      PLANE_AUTH_BRIDGE_TOKEN: ${PLANE_AUTH_BRIDGE_TOKEN:-}
     depends_on:
       - plane-db
       - plane-redis
       - plane-mq
+
+  api-gateway:
+    image: caddy:2.11.4-alpine
+    networks: [dev_env]
+    entrypoint: ["sh", "/etc/caddy/start-source-proxy.sh"]
+    command: ["caddy", "run", "--config", "/etc/caddy/Caddyfile.api-local", "--adapter", "caddyfile"]
+    environment:
+      PLANE_ADMIN_AUTH_DRIVER: ${PLANE_ADMIN_AUTH_DRIVER:-django}
+      PLANE_USER_AUTH_DRIVER: ${PLANE_USER_AUTH_DRIVER:-django}
+      PLANE_AUTH_MAIL_DRIVER: ${PLANE_AUTH_MAIL_DRIVER:-celery}
+      PLANE_NOTIFICATION_DRIVER: ${PLANE_NOTIFICATION_DRIVER:-legacy}
+      PLANE_LARAVEL_URL: ${PLANE_LARAVEL_URL:-http://laravel:8080}
+    volumes:
+      - ./apps/proxy/start-source-proxy.sh:/etc/caddy/start-source-proxy.sh:ro
+      - ./apps/proxy/Caddyfile.api-local:/etc/caddy/Caddyfile.api-local:ro
+      - ./apps/proxy/admin-auth.caddy:/etc/caddy/admin-auth.caddy:ro
     ports:
       - "8000:8000"
+    depends_on:
+      api:
+        condition: service_started
+      laravel:
+        condition: service_healthy
+        required: false
+
+  laravel-migrate:
+    extends:
+      file: docker-compose.yml
+      service: laravel-migrate
+    networks: [dev_env]
+
+  laravel:
+    extends:
+      file: docker-compose.yml
+      service: laravel
+    environment:
+      ADMIN_BASE_URL: ${ADMIN_BASE_URL:-http://localhost:3001}
+      SESSION_SECURE_COOKIE: ${SESSION_SECURE_COOKIE:-false}
+    networks: [dev_env]
+
+  laravel-auth-worker:
+    extends:
+      file: docker-compose.yml
+      service: laravel-auth-worker
+    environment:
+      APP_BASE_URL: ${APP_BASE_URL:-http://localhost:3000}
+    networks: [dev_env]
+
+  admin-preview:
+    profiles: [admin-preview]
+    image: caddy:2.11.4-alpine
+    networks: [dev_env]
+    working_dir: /preview
+    command: ["caddy", "run", "--config", "apps/admin-svelte/Caddyfile.preview", "--adapter", "caddyfile"]
+    environment:
+      PILOT_BIND: 0.0.0.0
+      PLANE_UPSTREAM: api:8000
+      PLANE_ADMIN_AUTH_DRIVER: ${PLANE_ADMIN_AUTH_DRIVER:-django}
+      PLANE_LARAVEL_URL: ${PLANE_LARAVEL_URL:-http://laravel:8080}
+      VITE_ADMIN_BASE_PATH: ${ADMIN_BASE_PATH:-/god-mode}
+    volumes:
+      - ./apps/admin-svelte/Caddyfile.preview:/preview/apps/admin-svelte/Caddyfile.preview:ro
+      - ./apps/admin-svelte/build:/preview/apps/admin-svelte/build:ro
+      - ./apps/proxy/admin-auth.caddy:/preview/apps/proxy/admin-auth.caddy:ro
+    ports:
+      - "127.0.0.1:3003:3003"
+
+  laravel-scheduler:
+    extends:
+      file: docker-compose.yml
+      service: laravel-scheduler
+    networks: [dev_env]
 
   worker:
     build:
@@ -96,6 +180,8 @@ services:
     volumes:
       - ./apps/api:/code
     command: ./bin/docker-entrypoint-worker.sh
+    environment:
+      PLANE_NOTIFICATION_DRIVER: ${PLANE_NOTIFICATION_DRIVER:-legacy}
     env_file:
       - ./apps/api/.env
     depends_on:
@@ -115,6 +201,8 @@ services:
     volumes:
       - ./apps/api:/code
     command: ./bin/docker-entrypoint-beat.sh
+    environment:
+      PLANE_NOTIFICATION_DRIVER: ${PLANE_NOTIFICATION_DRIVER:-legacy}
     env_file:
       - ./apps/api/.env
     depends_on:

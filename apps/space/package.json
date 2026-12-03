@@ -45,6 +45,7 @@
     "react-dropzone": "catalog:",
     "react-hook-form": "catalog:",
     "react-router": "catalog:",
+    "svelte": "catalog:",
     "swr": "catalog:",
     "uuid": "catalog:"
   },
@@ -52,6 +53,7 @@
     "@plane/tailwind-config": "workspace:*",
     "@plane/typescript-config": "workspace:*",
     "@react-router/dev": "catalog:",
+    "@sveltejs/vite-plugin-svelte": "catalog:",
     "@tailwindcss/postcss": "catalog:",
     "@tailwindcss/typography": "catalog:",
     "@types/lodash-es": "catalog:",

@@ -63,6 +63,30 @@
     }
   },
   "formatting_toolbar": {
-    "label": "Opmaak"
+    "label": "Opmaak",
+    "paragraph": "Alinea",
+    "heading": "Kop",
+    "bold": "Vet",
+    "italic": "Cursief",
+    "underline": "Onderstrepen",
+    "strike": "Doorhalen",
+    "code": "Inlinecode",
+    "bulletList": "Lijst met opsommingstekens",
+    "orderedList": "Genummerde lijst",
+    "taskList": "Takenlijst",
+    "blockquote": "Citaat",
+    "codeBlock": "Codeblok",
+    "horizontalRule": "Scheidingslijn",
+    "table": "Tabel",
+    "image": "Afbeelding",
+    "link": "Link",
+    "portrait": "Staand",
+    "landscape": "Liggend",
+    "pageSize": "Papierformaat",
+    "orientation": "Afdrukstand",
+    "calloutComponent": "Infokader",
+    "emoji": "Emoji",
+    "full_width": "Volledige breedte",
+    "sticky_toolbar": "Werkbalk vastzetten"
   }
 }

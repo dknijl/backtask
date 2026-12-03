@@ -69,6 +69,7 @@ export type PeekOverviewHeaderProps = {
   isArchived: boolean;
   disabled: boolean;
   embedIssue: boolean;
+  withinProject: boolean;
   toggleDeleteIssueModal: (value: boolean) => void;
   toggleArchiveIssueModal: (value: boolean) => void;
   toggleDuplicateIssueModal: (value: boolean) => void;
@@ -87,6 +88,7 @@ export const IssuePeekOverviewHeader = observer(function IssuePeekOverviewHeader
     isArchived,
     disabled,
     embedIssue = false,
+    withinProject,
     removeRoutePeekId,
     toggleDeleteIssueModal,
     toggleArchiveIssueModal,
@@ -102,7 +104,7 @@ export const IssuePeekOverviewHeader = observer(function IssuePeekOverviewHeader
   const { data: currentUser } = useUser();
   const {
     issue: { getIssueById },
-    setPeekIssue,
+
     removeIssue,
     archiveIssue,
     getIsIssuePeeked,
@@ -143,7 +145,7 @@ export const IssuePeekOverviewHeader = observer(function IssuePeekOverviewHeader
       const deleteIssue = issueDetails?.archived_at ? removeArchivedIssue : removeIssue;
 
       return deleteIssue(workspaceSlug, projectId, issueId).then(() => {
-        return void setPeekIssue(undefined);
+        return void removeRoutePeekId();
       });
     } catch (_error) {
       setToast({
@@ -184,7 +186,7 @@ export const IssuePeekOverviewHeader = observer(function IssuePeekOverviewHeader
             variant="ghost"
             size="md"
             aria-label={t("issue.open_in_full_screen")}
-            render={<Link href={workItemLink} onClick={() => removeRoutePeekId()} />}
+            render={<Link href={workItemLink} onClick={withinProject ? undefined : removeRoutePeekId} />}
           >
             <Icon icon={ArrowExpandOutline} />
           </IconButtonElement>

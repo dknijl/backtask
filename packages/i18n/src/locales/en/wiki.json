@@ -109,5 +109,21 @@
     "nested_pages_download_banner": {
       "title": "Nested pages require a paid plan. Upgrade to unlock."
     }
+  },
+  "project_wiki": {
+    "tree": "Page tree",
+    "tags": "Tags",
+    "trash": "Trash",
+    "recent": "Recently viewed",
+    "conflict": "This page changed while you were editing. Compare your draft with the latest version.",
+    "compare": "Compare changes",
+    "continue_draft": "Continue editing this draft",
+    "discard": "Discard unsaved changes?",
+    "position": "Position",
+    "compare_from": "Earlier version",
+    "compare_to": "Later version",
+    "move_children": "Move child pages first.",
+    "notify": "Notify project members",
+    "visibility": "Visibility"
   }
 }

@@ -8,9 +8,9 @@ import { useEffect, useState } from "react";
 import { observer } from "mobx-react";
 import { useSearchParams } from "next/navigation";
 // plane imports
-import { SitesAuthService } from "@plane/services";
+import { AuthService, SitesAuthService } from "@plane/services";
 import type { IEmailCheckData } from "@plane/types";
-import { OAuthOptions } from "@plane/blocks/auth";
+import { MemberAuthForm, MemberProviders } from "@plane/blocks/auth/svelte";
 // helpers
 import type { TAuthErrorInfo } from "@/helpers/authentication.helper";
 import { EErrorAlertType, authErrorHandler, EAuthenticationErrorCodes } from "@/helpers/authentication.helper";
@@ -23,11 +23,9 @@ import { EAuthModes, EAuthSteps } from "@/types/auth";
 import { TermsAndConditions } from "../terms-and-conditions";
 import { AuthBanner } from "./auth-banner";
 import { AuthHeader } from "./auth-header";
-import { AuthEmailForm } from "./email";
-import { AuthPasswordForm } from "./password";
-import { AuthUniqueCodeForm } from "./unique-code";
 
 const authService = new SitesAuthService();
+const csrfService = new AuthService();
 
 export const AuthRoot = observer(function AuthRoot() {
   // router params
@@ -40,7 +38,6 @@ export const AuthRoot = observer(function AuthRoot() {
   const [authStep, setAuthStep] = useState<EAuthSteps>(EAuthSteps.EMAIL);
   const [email, setEmail] = useState(emailParam ? emailParam.toString() : "");
   const [errorInfo, setErrorInfo] = useState<TAuthErrorInfo | undefined>(undefined);
-  const [isPasswordAutoset, setIsPasswordAutoset] = useState(true);
   // hooks
   const { config } = useInstance();
 
@@ -105,10 +102,9 @@ export const AuthRoot = observer(function AuthRoot() {
 
         if (currentAuthMode === EAuthModes.SIGN_IN) {
           if (isSMTPConfigured && isMagicLoginEnabled && response.status === "MAGIC_CODE") {
+            await generateEmailUniqueCode(data.email);
             setAuthStep(EAuthSteps.UNIQUE_CODE);
-            generateEmailUniqueCode(data.email);
           } else if (isEmailPasswordEnabled) {
-            setIsPasswordAutoset(false);
             setAuthStep(EAuthSteps.PASSWORD);
           } else {
             const errorhandler = authErrorHandler("5005" as EAuthenticationErrorCodes);
@@ -116,8 +112,8 @@ export const AuthRoot = observer(function AuthRoot() {
           }
         } else {
           if (isSMTPConfigured && isMagicLoginEnabled && response.status === "MAGIC_CODE") {
+            await generateEmailUniqueCode(data.email);
             setAuthStep(EAuthSteps.UNIQUE_CODE);
-            generateEmailUniqueCode(data.email);
           } else if (isEmailPasswordEnabled) {
             setAuthStep(EAuthSteps.PASSWORD);
           } else {
@@ -153,35 +149,31 @@ export const AuthRoot = observer(function AuthRoot() {
           <AuthBanner bannerData={errorInfo} handleBannerData={(value) => setErrorInfo(value)} />
         )}
         <AuthHeader authMode={authMode} />
-        {isOAuthEnabled && <OAuthOptions options={oAuthOptions} compact={authStep === EAuthSteps.PASSWORD} />}
-
-        {authStep === EAuthSteps.EMAIL && <AuthEmailForm defaultEmail={email} onSubmit={handleEmailVerification} />}
-        {authStep === EAuthSteps.UNIQUE_CODE && (
-          <AuthUniqueCodeForm
-            mode={authMode}
-            email={email}
-            nextPath={nextPath}
-            handleEmailClear={() => {
-              setEmail("");
-              setAuthStep(EAuthSteps.EMAIL);
-            }}
-            generateEmailUniqueCode={generateEmailUniqueCode}
+        {isOAuthEnabled && (
+          <MemberProviders
+            options={oAuthOptions}
+            compact={authStep === EAuthSteps.PASSWORD}
+            showDivider={isEmailPasswordEnabled || isMagicLoginEnabled}
           />
         )}
-        {authStep === EAuthSteps.PASSWORD && (
-          <AuthPasswordForm
+
+        {(isEmailPasswordEnabled || isMagicLoginEnabled) && (
+          <MemberAuthForm
+            surface="space"
             mode={authMode}
-            isPasswordAutoset={isPasswordAutoset}
-            isSMTPConfigured={isSMTPConfigured}
+            step={authStep}
             email={email}
             nextPath={nextPath}
-            handleEmailClear={() => {
+            smtp={isSMTPConfigured}
+            magic={isMagicLoginEnabled}
+            verifyEmail={handleEmailVerification}
+            requestCsrf={() => csrfService.requestCSRFToken()}
+            requestCode={generateEmailUniqueCode}
+            showCode={() => setAuthStep(EAuthSteps.UNIQUE_CODE)}
+            editEmail={() => {
               setEmail("");
+              setErrorInfo(undefined);
               setAuthStep(EAuthSteps.EMAIL);
-            }}
-            handleAuthStep={(step: EAuthSteps) => {
-              if (step === EAuthSteps.UNIQUE_CODE) generateEmailUniqueCode(email);
-              setAuthStep(step);
             }}
           />
         )}

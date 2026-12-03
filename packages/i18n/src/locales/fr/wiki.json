@@ -109,5 +109,21 @@
     "nested_pages_download_banner": {
       "title": "Les pages imbriquées nécessitent un forfait payant. Mettez à niveau pour débloquer."
     }
+  },
+  "project_wiki": {
+    "tree": "Arborescence",
+    "tags": "Étiquettes",
+    "trash": "Corbeille",
+    "recent": "Pages récentes",
+    "conflict": "La page a changé. Comparez le brouillon à la dernière version.",
+    "compare": "Comparer les modifications",
+    "continue_draft": "Poursuivre ce brouillon",
+    "discard": "Abandonner les modifications non enregistrées ?",
+    "position": "Position",
+    "compare_from": "Version antérieure",
+    "compare_to": "Version ultérieure",
+    "move_children": "Déplacez d’abord les pages enfants.",
+    "notify": "Notifier les membres du projet",
+    "visibility": "Visibilité"
   }
 }

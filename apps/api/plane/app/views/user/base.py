@@ -9,8 +9,13 @@ import logging
 import secrets
 
 # Django imports
+from django.conf import settings
+from django.db import IntegrityError, transaction
 from django.db.models import Case, Count, IntegerField, Q, When
-from django.contrib.auth import logout
+from plane.authentication.utils.login import user_logout
+from plane.authentication.laravel_member import forget_revoked_member_session
+from plane.authentication.email_change import change_email_request
+from plane.authentication.auth_mail import AuthMailUnavailable, enqueue_mail, record_account_notice
 from django.utils import timezone
 from django.utils.decorators import method_decorator
 from django.views.decorators.cache import cache_control
@@ -162,6 +167,14 @@ class UserEndpoint(BaseViewSet):
         if cache.incr(issued_key) > EMAIL_UPDATE_CODES_PER_TARGET:
             self.throttled(request, None)
 
+        if settings.PLANE_USER_AUTH_DRIVER == "laravel":
+            issued = change_email_request("issue", request, new_email)
+            if "error" in issued:
+                return Response(issued, status=status.HTTP_400_BAD_REQUEST)
+            if "code" in issued:
+                send_email_update_magic_code.delay(new_email, issued["code"])
+            return Response({"message": "Verification code sent to email"})
+
         try:
             # Generate magic code for email verification
             # Use a special key prefix to distinguish from regular magic signin
@@ -176,12 +189,17 @@ class UserEndpoint(BaseViewSet):
             cache.delete(f"{cache_key}:verify_attempts")
 
             # Send magic code to the new email
-            send_email_update_magic_code.delay(new_email, token)
+            if settings.PLANE_AUTH_MAIL_DRIVER == "laravel":
+                enqueue_mail({"kind": "email-code", "to": new_email, "code": token})
+            else:
+                send_email_update_magic_code.delay(new_email, token)
 
             return Response(
                 {"message": "Verification code sent to email"},
                 status=status.HTTP_200_OK,
             )
+        except AuthMailUnavailable:
+            raise
         except Exception as e:
             logger.error("Failed to generate verification code: %s", str(e), exc_info=True)
             return Response(
@@ -209,6 +227,17 @@ class UserEndpoint(BaseViewSet):
                 {"error": "Verification code is required"},
                 status=status.HTTP_400_BAD_REQUEST,
             )
+
+        if settings.PLANE_USER_AUTH_DRIVER == "laravel":
+            result = change_email_request("consume", request, new_email, code=code)
+            if "error" in result:
+                return Response(result, status=status.HTTP_400_BAD_REQUEST)
+            user.refresh_from_db(using="default")
+            forget_revoked_member_session(request._request)
+            if settings.PLANE_AUTH_MAIL_DRIVER == "celery":
+                send_email_update_confirmation.delay(new_email)
+                send_email_update_confirmation.delay(result["old_email"])
+            return Response(UserMeSerializer(user).data)
 
         # Verify the magic code
         try:
@@ -255,30 +284,57 @@ class UserEndpoint(BaseViewSet):
                 status=status.HTTP_400_BAD_REQUEST,
             )
         old_email = user.email
-        # Update the email - this updates the existing user record without creating a new user
-        user.email = new_email
-        # The new address was confirmed with the code mailed to it
-        user.is_email_verified = True
-        user.save()
+        try:
+            with transaction.atomic():
+                user = User.objects.select_for_update().get(pk=user.pk)
+                if user.email != old_email:
+                    return Response({"error": "Email address has changed"}, status=status.HTTP_400_BAD_REQUEST)
+                user.email = new_email
+                user.is_email_verified = True
+                user.save()
+                if settings.PLANE_AUTH_MAIL_DRIVER == "laravel":
+                    record_account_notice("email-changed", new_email)
+                    record_account_notice("email-changed", old_email)
+        except IntegrityError:
+            if User.objects.filter(email=new_email).exclude(pk=user.pk).exists():
+                return Response(
+                    {"error": "An account with this email already exists"}, status=status.HTTP_400_BAD_REQUEST
+                )
+            raise
 
         # delete the cache
         cache.delete(cache_key)
 
         # Logout the user
-        logout(request)
+        user_logout(request)
 
-        # Send confirmation email to the new email address
-        send_email_update_confirmation.delay(new_email)
-        # send the email to the old email address
-        send_email_update_confirmation.delay(old_email)
+        if settings.PLANE_AUTH_MAIL_DRIVER == "celery":
+            send_email_update_confirmation.delay(new_email)
+            send_email_update_confirmation.delay(old_email)
 
         # Return updated user data
         serialized_data = UserMeSerializer(user).data
         return Response(serialized_data, status=status.HTTP_200_OK)
 
     def deactivate(self, request):
-        # Check all workspace user is active
-        user = self.get_object()
+        with transaction.atomic():
+            user = User.objects.select_for_update().get(pk=self.get_object().pk)
+            was_active = user.is_active
+            refusal = self._deactivate_account(request, user)
+            if refusal is not None:
+                return refusal
+            if was_active and settings.PLANE_AUTH_MAIL_DRIVER == "laravel":
+                record_account_notice("deactivated", user.email, base_host(request=request, is_app=True))
+        if settings.PLANE_USER_AUTH_DRIVER == "laravel":
+            # The unusable credential and inactive flag have already revoked every member session.
+            forget_revoked_member_session(request._request)
+        else:
+            user_logout(request)
+        if settings.PLANE_AUTH_MAIL_DRIVER == "celery":
+            user_deactivation_email.delay(base_host(request=request, is_app=True), user.id)
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+    def _deactivate_account(self, request, user):
 
         # Instance admin check
         if InstanceAdmin.objects.filter(user=user).exists():
@@ -357,22 +413,24 @@ class UserEndpoint(BaseViewSet):
         }
         profile.save()
 
-        # Reset password
-        user.is_password_autoset = True
-        user.set_password(uuid.uuid4().hex)
-
-        # Deactivate the user
-        user.is_active = False
-        user.last_logout_ip = user_ip(request=request)
-        user.last_logout_time = timezone.now()
-        user.save()
-
-        # Send an email to the user
-        user_deactivation_email.delay(base_host(request=request, is_app=True), user.id)
-
-        # Logout the user
-        logout(request)
-        return Response(status=status.HTTP_204_NO_CONTENT)
+        if settings.PLANE_USER_AUTH_DRIVER == "laravel":
+            user.set_unusable_password()
+            User.objects.filter(pk=user.pk).update(
+                password=user.password,
+                is_password_autoset=True,
+                is_active=False,
+                last_logout_ip=user_ip(request=request),
+                last_logout_time=timezone.now(),
+                updated_at=timezone.now(),
+            )
+        else:
+            user.is_password_autoset = True
+            user.set_password(uuid.uuid4().hex)
+            user.is_active = False
+            user.last_logout_ip = user_ip(request=request)
+            user.last_logout_time = timezone.now()
+            user.save()
+        return None
 
 
 class UserSessionEndpoint(BaseAPIView):

@@ -1,0 +1,28 @@
+{
+  "instance_settings": {
+    "name": "Nome dell’istanza",
+    "id": "ID istanza",
+    "details": "Dettagli dell’istanza",
+    "saved": "Impostazioni salvate",
+    "authentication": "Autenticazione",
+    "images": "Immagini",
+    "menu": "Menu",
+    "back": "Torna a Plane",
+    "allow_signup": "Consenti la registrazione senza invito",
+    "last_method": "Mantieni attivo almeno un metodo di accesso.",
+    "restrict": "Solo gli amministratori dell’istanza possono creare spazi di lavoro",
+    "test_email": "Invia email di prova",
+    "sender": "Email del mittente",
+    "host": "Host",
+    "port": "Porta",
+    "model": "Modello",
+    "api_key": "Chiave API",
+    "secret": "Segreto client",
+    "client_id": "ID client",
+    "org_id": "ID organizzazione",
+    "sync": "Attiva sincronizzazione",
+    "setup": "Configura Plane",
+    "company": "Nome dell’azienda",
+    "load_error": "Impossibile caricare le impostazioni."
+  }
+}

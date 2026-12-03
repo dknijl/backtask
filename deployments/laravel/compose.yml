@@ -1,0 +1,116 @@
+name: plane-native
+
+x-application: &application
+  image: ${PLANE_NATIVE_IMAGE:-plane-native:local}
+  build:
+    context: ../..
+    dockerfile: Dockerfile.laravel
+    target: native
+  environment:
+    APP_ENV: production
+    PLANE_CONNECTIONS_PER_IP: ${PLANE_CONNECTIONS_PER_IP:-128}
+    APP_KEY: ${APP_KEY:?Set an application key}
+    APP_URL: ${APP_URL:-http://127.0.0.1:8000}
+    SECRET_KEY: ${SECRET_KEY:-}
+    DB_CONNECTION: pgsql
+    DB_HOST: ${DB_HOST:-db}
+    DB_PORT: ${DB_PORT:-5432}
+    DB_DATABASE: ${DB_DATABASE:-plane}
+    DB_USERNAME: ${DB_USERNAME:-plane}
+    DB_PASSWORD: ${DB_PASSWORD:?Set a database password}
+    PLANE_ADOPT_DATABASE: ${PLANE_ADOPT_DATABASE:-false}
+    PLANE_ASSET_DISK: ${PLANE_ASSET_DISK:-local}
+    AWS_REGION: ${AWS_REGION:-us-east-1}
+    AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-}
+    AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-}
+    AWS_S3_ENDPOINT_URL: ${AWS_S3_ENDPOINT_URL:-}
+    AWS_S3_BUCKET_NAME: ${AWS_S3_BUCKET_NAME:-}
+    EMAIL_HOST: ${EMAIL_HOST:-}
+    EMAIL_PORT: ${EMAIL_PORT:-587}
+    EMAIL_FROM: ${EMAIL_FROM:-}
+    EMAIL_USE_TLS: ${EMAIL_USE_TLS:-1}
+    EMAIL_USE_SSL: ${EMAIL_USE_SSL:-0}
+    EMAIL_HOST_USER: ${EMAIL_HOST_USER:-}
+    EMAIL_HOST_PASSWORD: ${EMAIL_HOST_PASSWORD:-}
+  volumes:
+    - assets:/var/www/plane/storage/framework/plane/assets
+  depends_on:
+    migrate:
+      condition: service_completed_successfully
+  restart: unless-stopped
+
+services:
+  db:
+    image: postgres:15.7-alpine
+    environment:
+      POSTGRES_DB: ${DB_DATABASE:-plane}
+      POSTGRES_USER: ${DB_USERNAME:-plane}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set a database password}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  migrate:
+    <<: *application
+    command: ["php", "artisan", "migrate", "--force", "--seed"]
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      disable: true
+    restart: "no"
+  web:
+    <<: *application
+    stop_signal: SIGWINCH
+  worker:
+    <<: *application
+    command: ["php", "artisan", "queue:work", "database", "--queue=auth-mail,membership-mail,digest-mail,domain", "--tries=3", "--timeout=45"]
+    stop_grace_period: 60s
+    healthcheck:
+      disable: true
+  scheduler:
+    <<: *application
+    command: ["php", "artisan", "schedule:work"]
+    healthcheck:
+      disable: true
+  collaboration:
+    <<: *application
+    command: ["php", "artisan", "plane:collaboration", "--host=0.0.0.0", "--port=3100"]
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@fsockopen('127.0.0.1', 3100) ? 0 : 1);"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+  ingress:
+    image: caddy:2.11.4-alpine
+    ports:
+      - "${PLANE_BIND_ADDRESS:-127.0.0.1}:${PLANE_PORT:-8000}:8080"
+    # Send the configuration with the service so remote Docker engines need no host bind.
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        exec caddy run --adapter caddyfile --config /dev/stdin <<'CADDY'
+        :8080 {
+          @socket path /live/collaboration /live/collaboration/
+          handle @socket {
+            reverse_proxy collaboration:3100
+          }
+          handle {
+            reverse_proxy web:8080
+          }
+        }
+        CADDY
+    depends_on:
+      web:
+        condition: service_healthy
+      collaboration:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  database:
+  assets:

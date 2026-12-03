@@ -7,12 +7,14 @@ from urllib.parse import urlencode, urljoin
 import uuid
 
 # Django imports
+from django.conf import settings
 from django.http import HttpResponseRedirect
 from django.views import View
 from django.core.validators import validate_email
 from django.core.exceptions import ValidationError
 from django.utils import timezone
-from django.contrib.auth.hashers import make_password
+from plane.authentication.credentials import new_password_verifier
+from plane.authentication.laravel_member import check_member_password
 from django.contrib.auth import logout
 from django.db import transaction
 
@@ -128,7 +130,6 @@ class InstanceAdminSignUpEndpoint(View):
         first_name = request.POST.get("first_name", False)
         last_name = request.POST.get("last_name", "")
         company_name = request.POST.get("company_name", "")
-        is_telemetry_enabled = request.POST.get("is_telemetry_enabled", True)
 
         # return error if the email and password is not present
         if not email or not password or not first_name:
@@ -140,7 +141,6 @@ class InstanceAdminSignUpEndpoint(View):
                     "first_name": first_name,
                     "last_name": last_name,
                     "company_name": company_name,
-                    "is_telemetry_enabled": is_telemetry_enabled,
                 },
             )
             url = urljoin(
@@ -165,7 +165,6 @@ class InstanceAdminSignUpEndpoint(View):
                     "first_name": first_name,
                     "last_name": last_name,
                     "company_name": company_name,
-                    "is_telemetry_enabled": is_telemetry_enabled,
                 },
             )
             url = urljoin(
@@ -185,7 +184,6 @@ class InstanceAdminSignUpEndpoint(View):
                     "first_name": first_name,
                     "last_name": last_name,
                     "company_name": company_name,
-                    "is_telemetry_enabled": is_telemetry_enabled,
                 },
             )
             url = urljoin(
@@ -203,7 +201,6 @@ class InstanceAdminSignUpEndpoint(View):
                         "first_name": first_name,
                         "last_name": last_name,
                         "company_name": company_name,
-                        "is_telemetry_enabled": is_telemetry_enabled,
                     },
                 )
                 url = urljoin(
@@ -211,6 +208,8 @@ class InstanceAdminSignUpEndpoint(View):
                     "?" + urlencode(exc.get_error_dict()),
                 )
                 return HttpResponseRedirect(url)
+
+            password_verifier = new_password_verifier(password)
 
             # Atomic check-and-create to eliminate the TOCTOU race
             # (GHSA-p548-28jp-wr4p).  Lock the Instance singleton row so that
@@ -239,7 +238,7 @@ class InstanceAdminSignUpEndpoint(View):
                     last_name=last_name,
                     email=email,
                     username=uuid.uuid4().hex,
-                    password=make_password(password),
+                    password=password_verifier,
                     is_password_autoset=False,
                 )
                 _ = Profile.objects.create(user=user, company_name=company_name)
@@ -248,7 +247,7 @@ class InstanceAdminSignUpEndpoint(View):
                 user.last_active = timezone.now()
                 user.last_login_time = timezone.now()
                 user.last_login_ip = get_client_ip(request=request)
-                user.last_login_uagent = request.META.get("HTTP_USER_AGENT")
+                user.last_login_uagent = request.META.get("HTTP_USER_AGENT", "")
                 user.token_updated_at = timezone.now()
                 user.save()
 
@@ -257,11 +256,12 @@ class InstanceAdminSignUpEndpoint(View):
                 # Make the setup flag True
                 instance.is_setup_done = True
                 instance.instance_name = company_name
-                instance.is_telemetry_enabled = is_telemetry_enabled
                 instance.save()
 
             # get tokens for user (outside the transaction — session writes must
             # not be held under the DB lock)
+            if settings.PLANE_ADMIN_AUTH_DRIVER == "laravel":
+                return HttpResponseRedirect(base_host(request=request, is_admin=True))
             user_login(request=request, user=user, is_admin=True)
             url = urljoin(base_host(request=request, is_admin=True), "general/")
             return HttpResponseRedirect(url)
@@ -367,7 +367,7 @@ class InstanceAdminSignInEndpoint(View):
             return HttpResponseRedirect(url)
 
         # Check password of the user
-        if not user.check_password(password):
+        if not check_member_password(user, password):
             exc = AuthenticationException(
                 error_code=AUTHENTICATION_ERROR_CODES["ADMIN_AUTHENTICATION_FAILED"],
                 error_message="ADMIN_AUTHENTICATION_FAILED",

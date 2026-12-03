@@ -63,6 +63,30 @@
     }
   },
   "formatting_toolbar": {
-    "label": "書式"
+    "label": "書式",
+    "paragraph": "段落",
+    "heading": "見出し",
+    "bold": "太字",
+    "italic": "斜体",
+    "underline": "下線",
+    "strike": "取り消し線",
+    "code": "インラインコード",
+    "bulletList": "箇条書き",
+    "orderedList": "番号付きリスト",
+    "taskList": "チェックリスト",
+    "blockquote": "引用",
+    "codeBlock": "コードブロック",
+    "horizontalRule": "区切り線",
+    "table": "表",
+    "image": "画像",
+    "link": "リンク",
+    "portrait": "縦向き",
+    "landscape": "横向き",
+    "pageSize": "用紙サイズ",
+    "orientation": "用紙の向き",
+    "calloutComponent": "囲み枠",
+    "emoji": "絵文字",
+    "full_width": "幅いっぱいに表示",
+    "sticky_toolbar": "ツールバーを固定"
   }
 }

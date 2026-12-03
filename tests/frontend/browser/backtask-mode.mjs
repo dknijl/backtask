@@ -1,0 +1,145 @@
+import assert from "node:assert/strict";
+import {transferJourney} from "./backtask-transfer.mjs";
+import {chartJourney} from "./backtask-chart.mjs";
+import {checkBacktaskBatches} from "./backtask-batches.mjs";
+import {checkBacktaskOperations} from "./backtask-operations.mjs";
+import {checkBacktaskFilesTeams} from "./backtask-files-teams.mjs";
+import test from "node:test";
+import {mkdir} from "node:fs/promises";
+import {join} from "node:path";
+import {launchBrowser} from "./engines.mjs";
+import {checkIssueAccessibility} from "./backtask-accessibility.mjs";
+
+test("workspace switch, project navigation, Japanese compound search and independent board and Gantt routes",async t=>{
+  const engine=process.env.PLANE_TEST_ENGINE||"chromium";
+  const browser=await launchBrowser();
+  t.after(()=>browser.close());
+  const context=await browser.newContext({locale:"ja-JP",timezoneId:"Asia/Tokyo",viewport:{width:1440,height:950}});
+  const page=await context.newPage(),origin=process.env.PLANE_TEST_FRESH_URL, errors=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const request=context.request;
+  async function write(path,data,{form=false,admin=false,method="POST"}={}){
+    const csrf=(await (await request.get(origin+(admin?"/api/instances/admins/csrf/":"/auth/get-csrf-token/"))).json()).csrf_token;
+    const result=await request.fetch(origin+path,{method,maxRedirects:0,...(form?{form:{...data,csrfmiddlewaretoken:csrf}}:{data}),headers:{Origin:origin,"X-CSRFToken":csrf}});
+    assert.ok(result.ok()||(form&&result.status()===302),path+" "+result.status());
+    return result;
+  }
+  const account={email:"studio@example.test",password:"Local-Studio-46-Password!"};
+  await write("/api/instances/admins/sign-up/",{...account,first_name:"和子"},{admin:true,form:true});
+  await write("/auth/sign-in/",account,{form:true});
+  await write("/api/workspaces/",{slug:"sample-team",name:"制作チーム"});
+  const base="/api/workspaces/sample-team/projects/";
+  const project=await (await write(base,{name:"プロダクト開発",identifier:"DESIGN",page_view:true})).json();
+  const projectApi=base+project.id+"/",projectUrl="/sample-team/projects/"+project.id+"/";
+  const states=await (await request.get(origin+projectApi+"states/")).json();
+  const items=[];
+  for(const [name,priority,group,date] of [
+    ["検索結果のデザインを確認する","high","started","2026-12-15"],["スマートフォンのメニューを更新","medium","unstarted","2026-12-24"],
+    ["公開前のデザインをレビュー","low","completed","2026-11-20"],["チームにテスト環境を共有","high","backlog","2026-12-18"]
+  ]) items.push(await(await write(projectApi+"issues/",{name,priority,state_id:states.find(s=>s.group===group).id,start_date:"2026-11-01",target_date:date})).json());
+  await write(projectApi+"issues/"+items[1].id+"/",{parent_id:items[0].id},{method:"PATCH"});
+  const preferences=async()=> (await(await request.get(origin+projectApi+"user-properties/")).json()).display_filters;
+  const before=await preferences();
+  const settings=origin+"/sample-team/settings/";
+  await page.goto(origin+"/sample-team/");
+  await page.locator(".team-dashboard").waitFor();
+  await page.goto(origin+projectUrl);
+  await page.getByRole("heading",{name:"プロダクト開発"}).waitFor();
+  await page.locator(".backtask-nav").getByRole("link",{name:"課題",exact:true}).waitFor();
+  await page.waitForLoadState("networkidle");
+  await page.goto(settings);
+  const mode=page.getByRole("switch",{name:"Backlog互換モード"});
+  assert.equal(await mode.getAttribute("aria-checked"),"true");
+  await page.locator(".plane-shell.backtask").waitFor();
+  const modeUrl=origin+"/api/workspaces/sample-team/backtask-mode/";
+  const savedMode=async()=> (await (await request.get(modeUrl)).json()).enabled;
+  assert.equal(await savedMode(),true);
+  await mode.click();
+  await page.locator(".plane-shell:not(.backtask)").waitFor();
+  await page.reload();
+  assert.equal(await mode.getAttribute("aria-checked"),"false");
+  assert.equal(await savedMode(),false);
+  await page.goto(origin+projectUrl);
+  assert.equal(new URL(page.url()).pathname.replace(/\/$/u,""),projectUrl+"issues");
+  await page.waitForLoadState("networkidle");
+  assert.equal(await page.locator(".backtask-nav").count(),0);
+  await page.goto(settings);
+  await mode.click();
+  await page.waitForFunction(()=>document.querySelector('.plane-shell.backtask'));
+  await page.reload();
+  assert.equal(await mode.getAttribute("aria-checked"),"true");
+  assert.equal(await savedMode(),true);
+  await page.goto(origin+projectUrl);
+  await page.getByRole("heading",{name:"プロダクト開発"}).waitFor();
+  const nav=page.locator(".backtask-nav");
+  await nav.getByRole("link",{name:"課題",exact:true}).click();
+  const list=page.getByRole("search");
+  await list.getByRole("searchbox").fill("でざいん");
+  await list.locator(".bt-advanced summary").click();
+  await list.locator("[name=due_from]").fill("2026-12-01");
+  await list.getByRole("button",{name:"検索",exact:true}).click();
+  const item=page.getByRole("link",{name:"DESIGN-1 · "+items[0].name,exact:true});
+  await item.waitFor();assert.equal(await page.locator("tbody .issue-row-title").count(),1);
+  const filtered=page.url();
+  await item.click();await page.getByRole("heading",{name:items[0].name}).waitFor();
+  await page.locator(".issue-back").click();await page.waitForURL(filtered);
+  await nav.getByRole("link",{name:"ボード",exact:true}).click();
+  const card=page.locator(".issue-board-card").filter({hasText:items[0].name});
+  const target=states.find(s=>s.group==="completed");
+  const updated=page.waitForResponse(r=>r.request().method()==="PATCH"&&r.url().includes(items[0].id));
+  await card.locator("select").selectOption(target.id);assert.ok((await updated).ok());
+  const original=states.find(s=>s.id===items[0].state_id);
+  const inLane=(state)=>page.locator(".issue-lane").filter({has:page.locator("header").filter({hasText:state.name})});
+  await inLane(target).getByRole("link",{name:items[0].name}).waitFor();
+  const movedBack=page.waitForResponse(r=>r.request().method()==="PATCH"&&r.url().includes(items[0].id));
+  await card.dragTo(inLane(original).locator("header")); assert.ok((await movedBack).ok());
+  await inLane(original).getByRole("link",{name:items[0].name}).waitFor();
+  const failedPath="**/backtask-chart/"+items[0].id+"/";
+  await page.route(failedPath,route=>route.fulfill({status:409,contentType:"application/json",body:"{}"}));
+  await card.locator("select").selectOption(target.id);
+  await page.getByRole("alert").first().waitFor(); assert.equal(await card.locator("select").inputValue(),original.id);
+  await page.unroute(failedPath);
+  const collapse=inLane(original).locator("header button");
+  await collapse.click();await page.reload();await collapse.waitFor();assert.equal(await collapse.getAttribute("aria-expanded"),"false");
+  await collapse.click();await card.waitFor();
+  await nav.getByRole("link",{name:"ガントチャート",exact:true}).click();
+  await page.locator(".issue-timeline-row").filter({hasText:items[0].name}).waitFor();
+  const children=page.getByRole("button",{name:"子課題 · "+items[0].name});
+  await children.click();await page.locator(".issue-timeline-row").filter({hasText:items[1].name}).waitFor({state:"detached"});
+  await children.click();await page.locator(".issue-timeline-row").filter({hasText:items[1].name}).waitFor();
+  assert.deepEqual(await preferences(),before);
+  for(const width of [1440,1024,768,390]){
+    await page.setViewportSize({width,height:width===390?844:950});
+    await page.goto(origin+projectUrl+"issues/");
+    await page.locator("tbody .issue-row-title a").first().waitFor();
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),String(width));
+    if(process.env.PLANE_TEST_SCREENSHOT_DIR){
+      await mkdir(process.env.PLANE_TEST_SCREENSHOT_DIR,{recursive:true});
+      await page.screenshot({path:join(process.env.PLANE_TEST_SCREENSHOT_DIR,"backtask-"+engine+"-"+width+".png")});
+    }
+  }
+  await checkIssueAccessibility(page,engine,origin+projectUrl);
+  await chartJourney(page,{origin,projectUrl,projectApi,issue:items[0],request,write});
+  await checkBacktaskBatches(page,origin,projectUrl,projectApi);
+  await checkBacktaskFilesTeams(page,origin,"sample-team",project.id);
+  await page.setViewportSize({width:1440,height:950});await transferJourney(page,{origin,projectUrl,projectApi,base,write,issue:items[1]});
+  await checkBacktaskOperations(page,origin,"sample-team",project.id);
+  if(process.env.PLANE_TEST_COMPAT_GALLERY) {
+    const user=(await(await request.get(origin+"/api/users/session/")).json()).user;
+    const {captureBacktask}=await import("../../rewrite/backtask_gallery.mjs");
+    await captureBacktask({context,origin,projectUrl,projectApi,project,actor:user.id,write,issue:items[0],output:process.env.PLANE_TEST_COMPAT_GALLERY});
+  }
+  await write(projectApi+"archive/",{});
+  await page.goto(origin+"/sample-team/browse/DESIGN-1/");
+  await page.getByRole("heading",{name:"DESIGN-1 · "+items[0].name}).waitFor();
+  await page.getByRole("button",{name:"プロジェクトを復元",exact:true}).click();
+  await page.getByRole("button",{name:"復元する",exact:true}).click();
+  await page.getByRole("heading",{name:"プロダクト開発"}).waitFor();
+  await page.waitForLoadState("networkidle");
+  await page.goto(settings);await mode.click();
+  await page.waitForFunction(()=>document.querySelector('.plane-shell:not(.backtask)'));
+  await page.goto(origin+projectUrl);assert.equal(new URL(page.url()).pathname.replace(/\/$/u,""),projectUrl+"issues");
+  assert.equal((await request.get(origin+projectUrl+"board/")).status(),404);
+  assert.equal((await(await request.get(origin+projectApi+"issues/"+items[0].id+"/")).json()).state_id,original.id);
+  assert.deepEqual(errors,[]);
+});

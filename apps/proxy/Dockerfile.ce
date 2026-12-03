@@ -43,3 +43,5 @@ RUN echo "apk-security-patch ${APK_SECURITY_PATCH}" && apk update && apk upgrade
 COPY --from=caddy-builder /usr/bin/caddy /usr/bin/caddy
 
 COPY Caddyfile.ce /etc/caddy/Caddyfile
+COPY start-source-proxy.sh /etc/caddy/start-source-proxy.sh
+COPY admin-auth.caddy /etc/caddy/admin-auth.caddy

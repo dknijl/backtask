@@ -1,0 +1,28 @@
+{
+  "instance_settings": {
+    "name": "Nombre de la instancia",
+    "id": "ID de la instancia",
+    "details": "Detalles de la instancia",
+    "saved": "Configuración guardada",
+    "authentication": "Autenticación",
+    "images": "Imágenes",
+    "menu": "Menú",
+    "back": "Volver a Plane",
+    "allow_signup": "Permitir el registro sin invitación",
+    "last_method": "Mantenga activo al menos un método de inicio de sesión.",
+    "restrict": "Solo los administradores de la instancia pueden crear espacios de trabajo",
+    "test_email": "Enviar correo de prueba",
+    "sender": "Correo del remitente",
+    "host": "Servidor",
+    "port": "Puerto",
+    "model": "Modelo",
+    "api_key": "Clave de API",
+    "secret": "Secreto del cliente",
+    "client_id": "ID del cliente",
+    "org_id": "ID de la organización",
+    "sync": "Activar la sincronización",
+    "setup": "Configurar Plane",
+    "company": "Nombre de la empresa",
+    "load_error": "No se pudo cargar la configuración."
+  }
+}

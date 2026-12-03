@@ -20,6 +20,7 @@ dist/
 out/
 build/
 .react-router/
+.svelte-kit/
 
 # Misc
 .DS_Store
@@ -37,6 +38,11 @@ pnpm-debug.log*
 # Local env files
 .env
 .env.local
+plane.env
+native.env
+/plane-native/
+/plane-native-install/
+/plane-native-swarm/
 .env.development.local
 .env.test.local
 .env.production.local
@@ -110,6 +116,10 @@ build/
 .react-router/
 temp/
 scripts/
+!/scripts/
+/scripts/*
+!/scripts/document-codec.mjs
+!/scripts/document-projection.mjs
 !packages/i18n/scripts/
 
 # i18n auto-generated types (regenerated on every build)
@@ -117,3 +127,23 @@ packages/i18n/src/types/keys.generated.ts
 
 # Local security notes (not for version control)
 /security/
+
+# Root Laravel and Vite
+/vendor/
+/.phpunit.cache/
+/public/hot
+/bootstrap/cache/*.php
+/storage/framework/views/*
+!/storage/framework/views/.gitignore
+/storage/framework/cache/
+/storage/framework/sessions/
+!/package-lock.json
+/.pnpm-store/
+/storage/app/
+/storage/framework/testing/
+/storage/framework/plane/
+/bin/plane-document-codec
+/storage/framework/plane-serve.lock
+!/storage/logs/
+/storage/logs/*
+!/storage/logs/.gitignore

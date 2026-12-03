@@ -5,6 +5,7 @@
  */
 
 import { defineConfig } from "vitest/config";
+import { svelte } from "@sveltejs/vite-plugin-svelte";
 
 export default defineConfig({
   test: {
@@ -26,6 +27,8 @@ export default defineConfig({
         // Component tests that need a DOM but not a real browser, so `pnpm test` stays runnable
         // without browsers.
         extends: true,
+        plugins: [svelte({ configFile: false })],
+        resolve: { conditions: ["browser"] },
         test: {
           name: "dom",
           include: ["src/**/*.test.tsx"],

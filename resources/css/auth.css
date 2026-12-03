@@ -1,0 +1,226 @@
+@import "./plane-reference.css";
+.auth-frame.plane-original {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-height: 100dvh;
+  background: var(--bg-surface-1);
+  color: var(--txt-primary);
+  padding: 24px 32px 40px;
+}
+.auth-frame .auth-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 24px;
+  font-size: 14px;
+  color: var(--txt-tertiary);
+}
+.auth-header a {
+  color: var(--txt-accent-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+.auth-header img {
+  display: block;
+}
+.auth-frame .auth-middle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  width: 100%;
+  margin-top: 40px;
+  padding: 24px 0;
+}
+.auth-frame .auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  max-width: 360px;
+}
+.auth-frame .auth-form :is(h1, h2) {
+  margin: 0;
+  color: var(--txt-primary);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+}
+.auth-frame .auth-form h1 span {
+  display: block;
+  color: var(--txt-placeholder);
+}
+.auth-frame form {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+}
+.auth-frame label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.auth-frame input,
+.auth-frame select {
+  width: 100%;
+  height: 44px;
+  border: 1px solid var(--border-strong, #c5c6ca);
+  border-radius: 6px;
+  padding: 8px 12px;
+  background: var(--bg-surface-1, #fff);
+  color: inherit;
+}
+.auth-frame input:focus {
+  outline: 2px solid var(--border-accent-strong, #4c73df);
+  outline-offset: 0;
+}
+.auth-frame button {
+  padding: 8px 12px;
+  min-height: 36px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: var(--bg-accent-primary, #3e63dd);
+  color: var(--txt-on-color, #fff);
+  font-size: 14px;
+  cursor: pointer;
+}
+.auth-frame button:disabled {
+  background: var(--bg-accent-primary);
+  color: white;
+  opacity: 1;
+  cursor: default;
+}
+.auth-frame .toggle {
+  padding: 0;
+  background: transparent;
+  color: var(--txt-accent-primary, #3e63dd);
+  min-height: 0;
+  justify-self: start;
+}
+.auth-frame .auth-terms,
+.auth-frame footer {
+  text-align: center;
+  color: var(--txt-tertiary);
+  font-size: 12px;
+  line-height: 18px;
+  margin: 0;
+}
+.auth-frame .auth-terms a {
+  text-decoration: underline;
+  font-weight: 500;
+  color: var(--txt-secondary);
+}
+.auth-frame footer {
+  display: grid;
+  gap: 24px;
+  justify-items: center;
+}
+.auth-brands {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+}
+.auth-brands img {
+  width: 64px;
+  height: 28px;
+}
+.auth-brands img:first-child,
+.auth-brands img:last-child {
+  width: 96px;
+}
+.auth-brands img:first-child {
+  filter: invert(40%) sepia(66%) saturate(660%) hue-rotate(174deg);
+}
+[data-theme*="dark"] :is(.auth-header img, .auth-brands img:not(:first-child), .powered img) {
+  filter: invert(1);
+}
+.auth-frame .powered,
+.space-surface .powered {
+  position: fixed;
+  right: 20px;
+  bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  background: var(--bg-layer-3, #fafafa);
+  border: 1px solid var(--border-subtle, #ddd);
+  border-radius: 4px;
+  box-shadow: 0 1px 4px #0001;
+  font: 11px/16px system-ui;
+  color: inherit;
+  text-decoration: none;
+}
+@media (max-width: 520px) {
+  .auth-frame {
+    padding: 20px 18px 24px;
+  }
+  .auth-brands {
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .auth-brands img {
+    width: 44px;
+  }
+  .auth-brands img:first-child,
+  .auth-brands img:last-child {
+    width: 70px;
+  }
+  .auth-header div {
+    max-width: 55%;
+    text-align: right;
+  }
+}
+
+.auth-frame:not(.space-auth) .auth-middle {
+  margin-top: 26px;
+}
+.auth-frame.space-auth .auth-middle {
+  margin-top: -28px;
+}
+
+.auth-frame.bare-recovery {
+  padding: 40px 24px;
+  display: grid;
+  place-items: center;
+}
+.auth-frame.bare-recovery .auth-middle {
+  margin: 0;
+  padding: 0;
+}
+.auth-frame.recovery .auth-form h1 {
+  font-size: 20px;
+  line-height: 1.2;
+}
+.auth-frame.recovery header p {
+  margin-top: 4px;
+  color: var(--txt-secondary);
+  font-size: 14px;
+  line-height: 1.54;
+}
+.auth-frame.recovery .auth-form > a {
+  color: var(--txt-accent-primary);
+  font-size: 14px;
+}
+
+.auth-frame .member-providers{margin:0}
+.auth-frame .member-providers button{display:flex;width:100%;align-items:center;justify-content:center;gap:.5rem;padding:.625rem .75rem;color:var(--txt-primary);background:transparent;border:1px solid var(--border-strong);border-radius:.375rem}
+.auth-frame .member-providers img{width:18px;height:18px}
+.auth-frame .member-providers .flex-col{display:flex;flex-direction:column;gap:.75rem}
+.auth-frame .member-providers .flex-wrap{display:flex;flex-wrap:wrap;gap:.75rem}.auth-frame .member-providers .flex-wrap button{flex:1}
+
+.auth-frame.plane-original .auth-failure{display:flex;align-items:center;gap:.6rem;min-height:44px;padding:8px 14px;border:1px solid #bed7ff;border-radius:8px;color:#1751c7;background:#f0f6ff;font-size:13px;box-sizing:border-box}
+.auth-frame.plane-original .auth-failure button{margin-left:auto;display:grid;place-items:center;min-height:24px;width:24px;padding:0;background:none;color:var(--txt-primary);border:0}
+.auth-frame.plane-original .auth-form:has(.auth-failure) h1{font-size:20px;line-height:28px;letter-spacing:-.02em}
+.auth-frame.plane-original .member-providers button{height:44px;min-height:0;box-sizing:border-box}
+.auth-frame.plane-original .member-providers .flex-wrap button{height:40px}
+.auth-frame.plane-original .member-providers .mt-4{margin-top:12px;font-size:12px}
+.auth-frame.plane-original .auth-form form input:not([type=hidden]){border-radius:6px;font-size:14px}
+.auth-frame.plane-original .auth-form form button[type=submit]{height:42px;border:0;border-radius:6px;background:var(--bg-accent-primary,#06648f);color:var(--txt-on-color,white);font-size:14px;font-weight:500}
+.auth-frame.plane-original .auth-form form button.toggle{border:0;min-height:0;padding:0;line-height:18px;font-size:13px;background:transparent;color:var(--txt-accent-primary,#006284)}

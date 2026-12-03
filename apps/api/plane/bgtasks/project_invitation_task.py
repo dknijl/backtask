@@ -4,6 +4,7 @@
 
 # Python imports
 import logging
+from urllib.parse import urlencode
 
 # Third party imports
 from celery import shared_task
@@ -25,9 +26,14 @@ def project_invitation(email, project_id, token, current_site, invitor):
     try:
         user = User.objects.get(email=invitor)
         project = Project.objects.get(pk=project_id)
-        project_member_invite = ProjectMemberInvite.objects.get(token=token, email=email)
+        project_member_invite = ProjectMemberInvite.objects.get(
+            project_id=project_id, token=token, email=email, responded_at__isnull=True
+        )
 
-        relativelink = f"/project-invitations/?invitation_id={project_member_invite.id}&email={email}&slug={project.workspace.slug}&project_id={str(project_id)}"  # noqa: E501
+        query = urlencode(
+            {"invitation_id": project_member_invite.id, "slug": project.workspace.slug, "project_id": project.id}
+        )
+        relativelink = f"/project-invitations/?{query}#{urlencode({'token': token})}"
         abs_url = current_site + relativelink
 
         subject = f"{user.first_name or user.display_name or user.email} invited you to join {project.name} on Plane"
@@ -44,7 +50,7 @@ def project_invitation(email, project_id, token, current_site, invitor):
 
         text_content = generate_plain_text_from_html(html_content)
 
-        project_member_invite.message = text_content
+        project_member_invite.message = subject
         project_member_invite.save()
 
         # Configure email connection from the database

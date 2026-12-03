@@ -63,6 +63,30 @@
     }
   },
   "formatting_toolbar": {
-    "label": "Formatowanie"
+    "label": "Formatowanie",
+    "paragraph": "Akapit",
+    "heading": "Nagłówek",
+    "bold": "Pogrubienie",
+    "italic": "Kursywa",
+    "underline": "Podkreślenie",
+    "strike": "Przekreślenie",
+    "code": "Kod w tekście",
+    "bulletList": "Lista punktowana",
+    "orderedList": "Lista numerowana",
+    "taskList": "Lista zadań",
+    "blockquote": "Cytat",
+    "codeBlock": "Blok kodu",
+    "horizontalRule": "Separator",
+    "table": "Tabela",
+    "image": "Obraz",
+    "link": "Łącze",
+    "portrait": "Pionowa",
+    "landscape": "Pozioma",
+    "pageSize": "Rozmiar papieru",
+    "orientation": "Orientacja",
+    "calloutComponent": "Wyróżnienie",
+    "emoji": "Emoji",
+    "full_width": "Pełna szerokość",
+    "sticky_toolbar": "Przypnij pasek narzędzi"
   }
 }

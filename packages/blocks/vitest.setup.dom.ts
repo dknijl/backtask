@@ -8,7 +8,8 @@
 /* oxlint-disable no-extend-native */
 
 import { cleanup } from "@testing-library/react";
-import { afterEach, beforeEach } from "vitest";
+import { setLanguage } from "@plane/i18n";
+import { afterEach, beforeAll, beforeEach } from "vitest";
 
 /**
  * jsdom implements neither observer API. Base UI's floating positioning needs a `ResizeObserver`
@@ -113,6 +114,9 @@ function stubElementMethod(name: string, value: () => unknown) {
   if (typeof proto[name] === "function") return;
   proto[name] = value;
 }
+
+// Existing component fixtures assert the English copy.
+beforeAll(() => setLanguage("en"));
 
 beforeEach(() => {
   globalThis.ResizeObserver ??= TestResizeObserver;
