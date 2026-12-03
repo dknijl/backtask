@@ -1,16 +1,8 @@
 ---
 name: translate
-description: Translate or update keys in resources/js/i18n/locales. Use whenever adding, changing, or reviewing strings across any target locale — enforces do-not-translate terminology, CLDR plural forms, placeholder/tag preservation, per-locale punctuation/register, and the AI-translation review workflow. Required reading before touching any *.json under src/locales.
+description: Translate or update keys in resources/js/i18n/locales. Use whenever adding, changing, or reviewing strings across any target locale — enforces do-not-translate terminology, CLDR plural forms, placeholder/tag preservation, per-locale punctuation/register, and the AI-translation review workflow. Required reading before touching any *.json under resources/js/i18n/locales.
 user_invocable: true
 ---
-
-<!--
-  `user_invocable: true` is advisory and follows the same convention as the existing
-  `pr-description.md` and `release-notes.md` skills in this repo. No harness behavior
-  in this codebase keys off the field today; it documents intent for the Claude Code
-  skill registry. The skill is invoked via the slash command (`/translate`) registered
-  in `.claude/commands/translate.md`, or by name when an agent infers relevance.
--->
 
 # Translate (Plane i18n)
 
@@ -20,7 +12,7 @@ The locale list grows over time. This skill is intentionally generic: rules appl
 
 Sources distilled from: Microsoft Localization Style Guides, Mozilla L10n, Unicode CLDR plural rules, W3C i18n, Google developer style guide, Apple HIG, GitHub Primer, MQM error typology, Lokalise/Crowdin/Phrase best-practice docs, and Microsoft's AI/LLM-for-translation guidance.
 
-**Source of truth**: `resources/js/i18n/locales/en/<namespace>.json`. Every other locale mirrors English key-for-key. The `sync-check.ts` script catches missing / stale / collision keys; it does **not** catch value-quality mistakes. That is what this skill is for.
+**Source of truth**: `resources/js/i18n/locales/en/<namespace>.json`. Every other locale mirrors English key-for-key. Run `npm run check:i18n` to detect missing, extra or conflicting keys. Review the translated values for accuracy.
 
 ## When to Use
 
