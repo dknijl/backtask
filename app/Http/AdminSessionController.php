@@ -10,7 +10,6 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Session\Store;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Session;
 
 final class AdminSessionController
 {
@@ -83,27 +82,6 @@ final class AdminSessionController
         return redirect()->away(config('plane.admin_url'));
     }
 
-    public function introspect(Request $request): JsonResponse
-    {
-        $cookie = $request->cookie(config('session.cookie'));
-        $session = new Store(config('session.cookie'), Session::driver()->getHandler(), serialization: 'json');
-        if (!is_string($cookie) || !$session->isValidId($cookie)) {
-            return $this->bridgeResponse([], 401);
-        }
-
-        $session->setId($cookie);
-        $session->start();
-        $user = $this->authenticatedAdmin($session);
-        if (!$user) {
-            return $this->bridgeResponse([], 401);
-        }
-
-        return $this->bridgeResponse([
-            'user_id' => $user->getKey(), 'audience' => 'instance-admin',
-            'expires_at' => $session->get('admin_expires_at'),
-        ], 200);
-    }
-
     public function authenticatedAdmin(Store $session): ?PlaneUser
     {
         $guard = Auth::guard('admin');
@@ -121,11 +99,6 @@ final class AdminSessionController
         return $user->mayAdminister(PlaneUser::currentInstance()) ? $user : null;
     }
 
-    private function bridgeResponse(array $data, int $status): JsonResponse
-    {
-        return response()->json($data, $status, ['Cache-Control' => 'no-store']);
-    }
-
     private function error(string $message, ?string $email = null): RedirectResponse
     {
         $query = ['error_code' => self::ERRORS[$message], 'error_message' => $message];
@@ -135,5 +108,4 @@ final class AdminSessionController
 
         return redirect()->away(config('plane.admin_url').'?'.http_build_query($query));
     }
-
 }

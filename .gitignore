@@ -1,132 +1,42 @@
-node_modules
-.next
-.yarn
-
-### NextJS ###
-# Dependencies
-/node_modules
-/.pnp
-.pnp.js
-
-# Testing
-/coverage
-
-# Next.js
-/.next/
-/out/
-
-# Production
+# Dependencies, generated assets and local tools
+node_modules/
 dist/
-out/
 build/
-.react-router/
-.svelte-kit/
-
-# Misc
+coverage/
+.venv/
+__pycache__/
+*.pyc
+*.tsbuildinfo
+*.log
 .DS_Store
+.idea/
+.vscode/
+tmp/
+temp/
+.temp/
+.secrets
 *.pem
-.history
-tsconfig.tsbuildinfo
-
-# Debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-.pnpm-debug.log*
-
-# Local env files
+*.rdb
+*.rdb.gz
 .env
-.env.local
+.env.*
+!.env.example
 plane.env
 native.env
 /plane-native/
 /plane-native-install/
 /plane-native-swarm/
-.env.development.local
-.env.test.local
-.env.production.local
-
-# Vercel
-.vercel
-
-# Turborepo
-.turbo
-
-## Django ##
-venv
-.venv
-*.pyc
-staticfiles
-mediafiles
-.env
-.DS_Store
-logs/
-htmlcov/
-.coverage
-
-node_modules/
-assets/dist/
-npm-debug.log
-yarn-error.log
-pnpm-debug.log
-
-# Editor directories and files
-.idea
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-package-lock.json
-.vscode
-
-# Sentry
+/security/
+.history/
 .sentryclirc
-
-# lock files
-package-lock.json
-
-
-
-.secrets
-tmp/
-
-## packages
-dist
-.temp/
-deploy/selfhost/plane-app/
-
-## Storybook
-*storybook.log
-output.css
-
-dev-editor
-# Redis
-*.rdb
-*.rdb.gz
-
-storybook-static
-
 CLAUDE.md
 
-build/
+# Caches from older checkouts
+.turbo/
+.ruff_cache/
+.next/
 .react-router/
-
-build/
-.react-router/
-temp/
-scripts/
-!/scripts/
-/scripts/*
-!/scripts/document-codec.mjs
-!/scripts/document-projection.mjs
-!packages/i18n/scripts/
-
-# i18n auto-generated types (regenerated on every build)
-packages/i18n/src/types/keys.generated.ts
-
-# Local security notes (not for version control)
-/security/
+.svelte-kit/
 
 # Root Laravel and Vite
 /vendor/
@@ -137,7 +47,6 @@ packages/i18n/src/types/keys.generated.ts
 !/storage/framework/views/.gitignore
 /storage/framework/cache/
 /storage/framework/sessions/
-!/package-lock.json
 /.pnpm-store/
 /storage/app/
 /storage/framework/testing/

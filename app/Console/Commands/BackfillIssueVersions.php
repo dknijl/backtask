@@ -17,7 +17,7 @@ final class BackfillIssueVersions extends Command
     {
         $kind = $this->argument('kind');
         $batch = filter_var($this->option('batch'), FILTER_VALIDATE_INT, ['options' => ['min_range'=>1, 'max_range'=>5000]]);
-        if (config('plane.runtime') !== 'native' || !$batch || !in_array($kind, ['all','snapshots','descriptions'], true)) {
+        if (!$batch || !in_array($kind, ['all','snapshots','descriptions'], true)) {
             $this->error('Use the native runtime, a documented version kind, and a batch size from 1 to 5000.');
             return self::INVALID;
         }

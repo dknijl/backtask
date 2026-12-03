@@ -8,7 +8,7 @@ export PLANE_INSTALL_DIR=$installation
 action=${1:-help}
 die() { echo "$*" >&2; exit 1; }
 if [[ $action == help || $action == --help ]]; then
-    echo "swarm.sh native prepare|install|start|stop|status"
+    echo "swarm.sh prepare|install|start|stop|status"
     echo "Use a Swarm manager. PLANE_INSTALL_DIR identifies this installation. Port publishing uses Swarm host mode."
     exit 0
 fi

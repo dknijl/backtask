@@ -13,10 +13,6 @@ final class PruneHistory extends Command
 
     public function handle(): int
     {
-        if (config('plane.runtime') !== 'native') {
-            $this->error('This command requires the native Plane runtime.');
-            return self::FAILURE;
-        }
         $kind = $this->argument('kind');
         if ($kind === 'exports') {
             \App\Exports\ExportFiles::prune();

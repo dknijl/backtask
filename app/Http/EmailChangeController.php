@@ -7,21 +7,14 @@ use App\Auth\PlaneUser;
 use App\Mail\AuthMailQueue;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 final class EmailChangeController
 {
-    public function issue(Request $request, MemberSession $session): JsonResponse
+    public function issueFor(MemberSession $session, string $email): JsonResponse
     {
-        $input = $request->validate(['email' => 'required|email:rfc|max:255', 'queue_mail' => 'required|boolean']);
-        return $this->issueFor($session, $input['email'], (bool) $input['queue_mail']);
-    }
-
-    public function issueFor(MemberSession $session, string $email, bool $queueMail): JsonResponse
-    {
-        return DB::transaction(function () use ($session, $email, $queueMail): JsonResponse {
+        return DB::transaction(function () use ($session, $email): JsonResponse {
             $user = $session->lockedUser();
             if (!$user) {
                 return response()->json([], 401);
@@ -37,25 +30,15 @@ final class EmailChangeController
                 'challenge' => $this->tag($code), 'attempts' => 0, 'expires_at' => $expiresAt->timestamp,
                 'account_tag' => $this->tag($user->email."\0".$user->getAuthPassword()),
             ]);
-            if ($queueMail) {
-                AuthMailQueue::enqueue(['kind' => 'email-code', 'to' => $email, 'code' => $code], $expiresAt);
-                return response()->json([], 202);
-            }
-            return response()->json(['code' => $code]);
+            AuthMailQueue::enqueue(['kind' => 'email-code', 'to' => $email, 'code' => $code], $expiresAt);
+            return response()->json([], 202);
         });
     }
 
-    public function consume(Request $request, MemberSession $session): JsonResponse
-    {
-        $input = $request->validate(['email' => 'required|email:rfc|max:255', 'code' => 'required|string',
-            'queue_mail' => 'required|boolean']);
-        return $this->consumeFor($session, $input['email'], $input['code'], (bool) $input['queue_mail']);
-    }
-
-    public function consumeFor(MemberSession $session, string $email, string $code, bool $queueMail): JsonResponse
+    public function consumeFor(MemberSession $session, string $email, string $code): JsonResponse
     {
         try {
-            return DB::transaction(function () use ($session, $email, $code, $queueMail): JsonResponse {
+            return DB::transaction(function () use ($session, $email, $code): JsonResponse {
                 $user = $session->lockedUser();
                 if (!$user) {
                     return response()->json([], 401);
@@ -78,11 +61,9 @@ final class EmailChangeController
                 $user->forceFill(['email' => $email, 'is_email_verified' => true])->save();
                 $table->delete();
                 $session->revoke();
-                if ($queueMail) {
-                    $event = (string) Str::uuid();
-                    foreach ([$old, $email] as $recipient) {
-                        AuthMailQueue::enqueue(['kind' => 'email-changed', 'to' => $recipient, 'event' => $event]);
-                    }
+                $event = (string) Str::uuid();
+                foreach ([$old, $email] as $recipient) {
+                    AuthMailQueue::enqueue(['kind' => 'email-changed', 'to' => $recipient, 'event' => $event]);
                 }
                 return response()->json(['old_email' => $old]);
             });

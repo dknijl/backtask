@@ -15,28 +15,22 @@ final class PublishIssueDigests extends Command
 
     public function handle(): int
     {
-        if (config('plane.notification_driver') !== 'laravel') {
-            return self::SUCCESS;
-        }
-        $native=config('plane.runtime')==='native';
-        if ($native && !\App\Instance\Settings::read(['EMAIL_HOST'=>config('plane_mail.defaults.EMAIL_HOST')])['EMAIL_HOST']) {
+        if (!\App\Instance\Settings::read(['EMAIL_HOST'=>config('plane_mail.defaults.EMAIL_HOST')])['EMAIL_HOST']) {
             return self::SUCCESS;
         }
         $cutoff = now()->utc();
         DB::table('laravel_digest_deliveries')->where('finished_at', '<=', $cutoff->copy()->subDays(config('plane.digest_retention_days')))->delete();
         $pending = DB::table('email_notification_logs')->whereNull('processed_at')->whereNull('sent_at')
             ->whereNull('deleted_at')->where('entity_name', 'issue')->whereNotNull('entity_identifier')->where('created_at', '<=', $cutoff->format('Y-m-d H:i:s.u'));
-        if ($native) {
-            // Due periods follow UTC boundaries and also catch up logs after a restart.
-            $pending->where(function ($due) use ($cutoff) {
-                $preferences=fn ($minutes) => DB::table('plane_digest_preferences')->select('user_id')->whereIn('minutes',$minutes);
-                $due->whereNotIn('receiver_id',$preferences([60,1440]))
-                    ->orWhere(fn ($q) => $q->whereIn('receiver_id',$preferences([60]))
-                        ->where('created_at','<',$cutoff->copy()->startOfHour()))
-                    ->orWhere(fn ($q) => $q->whereIn('receiver_id',$preferences([1440]))
-                        ->where('created_at','<',$cutoff->copy()->startOfDay()));
-            });
-        }
+        // Due periods follow UTC boundaries and also catch up logs after a restart.
+        $pending->where(function ($due) use ($cutoff) {
+            $preferences=fn ($minutes) => DB::table('plane_digest_preferences')->select('user_id')->whereIn('minutes',$minutes);
+            $due->whereNotIn('receiver_id',$preferences([60,1440]))
+                ->orWhere(fn ($q) => $q->whereIn('receiver_id',$preferences([60]))
+                    ->where('created_at','<',$cutoff->copy()->startOfHour()))
+                ->orWhere(fn ($q) => $q->whereIn('receiver_id',$preferences([1440]))
+                    ->where('created_at','<',$cutoff->copy()->startOfDay()));
+        });
         do {
             $groups = (clone $pending)->select('receiver_id', 'entity_identifier')->distinct()
                 ->orderBy('receiver_id')->orderBy('entity_identifier')->limit(100)->get();

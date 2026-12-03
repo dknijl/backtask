@@ -29,7 +29,7 @@ def main():
         log = (root / "serve.log").open("ab", buffering=0)
         port = free_port()
         origin = f"http://127.0.0.1:{port}"
-        env = dict(os.environ, PLANE_RUNTIME="native", APP_URL=origin, APP_KEY="", DB_CONNECTION="sqlite", DB_URL="",
+        env = dict(os.environ, APP_URL=origin, APP_KEY="", DB_CONNECTION="sqlite", DB_URL="",
                    DB_DATABASE=str(local / "database.sqlite"), PLANE_STORAGE_PATH=str(local),
                    LARAVEL_STORAGE_PATH=str(root / "storage"), PLANE_ASSET_DISK="local")
         for path in ("storage/logs", "storage/framework/views"):

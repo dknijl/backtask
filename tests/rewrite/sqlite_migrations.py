@@ -1,3 +1,6 @@
+# Copyright (c) 2023-present Plane Software, Inc. and contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+# See the LICENSE file for details.
 """Record SQLite schema changes made by each Laravel migration on a new, isolated installation."""
 import base64
 import hashlib
@@ -15,7 +18,7 @@ with tempfile.TemporaryDirectory(prefix="plane-checkpoint-") as scratch:
     database.touch()
     for directory in ("framework/cache/data", "framework/views", "framework/sessions", "logs"):
         (storage / directory).mkdir(parents=True)
-    env = dict(os.environ, APP_ENV="testing", PLANE_RUNTIME="native", DB_CONNECTION="sqlite", DB_URL="",
+    env = dict(os.environ, APP_ENV="testing", DB_CONNECTION="sqlite", DB_URL="",
                DB_DATABASE=str(database), LARAVEL_STORAGE_PATH=scratch, APP_CONFIG_CACHE=str(storage / "config.php"),
                APP_KEY="base64:" + base64.b64encode(os.urandom(32)).decode())
     paths = sorted((*ROOT.glob("database/migrations/*.php"), *ROOT.glob("database/native-migrations/*.php")), key=lambda p:p.name)

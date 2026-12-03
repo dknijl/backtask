@@ -123,7 +123,7 @@ final class AccountAdministrationTest extends NativeDatabaseTestCase
         $issues = $base.'projects/'.$project.'/issues/';
         $issue = $this->requestAs($admin, 'POST', $issues, ['name'=>'日報'])->assertCreated()->json('id');
         $this->requestAs($admin, 'PATCH', $issues.$issue.'/', ['assignee_ids'=>[$hourly[0], $daily[0]]])->assertNoContent();
-        config(['plane.notification_driver'=>'laravel', 'plane_mail.use_instance_settings'=>false, 'plane_mail.defaults.EMAIL_HOST'=>'localhost']);
+        config(['plane_mail.use_instance_settings'=>false, 'plane_mail.defaults.EMAIL_HOST'=>'localhost']);
         $pending = fn () => $this->artisan('plane:publish-issue-digests')->assertSuccessful();
         $pending();
         $this->assertDatabaseCount('laravel_digest_deliveries', 0);

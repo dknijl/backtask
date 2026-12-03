@@ -65,14 +65,14 @@ final class NativeAccountSecurityController
                 || RateLimiter::hit('email-change-to:'.hash('sha256', $email), 3600) > 5) {
                 return $this->error(5900, 'RATE_LIMIT_EXCEEDED', 429);
             }
-            $result = $changes->issueFor($session, $email, true);
+            $result = $changes->issueFor($session, $email);
             return $result->isSuccessful() ? response()->json(['message' => 'Verification code sent to email']) : $result;
         }
         $code = $request->input('code');
         if (!is_string($code) || trim($code) === '') {
             return response()->json(['error' => 'Verification code is required'], 400);
         }
-        $result = $changes->consumeFor($session, $email, trim($code), true);
+        $result = $changes->consumeFor($session, $email, trim($code));
         return $result->isSuccessful() ? response()->json(BrowserIdentity::serialize($user->fresh())) : $result;
     }
 

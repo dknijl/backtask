@@ -41,7 +41,7 @@ final class IssueDigestTest extends SessionTestCase
     protected function setUp(): void
     {
         parent::setUp();
-        config(['plane.notification_driver' => 'laravel', 'membership_mail.origin' => 'https://plane.test',
+        config(['membership_mail.origin' => 'https://plane.test',
             'plane_mail.use_instance_settings' => false, 'plane_mail.defaults.EMAIL_HOST' => 'relay.test']);
         Schema::table('users', function (Blueprint $t) {
             foreach (['first_name', 'last_name', 'display_name'] as $column) {
@@ -55,7 +55,10 @@ final class IssueDigestTest extends SessionTestCase
             'issues' => 'id text primary key, project_id text, workspace_id text, sequence_id integer, name text, created_by_id text, is_draft boolean default false, archived_at text, deleted_at text',
             'project_members' => 'workspace_id text, project_id text, member_id text, role integer, is_active boolean default true, deleted_at text',
             'workspace_members' => 'workspace_id text, member_id text, role integer default 15, is_active boolean default true, deleted_at text',
-            'user_notification_preferences' => 'user_id text, mention boolean default true, state_change boolean default true, property_change boolean default false, comment boolean default false, issue_completed boolean default true, deleted_at text',
+            'plane_digest_preferences' => 'user_id text, minutes integer',
+            'backtask_workspace_modes' => 'workspace_id text, enabled boolean',
+            'backtask_workspace_policies' => 'workspace_id text, digest_enabled boolean',
+            'user_notification_preferences' => 'workspace_id text,project_id text,user_id text, mention boolean default true, state_change boolean default true, property_change boolean default false, comment boolean default false, issue_completed boolean default true, deleted_at text',
             'states' => 'id text, project_id text, "group" text, deleted_at text',
             'email_notification_logs' => 'id text primary key, receiver_id text, triggered_by_id text, entity_identifier text, entity_name text, data text, created_at timestamp, processed_at timestamp, sent_at timestamp, deleted_at timestamp',
         ] as $table => $columns) {
@@ -104,10 +107,6 @@ final class IssueDigestTest extends SessionTestCase
         $this->log('state', ['receiver_id' => self::ACTOR]);
         $future = $this->log('state', ['created_at' => now()->addMinute()]);
         $claimed = $this->log('state', ['processed_at' => now()->subMinutes(3)]);
-        config(['plane.notification_driver' => 'legacy']);
-        $this->publish();
-        $this->assertDatabaseCount('laravel_mail_jobs', 0);
-        config(['plane.notification_driver' => 'laravel']);
         $this->publish();
         $this->publish();
         $this->assertDatabaseCount('laravel_digest_deliveries', 3);

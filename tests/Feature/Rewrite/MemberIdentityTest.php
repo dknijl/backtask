@@ -10,12 +10,10 @@ use Tests\SessionTestCase;
 
 final class MemberIdentityTest extends SessionTestCase
 {
-    use \Tests\UsesNativeApplication;
 
     protected function refreshApplication(): void
     {
         parent::refreshApplication();
-        config(['plane.bridge_token' => null]);
         Http::preventStrayRequests();
     }
 
@@ -32,7 +30,7 @@ final class MemberIdentityTest extends SessionTestCase
         });
     }
 
-    public function test_public_session_lifecycle_is_independent_of_the_admin_and_bridge(): void
+    public function test_member_session_is_independent_of_the_admin_session(): void
     {
         $fields = ['email' => ' ADMIN@EXAMPLE.TEST ', 'password' => 'original-password', 'next_path' => '/settings/profile'];
         $this->http('GET', '/api/users/session/')->assertExactJson(['is_authenticated' => false]);

@@ -30,6 +30,7 @@
         "zbateson/mail-mime-parser": "^4"
     },
     "require-dev": {
+        "laravel/boost": "^2.11",
         "phpunit/phpunit": "^12.0"
     },
     "suggest": {

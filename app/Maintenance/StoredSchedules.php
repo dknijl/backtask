@@ -41,7 +41,6 @@ final class StoredSchedules
         }
         $commands = [];
         foreach (self::ENTRIES as [$suffix,$task,$command,$expression]) {
-            if ($command === 'plane:publish-issue-digests' && config('plane.notification_driver') !== 'laravel') continue;
             $name = 'check-every-'.$suffix;
             $commands['plane.bgtasks.'.$task] = $command;
             if (!$stored->has($name)) {

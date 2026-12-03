@@ -12,10 +12,8 @@ final class AccountNoticesTest extends SessionTestCase
     {
         $email = 'changed@example.test';
         $data = ['kind' => 'email-code', 'to' => $email, 'code' => '123456'];
-        $this->postJson('/internal/auth/mail', $data)->assertForbidden();
-        $this->withToken(config('plane.bridge_token'))->postJson('/internal/auth/mail', $data)->assertAccepted();
-        $this->postJson('/internal/auth/mail', $data)->assertAccepted();
-        $this->postJson('/internal/auth/mail', array_merge($data, ['code' => '12345678']))->assertUnprocessable();
+        AuthMailQueue::enqueue($data);
+        AuthMailQueue::enqueue($data);
         $this->assertDatabaseCount('laravel_mail_deliveries', 1);
         $this->assertStringNotContainsString($email, DB::table('laravel_mail_jobs')->sole()->payload);
         $this->assertEqualsWithDelta(now()->addMinutes(10)->timestamp, strtotime(DB::table('laravel_mail_deliveries')->sole()->expires_at), 2);

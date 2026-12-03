@@ -12,7 +12,6 @@ final class PruneTrash extends Command
 
     public function handle(TrashRetention $trash): int
     {
-        if (config('plane.runtime') !== 'native') return self::FAILURE;
         $result = $trash->sweep((bool)$this->option('dry-run'));
         $this->info("Expired roots: {$result['eligible']}. Purged roots: {$result['purged']}. Retained dependencies: {$result['deferred']}.");
         return self::SUCCESS;

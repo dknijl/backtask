@@ -7,27 +7,12 @@ use App\Auth\PlaneUser;
 use App\Mail\AuthMailQueue;
 use Illuminate\Support\Carbon;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 
 final class PasswordRecoveryController
 {
-    public function issue(Request $request): JsonResponse
-    {
-        $id = $request->json('user_id');
-        $email = $request->json('email');
-        if (!Str::isUuid($id) || !is_string($email)) {
-            return response()->json([], 401);
-        }
-
-        $site = $request->validate(['mail_site' => ['sometimes', 'required', 'string', 'url:http,https', 'max:2048']])['mail_site'] ?? null;
-
-        return $this->issueFor($id, $email, $site);
-    }
-
-    public function issueFor(string $id, string $email, ?string $site): JsonResponse
+    public function issueFor(string $id, string $email, string $site): JsonResponse
     {
         return DB::transaction(function () use ($id, $email, $site): JsonResponse {
             $user = PlaneUser::whereKey($id)->lockForUpdate()->first();
@@ -43,8 +28,7 @@ final class PasswordRecoveryController
                 return response()->json([], 429);
             }
 
-            // Retries of an unacknowledged Celery publish reproduce the same link. A database
-            // backup alone cannot derive it: only a random nonce is retained, never the bearer token.
+            // Honor an outstanding challenge imported from an earlier installation.
             $pending = $reusable && $previous->pending_nonce !== null;
             $nonce = $pending ? $previous->pending_nonce : bin2hex(random_bytes(32));
             $token = hash_hmac('sha256', 'reset:'.$id.':'.$nonce, config('app.key'));
@@ -52,50 +36,15 @@ final class PasswordRecoveryController
             $table->upsert([[
                 'user_id' => $id, 'token_hash' => hash('sha256', $token), 'account_tag' => $tag,
                 'issued_at' => $pending ? $previous->issued_at : $now, 'expires_at' => $expiresAt,
-                'pending_nonce' => $site === null ? $nonce : null,
+                'pending_nonce' => null,
             ]], ['user_id']);
 
-            if ($site !== null) {
-                AuthMailQueue::enqueue([
-                    'kind' => 'reset', 'to' => $email, 'site' => $site,
-                    'uidb64' => rtrim(strtr(base64_encode($id), '+/', '-_'), '='), 'token' => $token,
-                ], Carbon::createFromTimestamp($expiresAt));
-                return response()->json([], 202);
-            }
-            return response()->json(['token' => $token]);
+            AuthMailQueue::enqueue([
+                'kind' => 'reset', 'to' => $email, 'site' => $site,
+                'uidb64' => rtrim(strtr(base64_encode($id), '+/', '-_'), '='), 'token' => $token,
+            ], Carbon::createFromTimestamp($expiresAt));
+            return response()->json([], 202);
         });
-    }
-
-    public function queued(Request $request): Response
-    {
-        $id = $request->json('user_id');
-        $token = $request->json('token');
-        if (!Str::isUuid($id) || !is_string($token) || strlen($token) !== 64) {
-            return response('', 401);
-        }
-        // An acknowledgement for a consumed or superseded token is a no-op.
-        DB::table('laravel_password_reset_tokens')->where('user_id', $id)
-            ->where('token_hash', hash('sha256', $token))->whereNotNull('pending_nonce')
-            ->update(['pending_nonce' => null]);
-        return response()->noContent();
-    }
-
-    public function check(Request $request): Response
-    {
-        $id = $request->json('user_id');
-        $user = Str::isUuid($id) ? PlaneUser::find($id) : null;
-        return $this->validToken($user, $request->json('token')) ? response()->noContent() : response('', 401);
-    }
-
-    public function consume(Request $request): Response
-    {
-        $id = $request->json('user_id');
-        $password = $request->json('password');
-        $token = $request->json('token');
-        if (!Str::isUuid($id) || !is_string($password) || $password === '') {
-            return response('', 401);
-        }
-        return $this->consumeFor($id, $token, $password);
     }
 
     public function consumeFor(string $id, mixed $token, #[\SensitiveParameter] string $password): Response

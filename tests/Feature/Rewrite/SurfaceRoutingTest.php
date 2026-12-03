@@ -3,11 +3,9 @@
 namespace Tests\Feature\Rewrite;
 
 use Illuminate\Foundation\Testing\TestCase;
-use Tests\UsesNativeApplication;
 
 final class SurfaceRoutingTest extends TestCase
 {
-    use UsesNativeApplication;
 
     public function test_public_services_and_reserved_namespaces(): void
     {

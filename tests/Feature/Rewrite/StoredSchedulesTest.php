@@ -20,7 +20,7 @@ final class StoredSchedulesTest extends NativeDatabaseTestCase
         DB::table('api_activity_logs')->insert(['id'=>$old,'created_at'=>now()->subDays(15),'updated_at'=>now(),
             'token_identifier'=>'fixture','method'=>'GET','path'=>'/test','response_code'=>200]);
         $db = DB::connection()->getConfig();
-        $env = ['PLANE_RUNTIME'=>'native','PLANE_STORAGE_PATH'=>config('plane.local_path'),'APP_KEY'=>config('app.key'),
+        $env = ['PLANE_STORAGE_PATH'=>config('plane.local_path'),'APP_KEY'=>config('app.key'),
             'DB_URL'=>'','DB_CONNECTION'=>$db['driver'],'DB_DATABASE'=>$db['database']];
         if ($db['driver'] === 'pgsql') {
             $env += ['DB_HOST'=>$db['host'],'DB_PORT'=>(string)$db['port'],'DB_USERNAME'=>$db['username'],'DB_PASSWORD'=>''];

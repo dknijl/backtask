@@ -9,7 +9,6 @@ envFrom:
   - secretRef:
       name: {{ required "set existingSecret to the database and application-key Secret" .Values.existingSecret | quote }}
 env:
-  - {name: PLANE_RUNTIME, value: native}
   - {name: APP_ENV, value: production}
   - {name: DB_CONNECTION, value: pgsql}
   - {name: APP_URL, value: {{ required "set appUrl to the public origin" .Values.appUrl | quote }}}

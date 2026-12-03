@@ -10,6 +10,8 @@ use Illuminate\Testing\TestResponse;
 
 abstract class SessionTestCase extends TestCase
 {
+    use ReadsQueuedAuthMail;
+
     protected const USER = 'b71b7c40-7925-4226-aa6d-81406b1e918e';
 
     private string $database;

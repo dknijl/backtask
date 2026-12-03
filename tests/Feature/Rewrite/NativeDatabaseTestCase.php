@@ -7,11 +7,9 @@ use Illuminate\Foundation\Testing\TestCase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use PDO;
-use Tests\UsesNativeApplication;
 
 abstract class NativeDatabaseTestCase extends TestCase
 {
-    use UsesNativeApplication;
 
     private ?PDO $cluster = null;
     private string $database;
@@ -51,7 +49,7 @@ abstract class NativeDatabaseTestCase extends TestCase
         parent::refreshApplication();
         config(['plane.local_path' => $this->directory, 'filesystems.disks.assets' => [
             'driver' => 'local', 'root' => $this->directory.'/assets', 'throw' => true,
-        ], 'plane.bridge_token' => null, 'plane_mail.django_key' => 'test-key']);
+        ], 'plane_mail.django_key' => 'test-key']);
         if ($this->cluster === null) {
             config(['database.default' => 'sqlite', 'database.connections.sqlite.database' => $this->database]);
         } else {

@@ -1,6 +1,6 @@
 <?php
 /**
- * Print every frozen UI contract against the three built reference manifests and today's native route collection.
+ * Print every frozen UI contract against the archived route matrix and today's native route collection.
  * This check boots the router without dispatching controllers or connecting to the database.
  */
 use Illuminate\Contracts\Console\Kernel;
@@ -12,26 +12,16 @@ $root = dirname(__DIR__, 2);
 require $root.'/vendor/autoload.php';
 $app = require $root.'/bootstrap/app.php';
 $app->make(Kernel::class)->bootstrap();
-if (config('plane.runtime') !== 'native') {
-    throw new RuntimeException('This audit requires the native runtime.');
-}
 $routes = app('router')->getRoutes();
 $surfaces = ['web_route' => ['web', ''], 'space_route' => ['space', '/spaces'], 'admin_react_reference_route' => ['admin', '/god-mode']];
 $references = [];
-foreach ($surfaces as $kind => [$name, $prefix]) {
-    $files = glob($root.'/apps/'.$name.'/build/client/assets/manifest-*.js');
-    if (count($files) !== 1) {
-        throw new RuntimeException("Build the reference {$name} client first.");
-    }
-    $text = file_get_contents($files[0]);
-    $manifest = json_decode(rtrim(substr($text, strpos($text, '=') + 1), ";\r\n "), true, flags: JSON_THROW_ON_ERROR);
-    foreach ($manifest['routes'] as $key => $route) {
-        if ($key === 'root' || (!isset($route['path']) && empty($route['index']))) {
-            continue;
-        }
-        $references[$kind][$prefix.'/'.ltrim($route['path'] ?? '', '/')] = $key;
-    }
+$baseline = fopen($root.'/docs/rewrite-inventory/frontend-route-matrix.csv', 'r');
+$columns = fgetcsv($baseline, escape: '');
+while ($values = fgetcsv($baseline, escape: '')) {
+    $row = array_combine($columns, $values);
+    $references[$row['kind']][$row['contract']] = $row['reference_manifest_route'];
 }
+fclose($baseline);
 
 function variants(string $contract): array
 {
@@ -61,12 +51,9 @@ $seen = [];
 while (($line = fgetcsv($source, escape: '')) !== false) {
     $row = array_combine($header, $line);
     ['kind' => $kind, 'contract' => $contract, 'current_source' => $file] = $row;
-    if (!is_file($root.'/'.$file)) {
-        throw new RuntimeException('Missing reference source '.$file);
-    }
     $ref = $references[$kind][$contract] ?? '';
     if (isset($surfaces[$kind]) && !$ref) {
-        throw new RuntimeException("Missing built reference route {$kind} {$contract}");
+        throw new RuntimeException("Missing frozen reference route {$kind} {$contract}");
     }
     $seen[$kind][$contract] = true;
     $hits = $misses = [];

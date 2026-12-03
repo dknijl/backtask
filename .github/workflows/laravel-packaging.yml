@@ -10,21 +10,18 @@ on:
       - "composer.*"
       - "config/**"
       - "native/document-codec/**"
-      - "docs/rewrite-inventory/reference/**"
       - "database/**"
-      - "public/index.php"
+      - "public/**"
       - "resources/**"
       - "scripts/document-*.mjs"
       - "routes/**"
       - "tests/**"
       - "phpunit.xml"
-      - "Dockerfile.laravel*"
+      - "Dockerfile.laravel"
+      - ".dockerignore"
       - "package*.json"
       - "vite.config.ts"
       - "tsconfig.frontend.json"
-      - "packages/i18n/**"
-      - "apps/proxy/**"
-      - "apps/admin-svelte/Caddyfile.preview"
       - "deployments/**"
       - "docker-compose*.yml"
       - "setup.sh"
@@ -49,7 +46,7 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: "8.4"
-          extensions: pdo_sqlite, zip, gd, dom, curl, mbstring, pcntl, phar, posix, sockets
+          extensions: pdo_pgsql, pdo_sqlite, zip, gd, dom, curl, mbstring, pcntl, phar, posix, sockets
           coverage: none
       - name: Verify the default SQLite installation and team access
         env:
@@ -120,30 +117,19 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - name: Validate fresh setup, upgrades, and release manifests
+      - *setup-node
+      - *setup-php
+      - name: Verify the PostgreSQL application and release launchers
+        env:
+          PLANE_TEST_PG_SOCKET: 127.0.0.1
+          PLANE_TEST_PG_USER: postgres
         run: |
+          composer validate --strict
+          composer install --no-interaction --prefer-dist
+          npm ci
+          npm run build
+          php vendor/bin/phpunit
           python3 tests/Runtime/native_distribution_test.py
-          python3 apps/proxy/tests/test_auth_deployment.py
-          python3 apps/proxy/tests/test_swarm_aio_deployment.py
-
-      - name: Exercise all proxy entry points with each authority
-        run: |
-          docker create --name routing-binary caddy:2.11.4-alpine
-          docker cp routing-binary:/usr/bin/caddy "$RUNNER_TEMP/caddy"
-          CADDY_BIN="$RUNNER_TEMP/caddy" python3 apps/proxy/tests/test_admin_auth_routes.py
-
-      - name: Build the production image
-        run: docker build --target pilot -f Dockerfile.laravel -t plane-laravel-test .
-
-      - name: Run auth, mail and session contracts on the release PHP runtime
-        run: |
-          docker build --target contracts -f Dockerfile.laravel -t plane-laravel-contracts .
-          docker run --rm \
-            --network host -e PLANE_TEST_PG_SOCKET=127.0.0.1 -e PLANE_TEST_PG_USER=postgres \
-            -v "$PWD/docs/rewrite-inventory/reference:/var/www/plane/docs/rewrite-inventory/reference:ro" \
-            -v "$PWD/tests:/var/www/plane/tests:ro" \
-            -v "$PWD/phpunit.xml:/var/www/plane/phpunit.xml:ro" \
-            -e PLANE_RUNTIME=pilot plane-laravel-contracts sh -ec 'composer validate --strict && composer install --no-interaction --prefer-dist && php vendor/bin/phpunit'
 
       - name: Build and boot the native image on an isolated PostgreSQL database
         run: |
@@ -156,7 +142,6 @@ jobs:
           docker run -d --name native-http "${native_args[@]}" plane-native-test
           curl --retry 15 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8080/health | jq -e '.status == "OK"'
           curl -fsS http://127.0.0.1:8080/spaces/ | grep -F 'id="plane-app"'
-          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:8080/internal/auth/member-session)" = 404
           docker stop native-http
 
       - name: Inventory the release image and its executable layers
@@ -180,46 +165,9 @@ jobs:
       - uses: helm/kind-action@v1.15.2
         with:
           cluster_name: plane-release
-      - *setup-node
       - name: Install, upgrade and roll back the native Helm package with a populated database
         run: |
-          npm ci
           npm exec -- playwright-core install --with-deps chromium
           docker tag plane-native-test:latest plane-native-test:ci
           kind load docker-image --name plane-release plane-native-test:ci postgres:15.7-alpine
           bash tests/Runtime/helm_acceptance.sh kind-plane-release plane-native-test:ci
-
-      - name: Rehearse v1.5.1 AIO upgrade, in-flight delivery, restart and rollback
-        env:
-          DOCKER_CONTEXT: default
-          PLANE_NATIVE_IMAGE: plane-native-test:ci
-        run: |
-          python3 -m venv "$RUNNER_TEMP/aio-test"
-          "$RUNNER_TEMP/aio-test/bin/pip" install boto3==1.34.96 requests==2.33.0
-          docker pull "$(deployments/laravel/aio-upgrade.sh image)"
-          docker pull valkey/valkey:7.2.11-alpine
-          docker pull rabbitmq:3.13.6-management-alpine
-          docker pull docker.io/pgsty/silo@sha256:635197cb9f36d01bee221d34d1c7d7960f6a95c48b0b6c01d99cd13bdae51a46
-          "$RUNNER_TEMP/aio-test/bin/python" tests/Runtime/aio_upgrade.py
-
-      - name: Run the release image against PostgreSQL
-        shell: bash
-        run: |
-          set -eu
-          export APP_KEY="base64:$(openssl rand -base64 32)"
-          export PLANE_AUTH_BRIDGE_TOKEN="$(openssl rand -hex 32)"
-          export WEB_URL=http://127.0.0.1:8080 DB_CONNECTION=pgsql DB_HOST=127.0.0.1 DB_USERNAME=postgres DB_DATABASE=plane
-          env_args=(--network host -e APP_KEY -e PLANE_AUTH_BRIDGE_TOKEN -e WEB_URL -e DB_CONNECTION -e DB_HOST -e DB_USERNAME -e DB_DATABASE)
-          if docker run --rm "${env_args[@]}" -e APP_KEY= plane-laravel-test php artisan migrate --force; then
-            echo "A missing encryption key should fail before migration."
-            exit 1
-          fi
-          docker run --rm "${env_args[@]}" plane-laravel-test php artisan migrate --force
-          docker run --rm "${env_args[@]}" plane-laravel-test php artisan migrate --force
-          docker run --rm "${env_args[@]}" plane-laravel-test php artisan plane:publish-membership-mail
-          docker run --rm "${env_args[@]}" plane-laravel-test php artisan schedule:list | grep -F plane:publish-membership-mail
-          docker run --rm "${env_args[@]}" plane-laravel-test php artisan queue:work database --queue=auth-mail,membership-mail,digest-mail --stop-when-empty --tries=3 --timeout=45
-          docker run -d --name pilot-http "${env_args[@]}" plane-laravel-test
-          curl --retry 20 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8080/api/instances/admins/csrf/ | jq -e '.csrf_token | length > 0'
-          test "$(curl -sS -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:8080/internal/auth/admin-session)" = 403
-          test "$(curl -sS -o /dev/null -w '%{http_code}' -X POST -H "Authorization: Bearer $PLANE_AUTH_BRIDGE_TOKEN" http://127.0.0.1:8080/internal/auth/admin-session)" = 401

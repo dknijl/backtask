@@ -14,11 +14,6 @@ final class PlaneUser extends Authenticatable
     protected $hidden = ['password', 'token'];
     protected $casts = ['is_active' => 'boolean', 'is_bot' => 'boolean', 'is_password_autoset' => 'boolean'];
 
-    public function bridgeCredentialTag(): string
-    {
-        return hash_hmac('sha256', $this->email."\0".$this->getAuthPassword(), config('plane.bridge_token'));
-    }
-
     public static function currentInstance(): ?string
     {
         return DB::table('instances')->whereNull('deleted_at')->latest('created_at')->value('id');

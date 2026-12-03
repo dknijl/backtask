@@ -13,7 +13,7 @@ final class InboundMailServer extends Command
     public function handle(): int
     {
         $port=filter_var($this->option('port'),FILTER_VALIDATE_INT,['options'=>['min_range'=>1,'max_range'=>65535]]);
-        if (config('plane.runtime')!=='native' || !$port) return self::FAILURE;
+        if (!$port) return self::FAILURE;
         $listener=@stream_socket_server('tcp://127.0.0.1:'.$port,$errno,$error);
         if (!$listener) {
             $this->error('Unable to open the loopback SMTP port.');

@@ -13,7 +13,7 @@ die() { echo "$*" >&2; exit 1; }
 
 usage() {
     cat <<'EOF'
-PLANE_INSTALL_DIR=/path/to/new-installation install.sh native install
+PLANE_INSTALL_DIR=/path/to/new-installation ./manage.sh install
   prepare              write a private, reusable configuration
   build                build the image from this checkout or PLANE_SOURCE_DIR
   install, start       start the configured installation and wait for readiness
@@ -205,7 +205,7 @@ bundle() {
     while read -r image; do images+=("$image"); done < <(compose config --images | sort -u)
     ((${#images[@]})) || die "No installable images."
     docker image save "${images[@]}" | gzip -1 > "$destination/images.tar.gz"
-    (cd "$destination" && digest "${files[@]}" plane-native-chart.tgz v151-migrations.tgz bundle.env images.tar.gz > SHA256SUMS)
+    (cd "$destination" && digest "${files[@]}" plane-native-chart.tgz bundle.env images.tar.gz > SHA256SUMS)
 }
 
 case "$action" in

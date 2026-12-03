@@ -1,5 +1,8 @@
 # Local background work and operator commands
 
+Historical rewrite record. Source paths and comparison commands refer to the [archived checkout](https://github.com/dknijl/backtask/blob/591be89b0ef2ca8c1e5d25897bb7a87b8612926d/docs/rewrite-inventory/background.md). Current installation and verification instructions are in the [local guide](local.md).
+
+
 Run the commands below from the repository root with `php artisan`. The normal `serve` entry point starts the database queue worker and scheduler. After restoring a supported PostgreSQL database, run `plane:database-preflight` on the restored copy before opting in to adoption. The reference inventory records 46 Celery functions, 12 schedule entries and 22 management commands. [Inventory](operations.csv) · [Local operations](local.md) · [Database adoption and upgrade tests](../../tests/Feature/Rewrite/DatabaseCheckpointTest.php)
 
 ## Schedules and retention

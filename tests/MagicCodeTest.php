@@ -9,13 +9,17 @@ final class MagicCodeTest extends SessionTestCase
 {
     private function magic(string $action, array $data = []): TestResponse
     {
-        return $this->withToken(config('plane.bridge_token'))->postJson('/internal/auth/member-magic-'.$action,
-            $data + ['email' => 'member@example.test', 'epoch' => hash('sha256', 'initial')]);
+        $email = $data['email'] ?? 'member@example.test';
+        $epoch = $data['epoch'] ?? hash('sha256', 'initial');
+        $service = app(\App\Http\MagicCodeController::class);
+        $result = $action === 'issue' ? $service->issueFor($email,$epoch) : $service->consumeFor($email,$epoch,$data['code']);
+        return TestResponse::fromBaseResponse($result);
     }
 
     private function issue(): string
     {
-        $code = $this->magic('issue', ['mail_driver' => 'celery'])->assertOk()->json('code');
+        $this->magic('issue')->assertNoContent(202);
+        $code = $this->lastQueuedAuthMail()['code'];
         $this->assertMatchesRegularExpression('/^[1-9][0-9]{7}$/D', $code);
         return $code;
     }
@@ -28,14 +32,14 @@ final class MagicCodeTest extends SessionTestCase
         $this->issue();
         $this->issue();
         $last = $this->issue();
-        $this->magic('issue', ['mail_driver' => 'laravel'])->assertTooManyRequests();
+        $this->magic('issue')->assertTooManyRequests();
         for ($i = 0; $i < 4; ++$i) {
             $this->magic('consume', ['code' => '00000000'])->assertUnauthorized();
         }
         $this->magic('consume', ['code' => '00000000'])->assertTooManyRequests();
         $this->magic('consume', ['code' => $last])->assertGone();
         $this->travel(299)->seconds();
-        $this->magic('issue', ['mail_driver' => 'celery'])->assertTooManyRequests();
+        $this->magic('issue')->assertTooManyRequests();
         $this->travel(1)->second();
         $code = $this->issue();
         $this->travel(599)->seconds();
@@ -44,10 +48,10 @@ final class MagicCodeTest extends SessionTestCase
         $this->magic('consume', ['code' => $code])->assertGone();
     }
 
-    public function test_celery_issuance_saves_only_a_hash_and_consumption_is_scoped(): void
+    public function test_mail_issuance_saves_only_a_hash_and_consumption_is_scoped(): void
     {
-        $code = $this->magic('issue', ['mail_driver' => 'celery'])->assertOk()->json('code');
-        $this->assertDatabaseCount('laravel_mail_jobs', 0);
+        $code = $this->issue();
+        $this->assertDatabaseCount('laravel_mail_jobs', 1);
         $row = DB::table('laravel_magic_challenges')->sole();
         $this->assertNotSame($code, $row->code_hash);
         $this->assertSame(1, $row->issued);
@@ -59,14 +63,18 @@ final class MagicCodeTest extends SessionTestCase
 
     public function test_queue_and_challenge_rollback_together(): void
     {
-        $this->postJson('/internal/auth/member-magic-issue')->assertForbidden();
         DB::statement("CREATE TRIGGER block_queue BEFORE INSERT ON laravel_mail_jobs BEGIN SELECT RAISE(ABORT, 'queue unavailable'); END");
-        $this->magic('issue', ['mail_driver' => 'laravel'])->assertServerError();
+        try {
+            $this->magic('issue');
+            self::fail('A failed queue write must fail issuance.');
+        } catch (\Illuminate\Database\QueryException $error) {
+            self::assertStringContainsString('queue unavailable',$error->getMessage());
+        }
         $this->assertDatabaseCount('laravel_magic_challenges', 0);
         $this->assertDatabaseCount('laravel_mail_jobs', 0);
         $this->assertDatabaseCount('laravel_mail_deliveries', 0);
         DB::statement('DROP TRIGGER block_queue');
-        $this->magic('issue', ['mail_driver' => 'laravel'])->assertNoContent(202);
+        $this->magic('issue')->assertNoContent(202);
         $this->assertDatabaseCount('laravel_magic_challenges', 1);
         $this->assertDatabaseCount('laravel_mail_jobs', 1);
         $this->assertDatabaseCount('laravel_mail_deliveries', 1);

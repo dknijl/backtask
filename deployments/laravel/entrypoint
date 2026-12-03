@@ -29,16 +29,12 @@ $decoded = str_starts_with($key, 'base64:') ? base64_decode(substr($key, 7), tru
 if ($decoded === false || strlen($decoded) !== 32) {
     failConfiguration('APP_KEY');
 }
-$token = getenv('PLANE_AUTH_BRIDGE_TOKEN') ?: '';
-if (getenv('PLANE_RUNTIME') === 'pilot' && (strlen($token) < 32 || !ctype_graph($token) || $token === $key)) {
-    failConfiguration('PLANE_AUTH_BRIDGE_TOKEN');
-}
 $origin = getenv('ADMIN_BASE_URL') ?: (getenv('WEB_URL') ?: getenv('APP_URL'));
 $parts = parse_url($origin ?: '');
 if (!filter_var($origin, FILTER_VALIDATE_URL) || !$parts || !in_array($parts['scheme'], ['http', 'https'], true)
     || isset($parts['user']) || isset($parts['pass']) || isset($parts['query']) || isset($parts['fragment'])
     || !in_array($parts['path'] ?? '', ['', '/'], true)) {
-    failConfiguration('ADMIN_BASE_URL or WEB_URL');
+    failConfiguration('APP_URL');
 }
 PHP
 

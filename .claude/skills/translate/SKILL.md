@@ -1,6 +1,6 @@
 ---
 name: translate
-description: Translate or update keys in packages/i18n/src/locales. Use whenever adding, changing, or reviewing strings across any target locale — enforces do-not-translate terminology, CLDR plural forms, placeholder/tag preservation, per-locale punctuation/register, and the AI-translation review workflow. Required reading before touching any *.json under src/locales.
+description: Translate or update keys in resources/js/i18n/locales. Use whenever adding, changing, or reviewing strings across any target locale — enforces do-not-translate terminology, CLDR plural forms, placeholder/tag preservation, per-locale punctuation/register, and the AI-translation review workflow. Required reading before touching any *.json under src/locales.
 user_invocable: true
 ---
 
@@ -14,21 +14,21 @@ user_invocable: true
 
 # Translate (Plane i18n)
 
-Single source of truth for turning English UI strings into every target locale under `packages/i18n/src/locales/`. Follow this skill exactly — every mistake here ships to every user in that language.
+Single source of truth for turning English UI strings into every target locale under `resources/js/i18n/locales/`. Follow this skill exactly — every mistake here ships to every user in that language.
 
 The locale list grows over time. This skill is intentionally generic: rules apply to any locale present now or added later. When you add a locale not explicitly named below, see **Adding a locale not documented here** at the bottom.
 
 Sources distilled from: Microsoft Localization Style Guides, Mozilla L10n, Unicode CLDR plural rules, W3C i18n, Google developer style guide, Apple HIG, GitHub Primer, MQM error typology, Lokalise/Crowdin/Phrase best-practice docs, and Microsoft's AI/LLM-for-translation guidance.
 
-**Source of truth**: `packages/i18n/src/locales/en/<namespace>.json`. Every other locale mirrors English key-for-key. The `sync-check.ts` script catches missing / stale / collision keys; it does **not** catch value-quality mistakes. That is what this skill is for.
+**Source of truth**: `resources/js/i18n/locales/en/<namespace>.json`. Every other locale mirrors English key-for-key. The `sync-check.ts` script catches missing / stale / collision keys; it does **not** catch value-quality mistakes. That is what this skill is for.
 
 ## When to Use
 
-- Adding a new key to any `packages/i18n/src/locales/en/*.json`
+- Adding a new key to any `resources/js/i18n/locales/en/*.json`
 - Renaming or rewording an English value (every target is now stale)
 - Adding a new language (copy from `en/`, then translate each file)
-- Syncing after `pnpm --filter @plane/i18n run sync:check` reports drift
-- Reviewing any PR that touches `packages/i18n/src/locales/`
+- Syncing after `npm run check:i18n` reports drift
+- Reviewing any PR that touches `resources/js/i18n/locales/`
 
 Skip only for trivial English-only typo fixes that don't change meaning or length meaningfully.
 
@@ -457,54 +457,10 @@ When reviewing a translation — yours or an AI's — score against these catego
 
 ### Add a new key
 
-1. Add to `packages/i18n/src/locales/en/<namespace>.json` first. (If the namespace file does not yet exist, see **Add a new namespace** below — that case has extra steps.)
-2. Use in the component via `t("my.new_key")`.
-3. Translate into every target locale present in `src/locales/` — one file at a time. **Do not** copy the English value into the non-English files as a shortcut — `sync-check` treats presence as synced and will silently ship English copy to every locale.
-4. Run `pnpm --filter @plane/i18n run generate:types` (or let the build do it).
-5. Run `pnpm --filter @plane/i18n run sync:check` — expect `0 missing, 0 stale, 0 collisions`.
-6. Spot-check one non-Latin locale manually for punctuation/plural correctness.
-
-### Add a new namespace
-
-A "namespace" is a top-level JSON file (e.g. `common.json`, `auth.json`, `epic.json`). The set of valid namespace names is a hard-coded const array — adding a JSON file alone is not enough; the runtime will not load it.
-
-1. Add the new namespace name to the `NAMESPACES` array in `packages/i18n/src/constants/namespaces.ts`. Keep alphabetical order with the existing entries.
-2. Create `<namespace>.json` in **every** locale directory under `packages/i18n/src/locales/` — start with `en/<namespace>.json` (the source of truth), then create the file in every target locale (21 today; `ls packages/i18n/src/locales`). An empty `{}` is fine for the targets at this step; `sync-check` will report missing keys as you add them in step 4.
-3. Add at least one key in `en/<namespace>.json` so the namespace has content.
-4. Translate every key from `en/<namespace>.json` into each target locale — apply every rule in this skill.
-5. Run `pnpm --filter @plane/i18n run generate:types` to regenerate the `TTranslationKeys` union so component-level `t()` calls type-check.
-6. Run `pnpm --filter @plane/i18n run sync:check` — expect `0 missing, 0 stale, 0 collisions`.
-7. Use the new namespace from a component via the namespace-prefixed key (e.g. `t("<namespace>.my_key")`) and spot-check the rendered UI in at least one non-Latin locale.
-
-### Update an English value
-
-The meaning changed — every target is now stale even if the key still exists. `sync-check` will **not** flag this.
-
-1. Edit `en/<namespace>.json`.
-2. Update the same key in every target locale in the same PR.
-3. If a locale has no native speaker available in the PR, mark the string status as `machine_translated` (in PR description or commit message) and open a follow-up for native review.
-
-### Add a new language
-
-1. `cp -r packages/i18n/src/locales/en packages/i18n/src/locales/<xx>`
-2. Translate every file, applying every rule in this skill.
-3. Register in `packages/i18n/src/constants/language.ts` (`SUPPORTED_LANGUAGES`) and `packages/i18n/src/types/language.ts` (`TLanguage`).
-4. Run `sync:check` — must show 100% coverage before merging.
-5. Before merging, **pseudolocalize**: temporarily replace the new locale's values with bracketed expanded forms (`"Plane" → "[Plàññéé——]"`) in a local build and click through the UI. Catches truncation, unextracted strings, and layout bugs before real users see them.
-6. If the new locale isn't yet covered by this skill (script, plural rules, punctuation, register), follow **Adding a locale not documented here** below and update this file in the same PR.
-
-### Commands
-
-```bash
-# Regenerate the TTranslationKeys union (auto on build)
-pnpm --filter @plane/i18n run generate:types
-
-# Report drift
-pnpm --filter @plane/i18n run sync:check
-
-# Same, exit 1 on drift (for CI)
-pnpm --filter @plane/i18n run check:sync
-```
+1. Add each new key to the English source dictionary under `resources/js/i18n/locales/en/`.
+2. Translate the same key in every supported locale. Keep placeholders, markup and plural forms consistent.
+3. When adding a namespace or locale, update the lists in `resources/js/i18n/constants/`.
+4. Run `npm run check:i18n` and check the translated label in the Svelte UI.
 
 ## Quick Reference
 

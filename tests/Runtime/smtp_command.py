@@ -25,7 +25,7 @@ def main():
                                      "--smtp-tls-cert", str(cert), "--smtp-tls-key", str(key), "--smtp-require-starttls"], stdout=log, stderr=log))
         inbox = f"http://127.0.0.1:{http}/api/v1/messages"
         until(lambda: get(inbox) is not None)
-        env = {**os.environ, "APP_ENV":"testing", "PLANE_RUNTIME":"native", "DB_CONNECTION":"sqlite",
+        env = {**os.environ, "APP_ENV":"testing", "DB_CONNECTION":"sqlite",
                "DB_URL":"", "DB_DATABASE":str(root/"domain.sqlite"), "PLANE_STORAGE_PATH":str(root/"plane"),
                "SKIP_ENV_VAR":"0", "EMAIL_HOST":"127.0.0.1", "EMAIL_PORT":str(smtp), "EMAIL_USE_TLS":"1", "EMAIL_USE_SSL":"0",
                "EMAIL_FROM":"Plane <operations@example.test>"}

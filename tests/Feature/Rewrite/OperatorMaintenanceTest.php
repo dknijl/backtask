@@ -48,23 +48,6 @@ final class OperatorMaintenanceTest extends NativeDatabaseTestCase
         $this->assertSame(1,DB::table('instance_admins')->where('user_id',$user->id)->count());
     }
 
-    public function test_legacy_superuser_credentials_survive_cutback_without_acquiring_native_team_or_instance_roles(): void
-    {
-        $args = ['email'=>' Legacy-admin@example.test ','username'=>'recovery-admin'];
-        $password = 'D9-Unique-synthetic-legacy-recovery-4G!';
-        $this->artisan('plane:create-superuser',$args)->expectsQuestion('New password','weak')
-            ->expectsQuestion('Confirm new password','weak')->assertFailed();
-        $this->assertDatabaseMissing('users',['email'=>'legacy-admin@example.test']);
-        $this->artisan('plane:create-superuser',$args)->expectsQuestion('New password',$password)
-            ->expectsQuestion('Confirm new password',$password)->assertSuccessful();
-        $user = PlaneUser::where('email','legacy-admin@example.test')->firstOrFail();
-        self::assertTrue((bool)$user->is_staff && (bool)$user->is_superuser && $user->is_active);
-        self::assertTrue(\App\Auth\DjangoPassword::matches($password,$user->getAuthPassword()));
-        self::assertFalse($user->mayAdminister(PlaneUser::currentInstance()));
-        $this->assertDatabaseMissing('workspace_members',['member_id'=>$user->id]);
-        $this->artisan('plane:create-superuser',$args)->assertFailed();
-    }
-
     public function test_release_slug_requires_deleted_workspace_and_preview_leaves_it_intact(): void
     {
         $this->restoreDomain();

@@ -14,7 +14,7 @@ final class TestPlaneMail extends Command
     public function handle(): int
     {
         $recipient = trim($this->argument('email'));
-        if (config('plane.runtime') !== 'native' || !filter_var($recipient,FILTER_VALIDATE_EMAIL)) {
+        if (!filter_var($recipient,FILTER_VALIDATE_EMAIL)) {
             $this->error('Supply a valid recipient in the native runtime.');
             return self::FAILURE;
         }

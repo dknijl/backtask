@@ -22,7 +22,7 @@ final class Operations
 
     public static function acceptsDigest(string $workspace): bool
     {
-        if (config('plane.runtime') !== 'native' || !WorkspaceMode::enabled($workspace)) return true;
+        if (!WorkspaceMode::enabled($workspace)) return true;
         return DB::table('backtask_workspace_policies')->where('workspace_id',$workspace)->value('digest_enabled') ?? true;
     }
 

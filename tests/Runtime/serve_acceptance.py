@@ -528,7 +528,7 @@ def main():
             (fixture / path).mkdir(parents=True)
         pg_port, smtp_port, inbox_port = (free_port() for _ in range(3))
         env = {
-            **os.environ, "PLANE_RUNTIME": "native", "APP_KEY": "base64:" + base64.b64encode(os.urandom(32)).decode(),
+            **os.environ, "APP_KEY": "base64:" + base64.b64encode(os.urandom(32)).decode(),
             "LARAVEL_STORAGE_PATH": str(fixture / "storage"), "DB_CONNECTION": "pgsql", "DB_URL": "",
             "PGHOST": tmp, "PGPORT": str(pg_port), "PGUSER": "plane", "DB_HOST": tmp, "DB_PORT": str(pg_port),
             "DB_DATABASE": "postgres", "DB_USERNAME": "plane", "SKIP_ENV_VAR": "0", "EMAIL_USE_TLS": "0",

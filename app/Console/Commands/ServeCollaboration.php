@@ -21,7 +21,7 @@ final class ServeCollaboration extends Command
 
     public function handle(): int
     {
-        if (config('plane.runtime') !== 'native' || !is_executable(config('document.codec'))) {
+        if (!is_executable(config('document.codec'))) {
             $this->error('Configure the native root application and install the document codec before starting collaboration.');
             return self::FAILURE;
         }

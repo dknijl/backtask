@@ -5,7 +5,7 @@
  */
 
 import { mount, type Component } from "svelte";
-import { createTranslationClient } from "@plane/i18n/client";
+import { createTranslationClient } from "./i18n/client";
 import SurfaceHost from "./SurfaceHost.svelte";
 import type { Account } from "./auth/client";
 // eslint-disable-next-line import/no-unassigned-import -- Vite emits this shared stylesheet in each surface manifest entry.
@@ -57,30 +57,7 @@ export interface Boot {
   user?: Account | null;
 }
 
-const translations = createTranslationClient([
-  "common",
-  "admin",
-  "auth",
-  "accessibility",
-  "workspace",
-  "workspace-settings",
-  "project-settings",
-  "work-item",
-  "page",
-  "editor",
-  "navigation",
-  "project",
-  "power-k",
-  "settings",
-  "home",
-  "notification",
-  "cycle",
-  "module",
-  "stickies",
-  "empty-state",
-  "inbox",
-  "wiki",
-]);
+const translations = createTranslationClient();
 export const t = (key: string, values?: Record<string, unknown>) => translations.instance.t(key, values);
 
 export async function startSurface(component: Component<{ boot: Boot }>) {

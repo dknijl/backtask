@@ -15,10 +15,6 @@ final class ResetMemberPassword extends Command
 
     public function handle(): int
     {
-        if (config('plane.runtime') !== 'native') {
-            $this->error('Run this command in the native application.');
-            return self::FAILURE;
-        }
         $user = PlaneUser::where('email', mb_strtolower(trim($this->argument('email'))))->where('is_bot', false)->first();
         if (!$user) {
             $this->error('Member account not found.');

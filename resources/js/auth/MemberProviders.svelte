@@ -1,6 +1,5 @@
 <script lang="ts">
-  import { toStore } from "svelte/store";
-  import Providers from "../../../packages/blocks/src/auth/svelte/Providers.svelte";
+  import Providers from "./Providers.svelte";
   import { t } from "../surface";
   import google from "./brand/google-logo.svg?url";
   import github from "./brand/github-black.png?url";
@@ -22,7 +21,7 @@
     divider: boolean;
     next: string | null;
   } = $props();
-  const options = toStore(() => ({
+  const options = $derived({
     compact,
     divider: divider ? t("common.or") : "",
     providers: [
@@ -48,6 +47,6 @@
               (next ? "?" + new URLSearchParams({ next_path: next }) : "")
           ),
       })),
-  }));
+  });
 </script>
-{#if $options.providers.length}<div class="member-providers"><Providers {options}/></div>{/if}
+{#if options.providers.length}<div class="member-providers"><Providers {options}/></div>{/if}

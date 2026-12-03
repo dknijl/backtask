@@ -8,8 +8,8 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { newPageSnapshot } from "../../resources/js/pages/document.ts";
 
-// Called only after frontend_reference.mjs has provisioned its own disposable SQLite instance.
-export async function captureGallery({context, gallerySession, origin, api, output, token, project, user, setClient}) {
+// Called only after frontend_screens.mjs has provisioned its own disposable SQLite instance.
+export async function captureGallery({context, gallerySession, origin, api, output, token, project, user}) {
   const workspace="/reference-team", projectPath=workspace+"/projects/"+project.id;
   const workspaceApi="/api/workspaces"+workspace, base=workspaceApi+"/projects/"+project.id+"/";
   async function save(path, data, method="POST") {
@@ -61,10 +61,8 @@ export async function captureGallery({context, gallerySession, origin, api, outp
   const signedOut=["/","/sign-up","/accounts/forgot-password","/accounts/reset-password","/god-mode/","/spaces/","/spaces/accounts/forgot-password","/spaces/accounts/reset-password","/spaces/issues/"+board.anchor]
     .map(route=>({pattern:"signed-out "+route.replace(board.anchor,":anchor"),route,kind:"anonymous"}));
   const report=[];
-  const compare=process.env.PLANE_UI_REFERENCE_GALLERY==="1"?["reference","native"]:["native"];
+  const client="native";
   async function capture(entries, offset) {
-  for(const client of compare){
-    setClient(client);
     for(const [device,viewport] of [["desktop",{width:1440,height:950}],["mobile",{width:390,height:844}]]){
       const deviceContext=await gallerySession(viewport);
       const folder=join(output,client+"-"+device+"-gallery");await mkdir(folder,{recursive:true});
@@ -108,19 +106,12 @@ export async function captureGallery({context, gallerySession, origin, api, outp
       console.log(client,device,entries.length,"render checks");
     }
   }
-  }
   await capture(screens,0);
   const memberCookies=await context.cookies();
   try {
     await context.clearCookies();
     await capture(signedOut,screens.length);
   } finally { await context.clearCookies(); await context.addCookies(memberCookies); }
-  for (const row of report.filter(row=>row.client==="reference" && (row.kind==="space_route" || row.route.startsWith("/spaces/")))) {
-    assert.doesNotMatch(row.text,/Yikes! That doesn't look good|Something went wrong/i,row.device+" "+row.route+" rendered the error boundary");
-    if (["/spaces/:workspaceSlug/:projectId","/spaces/issues/:anchor","signed-out /spaces/issues/:anchor"].includes(row.pattern)) {
-      assert.ok(row.text.includes("Reference work item") || examples.some(([name])=>row.text.includes(name)),row.device+" "+row.route+" missing published work items");
-    }
-  }
   const expectedErrors=new Set(["/*","/spaces/*","/god-mode/*"]);
   for (const row of report) assert.ok(row.image && !row.failure, row.client+" "+row.device+" "+row.pattern+" "+(row.failure || "capture"));
   for (const row of report.filter(r=>r.client==="native")) {

@@ -15,7 +15,7 @@ final class RepairIssueSequences extends Command
 
     public function handle(): int
     {
-        if (config('plane.runtime') !== 'native' || !preg_match('/^(.+)-([1-9][0-9]{0,9})$/D', $this->argument('identifier'), $parts)) {
+        if (!preg_match('/^(.+)-([1-9][0-9]{0,9})$/D', $this->argument('identifier'), $parts)) {
             $this->error('Use the native runtime and a project issue identifier such as TEAM-3.');
             return self::INVALID;
         }

@@ -13,7 +13,6 @@ final class BackfillCommentDescriptions extends Command
 
     public function handle(): int
     {
-        if (config('plane.runtime') !== 'native') return self::FAILURE;
         $total = 0;
         do {
             $written = DB::transaction(function () {

@@ -56,8 +56,15 @@ final class PersonalWorkspaceTest extends NativeDatabaseTestCase
         $this->requestAs($actor,'POST',$inbox.$note.'/archive/')->assertOk();
         $this->requestAs($actor,'GET',$inbox)->assertExactJson([]);
         $this->requestAs($actor,'GET',$inbox.'?archived=true')->assertJsonPath('0.title','Attention');
+        $this->requestAs($actor,'DELETE',$inbox.$note.'/archive/')->assertOk();
+        $this->requestAs($actor,'DELETE',$inbox.$note.'/read/')->assertOk();
+        $this->requestAs($actor,'GET',$inbox.'unread/')->assertJsonPath('total_unread_notifications_count',1);
+
         DB::table('workspace_members')->where('workspace_id',$ws)->where('member_id',$actor[0])->update(['is_active'=>false]);
         $this->requestAs($actor,'GET',$base.'stickies/')->assertForbidden();
+        $this->requestAs($actor,'POST',$inbox.$note.'/archive/')->assertForbidden();
+        $this->assertDatabaseHas('notifications',['id'=>$note,'archived_at'=>null,'read_at'=>null]);
+
         $this->requestAs($actor,'GET',$base.'workspace-members/me/')->assertForbidden();
     }
 

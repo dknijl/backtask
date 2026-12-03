@@ -3,8 +3,8 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  * See the LICENSE file for details.
  */
-import { THEME_OPTIONS } from "../../../packages/constants/src/themes";
-import { applyCustomTheme, clearCustomTheme } from "../../../packages/utils/src/theme/theme-application";
+import { THEME_OPTIONS } from "../theme/options";
+import { applyCustomTheme, clearCustomTheme } from "../theme/theme-application";
 
 export { THEME_OPTIONS };
 export type Palette = { primary: string; background: string; darkPalette: boolean };

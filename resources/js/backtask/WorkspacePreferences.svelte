@@ -1,7 +1,7 @@
 <script lang="ts">
   import {apiRequest} from "../auth/client";
   import {t} from "../surface";
-  import {SUPPORTED_LANGUAGES} from "../../../packages/i18n/src/constants/language";
+  import {SUPPORTED_LANGUAGES} from "../i18n/constants/language";
   let {path,manage,project=false}:{path:string;manage:boolean;project?:boolean}=$props();
   let revision=$state(0),busy=$state(false),message=$state("");
   const url=$derived(path+(project?"text-format/":"backtask-preferences/"));

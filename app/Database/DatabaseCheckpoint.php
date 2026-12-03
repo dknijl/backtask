@@ -86,7 +86,7 @@ final class DatabaseCheckpoint
         foreach ($db->table('instance_configurations')->where('is_encrypted', true)->whereNotNull('value')
             ->where('value', '!=', '')->select(['key', 'value'])->cursor() as $setting) {
             if (!config('plane_mail.django_key')) {
-                throw new RuntimeException('Adoption of encrypted settings requires the retained Django SECRET_KEY.');
+                throw new RuntimeException('Set SECRET_KEY to the original installation value before adopting encrypted settings.');
             }
             Settings::decrypt($setting->value);
         }

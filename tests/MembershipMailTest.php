@@ -20,12 +20,12 @@ final class MembershipMailTest extends TestCase
         config(['database.default' => 'sqlite', 'database.connections.sqlite.url' => null,
             'database.connections.sqlite.database' => ':memory:', 'plane_mail.use_instance_settings' => false,
             'plane_mail.defaults.EMAIL_HOST' => 'local.test', 'membership_mail.origin' => 'https://plane.test']);
-        $this->artisan('migrate', ['--force' => true])->assertSuccessful();
+        $this->artisan('migrate', ['--force' => true, '--path'=>'database/migrations'])->assertSuccessful();
         DB::statement('CREATE TABLE users (id TEXT, first_name TEXT, display_name TEXT, email TEXT, is_active BOOLEAN)');
         DB::statement('CREATE TABLE workspaces (id TEXT, name TEXT, slug TEXT, deleted_at TEXT)');
         DB::statement('CREATE TABLE projects (id TEXT, workspace_id TEXT, name TEXT, deleted_at TEXT)');
         DB::statement('CREATE TABLE workspace_member_invites (id TEXT, workspace_id TEXT, created_by_id TEXT, email TEXT,
-            token TEXT, message TEXT, accepted BOOLEAN, responded_at TEXT, deleted_at TEXT)');
+            expires_at timestamp, token TEXT, message TEXT, accepted BOOLEAN, responded_at TEXT, deleted_at TEXT)');
         DB::statement('CREATE TABLE project_member_invites AS SELECT *, NULL AS project_id FROM workspace_member_invites');
         DB::statement('CREATE TABLE project_members (id TEXT, workspace_id TEXT, project_id TEXT, member_id TEXT, is_active BOOLEAN, deleted_at TEXT)');
         DB::statement('CREATE TABLE workspace_members (workspace_id TEXT, member_id TEXT, is_active BOOLEAN, deleted_at TEXT)');

@@ -27,7 +27,7 @@ final class IssueDigest
                     ->orWhere('p.guest_view_all_features',true)->orWhereColumn('i.created_by_id','u.id');
             })->first(['i.id', 'i.name', 'i.sequence_id', 'p.id as project_id', 'p.identifier', 'w.slug', 'w.id as workspace_id', 'u.email']);
         $preferences = DB::table('user_notification_preferences')->where('user_id', $digest->receiver_id)
-            ->whereNull('deleted_at')->when(config('plane.runtime')==='native',fn($q)=>$q->whereNull('workspace_id')->whereNull('project_id'))->limit(2)->get();
+            ->whereNull('deleted_at')->whereNull('workspace_id')->whereNull('project_id')->limit(2)->get();
         if (!$issue || !$issue->email || $preferences->count() !== 1 || !\App\Backtask\Operations::acceptsDigest($issue->workspace_id)) {
             return null;
         }

@@ -24,7 +24,7 @@ final class NativeMagicController
             [$code, $message] = $error ?? [5005, 'INVALID_EMAIL'];
             return response()->json(['error_code' => $code, 'error_message' => $message], $code === 5900 ? 429 : 400);
         }
-        if ($codes->issueFor($email, $this->epoch(), 'laravel')->getStatusCode() === 429) {
+        if ($codes->issueFor($email, $this->epoch())->getStatusCode() === 429) {
             $new = !PlaneUser::where('email', $email)->exists();
             return response()->json(['error_code' => $new ? 5102 : 5100,
                 'error_message' => 'EMAIL_CODE_ATTEMPT_EXHAUSTED_SIGN_'.($new ? 'UP' : 'IN'), 'email' => $email], 400);

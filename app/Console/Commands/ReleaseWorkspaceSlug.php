@@ -13,7 +13,6 @@ final class ReleaseWorkspaceSlug extends Command
 
     public function handle(): int
     {
-        if (config('plane.runtime') !== 'native') return self::FAILURE;
         return DB::transaction(function () {
             $slug = trim($this->argument('slug'));
             $row = DB::table('workspaces')->where('slug',$slug)->lockForUpdate()->first();

@@ -18,7 +18,7 @@ final class CredentialInventory extends Command
         $tables = $this->option('admin-only') ? ['users', 'instances', 'instance_admins'] : ['users'];
         foreach ($tables as $table) {
             if (!Schema::hasTable($table)) {
-                $this->error('Run the Plane API database migrations before checking credentials.');
+                $this->error('Run php artisan migrate before checking credentials.');
                 return self::FAILURE;
             }
         }

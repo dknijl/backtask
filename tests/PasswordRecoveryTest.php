@@ -2,95 +2,102 @@
 
 namespace Tests;
 
+use App\Auth\CreateAccount;
 use App\Auth\DjangoPassword;
+use Illuminate\Mail\Transport\ArrayTransport;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Testing\TestResponse;
+use Tests\Feature\Rewrite\NativeDatabaseTestCase;
 
-final class PasswordRecoveryTest extends SessionTestCase
+final class PasswordRecoveryTest extends NativeDatabaseTestCase
 {
-    private const EMAIL = 'admin@example.test';
-    private const BRIDGE = 'test-only-service-token';
+    private ArrayTransport $mail;
+    private string $id;
+    private array $cookie;
+    private string $csrf;
 
-    public function test_transactional_reset_is_bound_to_mailbox_and_redeems_once(): void
+    protected function setUp(): void
     {
-        $this->resetRequest('issue', ['email' => 'old@example.test'])->assertUnauthorized();
-        $token = $this->issue();
-        $row = DB::table('laravel_password_reset_tokens')->first();
-        self::assertNotSame($token, $row->token_hash);
-        $this->resetRequest('issue', ['email' => self::EMAIL])->assertStatus(429);
-        $this->resetRequest('check', ['token' => $token])->assertNoContent();
-        $data = ['token' => $token, 'password' => 'fresh Example@A6!!!'];
-        $this->resetRequest('consume', $data)->assertNoContent();
-        $user = DB::table('users')->first();
-        self::assertTrue(DjangoPassword::matches($data['password'], $user->password));
+        parent::setUp();
+        DB::table('instances')->update(['is_setup_done'=>true]);
+        $this->id = CreateAccount::withPassword('reader@example.test', '!old', 'Test', '', '')->id;
+        config(['plane_mail.use_instance_settings'=>false, 'instance.flags.EMAIL_HOST'=>'relay.test',
+            'plane_mail.defaults.EMAIL_HOST'=>'relay.test', 'plane_mail.defaults.EMAIL_PORT'=>25,
+            'plane_mail.defaults.EMAIL_FROM'=>'sender@example.test']);
+        $this->mail = new ArrayTransport();
+        Mail::extend('smtp', fn () => $this->mail);
+        $form = $this->get('/auth/get-csrf-token/')->assertOk();
+        $this->csrf = $form->json('csrf_token');
+        $this->cookie = ['plane_form_token'=>$form->getCookie('plane_form_token', false)->getValue()];
+    }
+
+    private function postForm(string $path, array $fields): TestResponse
+    {
+        return $this->call('POST', '/auth/'.$path.'/', $fields + ['csrfmiddlewaretoken'=>$this->csrf], $this->cookie);
+    }
+
+    private function emailLink(string $email = 'reader@example.test'): array
+    {
+        $this->postForm('forgot-password', ['email'=>$email])->assertOk();
+        $before = $this->mail->messages()->count();
+        $this->artisan('queue:work', ['connection'=>'database','--queue'=>'auth-mail','--once'=>true,'--tries'=>1])->assertSuccessful();
+        self::assertCount($before+1, $this->mail->messages());
+        $message = $this->mail->messages()->last()->getOriginalMessage();
+        self::assertSame($email, $message->getTo()[0]->getAddress());
+        self::assertSame(1, preg_match('~https?://[^\s]+~', $message->getTextBody(), $matches));
+        parse_str(parse_url($matches[0], PHP_URL_QUERY), $fields);
+        self::assertSame($email, $fields['email']);
+        return $fields;
+    }
+
+    private function reset(array $link, string $password = 'fresh Example@A6!!!'): TestResponse
+    {
+        return $this->postForm('reset-password/'.$link['uidb64'].'/'.$link['token'], ['password'=>$password]);
+    }
+
+    public function test_delivered_link_redeems_once_without_disclosing_a_token_in_the_public_response(): void
+    {
+        $link = $this->emailLink();
+        $row = DB::table('laravel_password_reset_tokens')->sole();
+        self::assertSame(hash('sha256', $link['token']), $row->token_hash);
+        $this->postForm('forgot-password', ['email'=>'reader@example.test'])->assertOk()->assertJsonMissingPath('token');
+        $this->assertDatabaseCount('laravel_mail_jobs', 0);
+        $this->reset($link, 'abc')->assertRedirectContains('PASSWORD_TOO_WEAK');
+        $this->reset($link)->assertRedirectContains('success=True');
+        $user = DB::table('users')->where('id', $this->id)->first();
+        self::assertTrue(DjangoPassword::matches('fresh Example@A6!!!', $user->password));
         self::assertTrue((bool) $user->is_email_verified);
         self::assertFalse((bool) $user->is_password_autoset);
-        self::assertSame(0, DB::table('laravel_password_reset_tokens')->count());
-        $this->resetRequest('consume', $data)->assertUnauthorized();
-        $this->resetRequest('check', ['token' => 'old-django-token'])->assertUnauthorized();
+        $this->reset($link)->assertRedirectContains('INVALID_PASSWORD_TOKEN');
     }
 
-    public function test_rotating_token_password_email_or_expiry_invalidates_old_link(): void
+    public function test_rotating_email_password_or_expiry_invalidates_delivered_links(): void
     {
-        $first = $this->issue();
+        $first = $this->emailLink();
         $this->travel(61)->seconds();
-        $second = $this->issue();
-        $this->resetRequest('check', ['token' => $first])->assertUnauthorized();
-        $this->resetRequest('check', ['token' => $second])->assertNoContent();
-        DB::table('users')->update(['email' => 'changed@example.test']);
-        $this->resetRequest('check', ['token' => $second])->assertUnauthorized();
-        $third = $this->issue('changed@example.test');
-        DB::table('users')->update(['password' => self::passwordHash('replacement')]);
-        $this->resetRequest('check', ['token' => $third])->assertUnauthorized();
-        $fourth = $this->issue('changed@example.test');
-        $this->travel(3599)->seconds();
-        $this->resetRequest('check', ['token' => $fourth])->assertNoContent();
-        $this->travel(1)->second();
-        $this->resetRequest('consume', ['token' => $fourth, 'password' => 'fresh Example@A6!!!'])->assertUnauthorized();
+        $second = $this->emailLink();
+        $this->reset($first)->assertRedirectContains('INVALID_PASSWORD_TOKEN');
+        DB::table('users')->where('id',$this->id)->update(['email'=>'changed@example.test']);
+        $this->reset($second)->assertRedirectContains('INVALID_PASSWORD_TOKEN');
+        $third = $this->emailLink('changed@example.test');
+        DB::table('users')->where('id',$this->id)->update(['password'=>'!changed']);
+        $this->reset($third)->assertRedirectContains('INVALID_PASSWORD_TOKEN');
+        $fourth = $this->emailLink('changed@example.test');
+        $this->travel(3600)->seconds();
+        $this->reset($fourth)->assertRedirectContains('INVALID_PASSWORD_TOKEN');
     }
 
-    public function test_pending_publish_retries_the_same_link_and_stale_ack_cannot_replace_another(): void
+    public function test_mail_queue_failure_rolls_back_the_token_and_allows_retry(): void
     {
-        $request = ['email' => self::EMAIL];
-        $token = $this->resetRequest('issue', $request)->assertOk()->json('token');
-        $this->assertSame($token, $this->resetRequest('issue', $request)->assertOk()->json('token'));
-        $this->resetRequest('queued', ['token' => $token])->assertNoContent();
-        $this->resetRequest('issue', $request)->assertStatus(429);
-        $this->travel(61)->seconds();
-        $next = $this->resetRequest('issue', $request)->assertOk()->json('token');
-        $this->assertNotSame($token, $next);
-        $this->resetRequest('queued', ['token' => $token])->assertNoContent();
-        $this->assertSame($next, $this->resetRequest('issue', $request)->assertOk()->json('token'));
-    }
-
-    public function test_issue_and_laravel_queue_commit_together_and_retry_after_queue_failure(): void
-    {
-        $payload = ['email' => self::EMAIL, 'mail_site' => 'https://plane.test/spaces/'];
-        DB::statement("CREATE TRIGGER blocked_queue BEFORE INSERT ON laravel_mail_jobs BEGIN SELECT RAISE(ABORT, 'queue unavailable'); END");
-        $this->resetRequest('issue', $payload)->assertServerError();
-        $this->assertSame(0, DB::table('laravel_password_reset_tokens')->count());
-        $this->assertSame(0, DB::table('laravel_mail_deliveries')->count());
-        DB::statement('DROP TRIGGER blocked_queue');
-        $this->resetRequest('issue', $payload)->assertStatus(202);
-        $this->resetRequest('issue', $payload)->assertStatus(429);
-        $this->assertSame(1, DB::table('laravel_mail_jobs')->count());
-        $this->assertSame(1, DB::table('laravel_password_reset_tokens')->count());
-    }
-
-    private function issue(string $email = self::EMAIL): string
-    {
-        $token = $this->resetRequest('issue', ['email' => $email])->assertOk()->json('token');
-        $this->resetRequest('queued', ['token' => $token])->assertNoContent();
-        return $token;
-    }
-
-    private function resetRequest(string $action, array $body): TestResponse
-    {
-        $this->refreshApplication();
-        return $this->call('POST', '/internal/auth/member-reset-'.$action, [], [], [], [
-            'CONTENT_TYPE' => 'application/json',
-            'HTTP_ACCEPT' => 'application/json',
-            'HTTP_AUTHORIZATION' => 'Bearer '.self::BRIDGE,
-        ], json_encode($body + ['user_id' => self::USER], JSON_THROW_ON_ERROR));
+        DB::statement('ALTER TABLE laravel_mail_jobs RENAME TO unavailable_mail_jobs');
+        try {
+            $this->postForm('forgot-password',['email'=>'reader@example.test'])->assertServerError();
+            $this->assertDatabaseCount('laravel_password_reset_tokens', 0);
+            $this->assertDatabaseCount('laravel_mail_deliveries', 0);
+        } finally {
+            DB::statement('ALTER TABLE unavailable_mail_jobs RENAME TO laravel_mail_jobs');
+        }
+        $this->reset($this->emailLink())->assertRedirectContains('success=True');
     }
 }

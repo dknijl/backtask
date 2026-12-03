@@ -238,7 +238,7 @@ def main():
             tmp, os.environ.get("PLANE_TEST_GITEA", "gitea"), origin + "/auth/gitea/callback/", stack, log)
         smtp, inbox = free_port(), free_port()
         pg_port = str(free_port())
-        env = {**os.environ, "APP_ENV": "testing", "PLANE_RUNTIME": "native", "APP_URL": origin, "WEB_URL": origin,
+        env = {**os.environ, "APP_ENV": "testing", "APP_URL": origin, "WEB_URL": origin,
                "APP_KEY": "base64:" + base64.b64encode(secrets.token_bytes(32)).decode(),
                "LARAVEL_STORAGE_PATH": str(tmp / "storage"), "PLANE_STORAGE_PATH": str(tmp / "plane"), "DB_CONNECTION": "pgsql", "DB_URL": "",
                "DB_DATABASE": "postgres", "DB_USERNAME": "plane", "DB_HOST": directory, "DB_PORT": pg_port,

@@ -19,7 +19,7 @@ final class WorkItemContractTest extends NativeDatabaseTestCase
 
     public function test_restored_owner_and_guest_match_django_responses_on_both_aliases(): void
     {
-        $reads = json_decode(file_get_contents(base_path('docs/rewrite-inventory/reference/work-item-reads.json')), true, flags: JSON_THROW_ON_ERROR);
+        $reads = json_decode(file_get_contents(base_path('tests/rewrite/fixtures/work-item-reads.json')), true, flags: JSON_THROW_ON_ERROR);
         foreach ($reads as $read) {
             foreach (['work-items', 'issues'] as $alias) {
                 $url = str_replace('/work-items/', "/$alias/", $read['path']);

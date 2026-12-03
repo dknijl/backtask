@@ -9,31 +9,20 @@ use PHPUnit\Framework\Attributes\DataProvider;
 final class AdminSessionTest extends SessionTestCase
 {
     private const ADMIN = '/api/instances/admins/';
-    private const BRIDGE = '/internal/auth/admin-session';
     private const COOKIE = 'plane_admin_session';
 
-    public function test_rotated_cookie_introspects_without_writes_and_logout_revokes_it(): void
+    public function test_rotated_cookie_authenticates_current_admin_and_logout_revokes_it(): void
     {
         [$token, $anonymousCookie] = $this->csrf();
         $cookie = $this->signIn($token, $anonymousCookie);
-        $this->bridge($anonymousCookie)->assertUnauthorized();
-        $before = DB::table('laravel_admin_sessions')->get()->toArray();
-        $response = $this->bridge($cookie)->assertOk()->assertJsonPath('user_id', self::USER)
-            ->assertJsonPath('audience', 'instance-admin');
-        $this->assertIsInt($response->json('expires_at'));
-        $this->assertGreaterThan(time(), $response->json('expires_at'));
-        $this->assertEmpty($response->headers->getCookies());
-        $this->assertEquals($before, DB::table('laravel_admin_sessions')->get()->toArray());
-        $this->bridge($cookie, 'wrong-service')->assertForbidden();
-        $this->bridge('invalid-cookie')->assertUnauthorized();
-        $this->http('POST', self::BRIDGE, [], ['session-id' => $cookie], [
-            'HTTP_AUTHORIZATION' => 'Bearer test-only-service-token',
-        ])->assertUnauthorized();
+        $this->currentAdmin($anonymousCookie)->assertUnauthorized();
+        $this->currentAdmin($cookie)->assertOk()->assertJsonPath('id', self::USER);
+        $this->currentAdmin('invalid-cookie')->assertUnauthorized();
         $this->http('POST', self::ADMIN.'sign-out/', [], [self::COOKIE => $cookie])->assertStatus(419);
         [$token, $cookie] = $this->csrf($cookie);
         $this->http('POST', self::ADMIN.'sign-out/', ['csrfmiddlewaretoken' => $token], [self::COOKIE => $cookie])
             ->assertRedirect('https://plane.test/god-mode/');
-        $this->bridge($cookie)->assertUnauthorized();
+        $this->currentAdmin($cookie)->assertUnauthorized();
     }
 
     #[DataProvider('revocations')]
@@ -41,7 +30,7 @@ final class AdminSessionTest extends SessionTestCase
     {
         $cookie = $this->signIn(...$this->csrf());
         DB::table($table)->update($attributes);
-        $this->bridge($cookie)->assertUnauthorized();
+        $this->currentAdmin($cookie)->assertUnauthorized();
     }
 
     public static function revocations(): array
@@ -69,7 +58,7 @@ final class AdminSessionTest extends SessionTestCase
     {
         $cookie = $this->signIn(...$this->csrf());
         $this->travel(61)->minutes();
-        $this->bridge($cookie)->assertUnauthorized();
+        $this->currentAdmin($cookie)->assertUnauthorized();
     }
 
     public function test_missing_csrf_wrong_password_and_non_admin_do_not_sign_in(): void
@@ -84,7 +73,7 @@ final class AdminSessionTest extends SessionTestCase
             }
             $this->http('POST', self::ADMIN.'sign-in/', $input + ['_token' => $token], [self::COOKIE => $cookie])
                 ->assertRedirectContains('error_message=ADMIN_AUTHENTICATION_FAILED');
-            $this->bridge($cookie)->assertUnauthorized();
+            $this->currentAdmin($cookie)->assertUnauthorized();
         }
     }
 
@@ -114,11 +103,8 @@ final class AdminSessionTest extends SessionTestCase
         return $response->getCookie(self::COOKIE, false)->getValue();
     }
 
-    private function bridge(string $cookie, string $serviceToken = 'test-only-service-token'): TestResponse
+    private function currentAdmin(string $cookie): TestResponse
     {
-        return $this->http('POST', self::BRIDGE, [], [self::COOKIE => $cookie], [
-            'HTTP_AUTHORIZATION' => 'Bearer '.$serviceToken,
-        ]);
+        return $this->http('GET', self::ADMIN.'me/', [], [self::COOKIE => $cookie]);
     }
-
 }

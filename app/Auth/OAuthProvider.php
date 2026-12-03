@@ -128,7 +128,7 @@ final class OAuthProvider
                         : (is_numeric($refreshExpires) ? gmdate(DATE_ATOM, (int) $refreshExpires) : null)],
             ];
         } catch (ConnectionException) {
-            // An upstream response or exception can include codes or tokens. Only the public error code crosses the bridge.
+            // An upstream response or exception can include codes or tokens. Return only the public error code.
             throw $this->failure();
         }
     }

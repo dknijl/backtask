@@ -9,9 +9,6 @@ $root = dirname(__DIR__, 2);
 require $root.'/vendor/autoload.php';
 $app = require $root.'/bootstrap/app.php';
 $app->make(Kernel::class)->bootstrap();
-if (config('plane.runtime') !== 'native') {
-    throw new RuntimeException('Select the native application for the route inventory.');
-}
 $routes = app('router')->getRoutes();
 $source = fopen($root.'/docs/rewrite-inventory/backend.csv', 'r');
 $header = fgetcsv($source, escape: '');
@@ -49,7 +46,7 @@ while (($record = fgetcsv($source, escape: '')) !== false) {
     }, $pattern);
     foreach (array_diff(explode('|', $row['methods_or_trigger']), ['HEAD', 'OPTIONS']) as $method) {
         $probes++;
-        $entry = $reference[$row['work_package']][$row['contract']][$method] ?? throw new RuntimeException('Regenerate reference-methods.csv from the retained Django routes.');
+        $entry = $reference[$row['work_package']][$row['contract']][$method] ?? throw new RuntimeException('Missing method classification in the frozen API inventory.');
         $sample = str_starts_with($method, 'ANY ') ? 'GET' : $method;
         try {
             $request = Request::create($path, $sample);

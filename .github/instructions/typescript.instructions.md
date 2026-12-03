@@ -10,7 +10,6 @@ When writing TypeScript code, prioritize using modern features and best practice
 ## Global Themes Across 5.x
 
 1. **This repo uses legacy decorators.**
-   `@plane/decorators`, `@plane/logger` and `apps/live` enable `experimentalDecorators` (with `emitDecoratorMetadata` and `reflect-metadata`), and the controllers read their routes through `reflect-metadata`. Keep using that style there; do not mix in TC39 standard decorators, which also do not support parameter decorators.
 
 2. **Type system is more precise and less noisy.**
    Major work went into narrowing, control flow analysis, error messages, and new helpers like `NoInfer`, inferred predicates, and better `undefined`/`never`/uninitialized checks.
@@ -19,7 +18,7 @@ When writing TypeScript code, prioritize using modern features and best practice
    Options like `--moduleResolution bundler`, `--module nodenext`/`node18`, `--rewriteRelativeImportExtensions`, `--erasableSyntaxOnly`, and `--verbatimModuleSyntax` are about playing nicely with ESM, Node 18+/22+, direct TypeScript execution, and bundlers.
 
 4. **The standard library keeps tracking modern JS.**
-   Support for new ES features (iterator helpers, `Object.groupBy`/`Map.groupBy`, new Set/ES2024 APIs) shows up as type declarations and sometimes extra checks (regex syntax checking, etc.). Whether you can use them depends on the package's `lib`: the shared presets in `packages/typescript-config` use `es2023` (`base.json`, `node-library.json`, `react-library.json`) and `ES2022` (`react-router.json`, used by the apps).
+The Svelte clients use the compiler and library targets in `tsconfig.frontend.json`.
 
 When generating or refactoring code, prefer these newer idioms, and avoid patterns that conflict with updated checks.
 
@@ -68,7 +67,7 @@ Only use these when the package's `lib` includes ES2024/ESNext; with the current
 
 ### Configuration & Tooling
 
-- **`--moduleResolution bundler` (5.0)**: Assume this resolution strategy for modern web projects (Vite, React Router, etc.). The apps use React Router framework mode on Vite; none uses Next.js.
+- **`--moduleResolution bundler` (5.0)**: Use the bundler resolution configured in the root TypeScript project for the Vite entries.
 - **`--erasableSyntaxOnly` (5.8)**: Be aware of this flag; avoid TypeScript-specific syntax that cannot be simply erased (like `enum`s or `namespaces`) if the project aims for maximum compatibility with tools like Node.js's `--strip-types`. Prefer `const` objects or unions over `enum`s if requested.
 
 ## Specific Coding Patterns

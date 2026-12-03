@@ -18,7 +18,6 @@ final class ManageAccess extends Command
 
     public function handle(): int
     {
-        if (config('plane.runtime') !== 'native') return $this->invalid('This command requires the native runtime.');
         $email = mb_strtolower(trim($this->argument('email')));
         if (!filter_var($email,FILTER_VALIDATE_EMAIL)) return $this->invalid('Supply an existing account email.');
         try {

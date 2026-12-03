@@ -12,10 +12,6 @@ final class AutomateIssues extends Command
 
     public function handle(IssueAutomations $automations): int
     {
-        if (config('plane.runtime') !== 'native') {
-            $this->error('This command requires the native Plane runtime.');
-            return self::FAILURE;
-        }
         $count = match ($this->argument('operation')) {
             'intake' => $automations->wakeIntakes(),
             'projects' => $automations->updateInactiveIssues(),

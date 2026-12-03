@@ -9,8 +9,7 @@
     "noEmit": true,
     "allowJs": true,
     "allowImportingTsExtensions": true,
-    "skipLibCheck": true,
-    "paths": { "@plane/i18n/client": ["./packages/i18n/src/client.ts"] }
+    "skipLibCheck": true
   },
   "include": ["vite.config.ts", "resources/js/**/*.ts", "resources/js/**/*.svelte"]
 }

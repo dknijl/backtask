@@ -11,4 +11,5 @@ mkdir "$stage/plane-native"
 source "$dist/distribution.sh"
 copy_distribution "$stage/plane-native"
 printf 'PLANE_LAYOUT=postgres\nPLANE_NATIVE_IMAGE=makeplane/plane-native:%s\n' "$tag" > "$stage/plane-native/bundle.env"
-tar -czf "$archive" -C "$stage" plane-native
+cp "$dist/../../setup.sh" "$stage/setup.sh"
+tar -czf "$archive" -C "$stage" setup.sh plane-native

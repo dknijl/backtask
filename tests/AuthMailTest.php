@@ -21,30 +21,19 @@ final class AuthMailTest extends TestCase
         parent::setUp();
         config(['database.default' => 'sqlite', 'database.connections.sqlite.url' => null,
             'database.connections.sqlite.database' => ':memory:']);
-        $this->artisan('migrate', ['--force' => true])->assertSuccessful();
+        $this->artisan('migrate', ['--force' => true, '--path'=>'database/migrations'])->assertSuccessful();
     }
 
-    public function test_private_submission_queues_one_encrypted_job_for_the_same_challenge(): void
+    public function test_authentication_queue_queues_one_encrypted_job_for_the_same_challenge(): void
     {
         $payload = ['kind' => 'magic', 'to' => 'member@example.test', 'code' => '12345678'];
-        $path = '/internal/auth/mail';
-        $this->postJson($path, $payload)->assertForbidden();
-        $this->withToken(config('plane.bridge_token'))->postJson($path, $payload)->assertAccepted();
-        $this->postJson($path, $payload)->assertAccepted();
-        AuthMailQueue::enqueue(array_reverse($payload, true));
-        $this->assertDatabaseCount('laravel_mail_jobs', 1);
+        AuthMailQueue::enqueue($payload);
+        AuthMailQueue::enqueue($payload);
         $job = DB::table('laravel_mail_jobs')->sole();
         $this->assertSame('auth-mail', $job->queue);
         $this->assertStringNotContainsString('member@example.test', $job->payload);
         $this->assertStringNotContainsString('12345678', $job->payload);
         $this->assertDatabaseCount('laravel_mail_deliveries', 1);
-    }
-
-    public function test_invalid_challenges_do_not_enqueue_mail(): void
-    {
-        $this->withToken(config('plane.bridge_token'))->postJson('/internal/auth/mail',
-            ['kind' => 'magic', 'to' => 'member@example.test', 'code' => 'abc'])->assertUnprocessable();
-        $this->assertDatabaseCount('laravel_mail_jobs', 0);
     }
 
     public function test_worker_reads_current_database_settings_with_environment_fallback(): void

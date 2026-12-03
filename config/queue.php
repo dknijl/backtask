@@ -13,7 +13,7 @@ return [
     ],
     'failed' => [
         'driver' => 'database-uuids',
-        'database' => env('DB_CONNECTION', env('PLANE_RUNTIME') === 'pilot' ? 'pgsql' : 'sqlite'),
+        'database' => env('DB_CONNECTION', 'sqlite'),
         'table' => 'laravel_mail_failed_jobs',
     ],
 ];

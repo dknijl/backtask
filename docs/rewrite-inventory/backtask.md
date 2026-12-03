@@ -2,7 +2,7 @@
 
 新規ワークスペースと、まだ設定を保存していない既存ワークスペースでは、Backlog互換モードがオンになり、プロジェクト用の左メニューが表示される。管理者は「ワークスペース設定 → 一般」でオフにして標準のPlane画面に切り替えられる。保存済みのオン・オフはそのまま適用される。課題とメンバーシップは標準画面と同じデータを参照する。切り替えはワークスペースごとにLaravelで保存する。
 
-実装対象はこの作業ツリーのルートLaravelとSvelteで、比較元のGitリビジョンは `3c7712eada85ef1014d0e2dae5b2f21ce5275d16`。ルートのComposerとnpmのlockfileで依存を固定している。Laravelがアクセス権を確認してBladeから画面データを渡し、ViteでビルドしたSvelteのWeb、Admin、Spaceの各エントリーがブラウザーで描画する。[起動手順](local.md)・[画面の起動処理](../../resources/js/surface.ts)・[標準Planeとの比較](frontend-reference.md)
+実装対象はルートのLaravelとSvelteで、旧実装と比較する場合は [591be89](https://github.com/dknijl/backtask/tree/591be89b0ef2ca8c1e5d25897bb7a87b8612926d/apps) を参照。ルートのComposerとnpmのlockfileで依存を固定している。Laravelがアクセス権を確認してBladeから画面データを渡し、ViteでビルドしたSvelteのWeb、Admin、Spaceの各エントリーがブラウザーで描画する。[起動手順](local.md)・[画面の起動処理](../../resources/js/surface.ts)・[標準Planeとの比較](frontend-reference.md)
 
 ## 照合条件
 

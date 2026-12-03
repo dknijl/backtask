@@ -50,7 +50,6 @@ try {
     WEB_URL: origin,
     ADMIN_BASE_URL: origin,
     SPACE_BASE_URL: origin,
-    PLANE_RUNTIME: "native",
     DB_CONNECTION: "sqlite",
     DB_DATABASE: join(storage, "framework/plane/database.sqlite"),
     DB_URL: "",

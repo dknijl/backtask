@@ -23,7 +23,7 @@ final class DemoWorkspace extends Command
     {
         $slug = mb_strtolower(trim($this->argument('slug')));
         $name = trim($this->option('name'));
-        if (config('plane.runtime') !== 'native' || !preg_match('/^[a-z0-9_-]{1,48}$/D',$slug) || in_array($slug,Workspaces::RESERVED,true)
+        if (!preg_match('/^[a-z0-9_-]{1,48}$/D',$slug) || in_array($slug,Workspaces::RESERVED,true)
             || !preg_match('/[\p{L}\p{N}]/u',$name) || mb_strlen($name) > 80) {
             $this->error('Supply a new workspace slug and a name of up to 80 characters.');
             return self::FAILURE;

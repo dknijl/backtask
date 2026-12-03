@@ -1,7 +1,0 @@
-# Imported inside the /api handler, ahead of its Django fallback. Laravel
-# handles the allowed HTTP methods on these exact public paths.
-@laravel_admin_auth {
-	path /api/instances/admins/csrf/ /api/instances/admins/sign-in/ /api/instances/admins/sign-out/
-	expression `"{$PLANE_ADMIN_AUTH_DRIVER:django}" == "laravel"`
-}
-reverse_proxy @laravel_admin_auth {$PLANE_LARAVEL_URL:http://laravel:8080}

@@ -16,7 +16,6 @@ final class InvitationLifetime
     /** Older native and adopted invitations have no expiration date. */
     public static function active(Builder $query, string $alias = ''): Builder
     {
-        if (config('plane.runtime') !== 'native') return $query;
         $column=$alias ? $alias.'.expires_at' : 'expires_at';
         return $query->where(fn ($q) => $q->whereNull($column)->orWhere($column,'>',now()));
     }
