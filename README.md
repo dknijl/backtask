@@ -28,7 +28,7 @@ python3 -m venv .venv
 .venv/bin/pip install 'markitdown[pdf,docx,xlsx,pptx]==0.1.6'
 ```
 
-`php artisan serve` を実行し、[管理画面](http://127.0.0.1:8000/god-mode/) で管理者を登録します。その後、[Plane](http://127.0.0.1:8000/) でワークスペースを作成します。
+`php artisan serve` を実行し、[管理画面](http://127.0.0.1:8000/god-mode/) で管理者を登録します。その後、[BackTask](http://127.0.0.1:8000/) でワークスペースを作成します。
 
 ## ライセンス
 
