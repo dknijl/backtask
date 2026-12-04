@@ -1,4 +1,4 @@
-# Plane
+# BackTask
 
 Laravel・Svelte・SQLiteで動くプロジェクト管理ツールです。チームで課題、Wiki、添付ファイルを共有できます。Backlog互換モードは既定で有効で、ワークスペース設定から切り替えられます。
 
