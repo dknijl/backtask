@@ -1,6 +1,6 @@
 # UbuntuでのDocker EngineとComposeの導入
 
-OfficeプレビューはDocker EngineとDocker Compose v2を使います。Ubuntu 26.04で、Laravelを実行するユーザーにDockerを使わせる手順です。Ubuntu以外の環境では、[Docker公式のインストール手順](https://docs.docker.com/engine/install/)を参照してください。
+OfficeプレビューはDocker EngineとDocker Compose v2を使います。Ubuntu 26.04での導入手順です。Ubuntu以外の環境では、[Docker公式のインストール手順](https://docs.docker.com/engine/install/)を参照してください。
 
 ## Docker公式APTリポジトリを登録してインストール
 
@@ -25,25 +25,11 @@ docker compose version
 sudo docker run hello-world
 ```
 
-## Laravelを実行するユーザーからDockerを使う
+## プレビューと添付本文の検索を起動する
 
-Officeプレビューの起動スクリプトは `docker compose` を実行するため、Laravelと同じユーザーにDockerデーモンへのアクセス権が必要です。次のコマンドでユーザーを `docker` グループに追加します。
-
-```sh
-sudo usermod -aG docker "$USER"
-```
-
-いったんログアウトして再ログインした後、権限を確認します。
+リポジトリのルートから起動します。Docker の操作には sudo を使い、文書変換には PHP の実行ユーザーを使います。PHP-FPM のユーザー指定や既存環境の復旧手順は[インストール手順](../../README.md#インストール手順)を参照してください。
 
 ```sh
-docker run hello-world
-docker compose version
-```
-
-> **注意:** `docker` グループのメンバーには実質的にroot相当の権限が付与されます。信頼できるユーザーだけを追加してください。グループ権限を付与しない場合は、Docker公式ドキュメントの[Rootless mode](https://docs.docker.com/engine/security/rootless/)を検討してください。
-
-準備ができたら、リポジトリのルートからLaravelを実行するユーザーで起動します。
-
-```sh
-./deployments/onlyoffice/start.sh
+sudo apt install python3-venv acl
+sudo ./deployments/onlyoffice/start.sh
 ```

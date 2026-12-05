@@ -84,6 +84,8 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+      - name: Verify recovery from a root-owned Office spool
+        run: sudo sh tests/Runtime/onlyoffice-start.sh
       - name: Open private Office documents and PDFs in Chromium
         run: |
           composer install --no-interaction --prefer-dist

@@ -16,19 +16,20 @@ SQLite は追加設定なしで使えます。`composer run setup` が依存関�
 
 **旧版からの更新時**は既存のキーと接続先を引き継いでください。旧版が生成した `storage/framework/plane/app.key` を使っている場合は、その内容を `.env` の `APP_KEY` に設定します。旧配置の SQLite を使う場合は、そのファイルの絶対パスを `DB_DATABASE` に設定してから `php artisan migrate` を実行してください。
 
-**Officeプレビュー**を使う場合は、Docker EngineとComposeを導入し、Laravelと同じユーザーで以下を実行します。ONLYOFFICEは専用ディレクトリを介してOffice文書をPDFに変換します。PDFのプレビューはLaravelとSvelteだけで使えます。[Dockerの導入手順](https://docs.docker.com/engine/install/ubuntu/)
+**Office 文書のプレビューと添付本文の検索**を使う場合は、Docker Engine と Compose を用意し、次を実行します。初回の導入にも、以前の起動で変換用ディレクトリが root 所有になった場合の復旧にも同じコマンドを使えます。[Ubuntu の Docker 導入手順](deployments/onlyoffice/docker-ubuntu.md)
 
 ```sh
-./deployments/onlyoffice/start.sh
+sudo apt install python3-venv acl
+sudo ./deployments/onlyoffice/start.sh
 ```
 
-**MarkItDownで添付本文を検索**する場合は、以下も実行します。標準のPHP抽出は追加設定なしで使えます。
+既定では sudo を呼んだユーザーで変換します。PHP-FPM を使う場合は、このサイトのプールに設定したユーザーとグループを指定してください。たとえばプールの設定が `user = www-data`、`group = www-data` の場合は、次のコマンドを使います。
 
 ```sh
-sudo apt install python3-venv
-python3 -m venv .venv
-.venv/bin/pip install 'markitdown[pdf,docx,xlsx,pptx]==0.1.6'
+sudo ./deployments/onlyoffice/start.sh --php-user www-data:www-data
 ```
+
+スクリプトは ONLYOFFICE の共有ディレクトリの権限を整え、ワーカーを起動します。MarkItDown は既存の Python 仮想環境を検査し、不足している依存関係をインストールします。最後に指定した PHP ユーザーでテスト用 DOCX を開き、PDF 変換と本文抽出の両方を確認します。既に動作中の Laravel キューワーカーには再起動して新しい設定を読み込ませてください。どちらの機能も接続先 URL の設定は不要です。[保存先の変更とコンテナ構成](deployments/onlyoffice/README.md)
 
 `php artisan serve` を実行し、[管理画面](http://127.0.0.1:8000/god-mode/) で管理者を登録します。その後、[Backtask](http://127.0.0.1:8000/) でワークスペースを作成します。
 

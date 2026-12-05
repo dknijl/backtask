@@ -4,7 +4,11 @@ The preview worker runs the ONLYOFFICE Docs file converter (x2t) in a Linux cont
 
 ## Local SQLite installation
 
-Install Docker Engine and Docker Compose. From the checkout, run `./deployments/onlyoffice/start.sh` as the user who runs `php artisan serve`. It creates `storage/framework/plane/onlyoffice` with private permissions and waits for the worker to become healthy. The image supports Linux amd64 and arm64.
+Install Docker Engine, Compose, Python 3 with venv support, and Laravel's Composer dependencies. Run `sudo ./deployments/onlyoffice/start.sh` from the checkout. With PHP-FPM, pass the pool identity, for example `--php-user www-data:www-data`. The launcher defaults to the invoking user under sudo. It repairs the private spool and starts the worker with the selected numeric IDs. On Linux, install `acl` if the PHP user needs traversal of the default spool's parent directory.
+
+The launcher also checks MarkItDown and its PDF, DOCX, XLSX and PPTX dependencies. The default environment is `.venv` in the checkout. If it needs replacement, the previous environment is kept under `.venv-backup.*/.venv`. To use an existing virtualenv, set `PLANE_MARKITDOWN_PYTHON` in Laravel's environment to its Python executable. The PHP and indexing users must be able to run that interpreter. Restart long-running indexing workers after changing their configuration.
+
+A successful run prints both `ONLYOFFICE converted the test DOCX to PDF.` and `MarkItDown extracted the test DOCX text.` The checks run as the selected PHP user and use Laravel's configured spool. If Compose fails to start the service, the launcher prints the container status and recent logs.
 
 To stop this instance, run `docker stop plane-preview-onlyoffice-1`. Run the start script again to resume it.
 
@@ -15,9 +19,10 @@ Mount a private host directory into the **web** container at `/var/www/plane/sto
 For example, after adding `/srv/plane-preview:/var/www/plane/storage/framework/plane/onlyoffice` to the web service's volumes and recreating the web container, start the separate preview service on the same host:
 
 ```sh
-sudo install -d -m 0700 -o 33 -g 33 /srv/plane-preview
-ONLYOFFICE_PREVIEW_SPOOL=/srv/plane-preview PLANE_PREVIEW_UID=33 PLANE_PREVIEW_GID=33 ./deployments/onlyoffice/start.sh
+sudo env ONLYOFFICE_PREVIEW_SPOOL=/srv/plane-preview PLANE_PREVIEW_UID=33 PLANE_PREVIEW_GID=33 ./deployments/onlyoffice/start.sh --worker-only
 ```
+
+Worker-only mode prepares the host spool and waits for the converter heartbeat. Install MarkItDown inside the Laravel indexing container in this layout.
 
 If Laravel uses a different path **inside** its container, set `ONLYOFFICE_PREVIEW_SPOOL` in its environment to that path as well. Each web replica needs access to an active preview worker through its local spool. A worker processes one conversion at a time. Only the web service and the converter operating on its behalf should have access to their shared directory.
 
