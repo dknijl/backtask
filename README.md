@@ -52,17 +52,10 @@ php artisan queue:work database --queue=domain --stop-when-empty
 
 日本語の報告書には、本文に明朝体の **Noto Serif CJK JP**、見出しにゴシック体の **Noto Sans CJK JP** が使えます。Word で本文と見出しのスタイルを編集し、それぞれの日本語用フォントにこの名前を指定すると、プレビューでも同じ書体を使えます。
 
-フォントは PDF を作る ONLYOFFICE コンテナに入れます。[変換用 Dockerfile](deployments/onlyoffice/Dockerfile) の `FROM onlyoffice/documentserver` 行の直後、フォント一覧を生成する `RUN dir=...` より前に次を追加してください。
-
-```dockerfile
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends fonts-noto-cjk \
-    && rm -rf /var/lib/apt/lists/*
-```
-
-リポジトリのルートで、普段と同じ PHP-FPM ユーザーとグループを指定して変換用イメージを再ビルドします。次は `www-data:www-data` の例です。
+変換用イメージのビルド時に両方のフォントが自動で入ります。既存環境では、本番のシェルでリポジトリのルートから最新版を取得し、PHP-FPM プールと同じユーザー・グループで再ビルドしてください。次は `www-data:www-data` の例です。
 
 ```sh
+git pull --ff-only origin main &&
 sudo ./deployments/onlyoffice/start.sh --php-user www-data:www-data
 ```
 
