@@ -65,7 +65,7 @@
     }
   }
 </script>
-<svelte:head><title>{t("project_settings."+kind+".heading")} · {identifier} · Plane</title></svelte:head>
+<svelte:head><title>{t("project_settings."+kind+".heading")} · {identifier} · Backtask</title></svelte:head>
 <section class="settings-panel catalog-settings"><h1>{t("project_settings."+kind+".heading")}</h1><p>{t("project_settings."+kind+".description")}</p>
 {#if error}<p role="alert">{error}</p>{/if}
 {#await entries}<p role="status">{t("loading")}</p>

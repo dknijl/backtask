@@ -23,7 +23,7 @@
     }catch{failed=true}finally{busy=false}
   }
 </script>
-<svelte:head><title>{t(prefix+(id?"modal.details":"title"))} · Plane</title></svelte:head>
+<svelte:head><title>{t(prefix+(id?"modal.details":"title"))} · Backtask</title></svelte:head>
 <div class="settings-panel"><div class="settings-title"><div><h1>{t(prefix+(id?"modal.details":"heading"))}</h1>{#if !id}<p>{t(prefix+"description")}</p>{/if}</div>
 {#if !id}<button onclick={()=>open("create")}><Icon name="Add"/>{t(prefix+"add_webhook")}</button>{/if}</div>
 {#await data}<p role="status">{t("loading")}</p>{:then rows}

@@ -38,13 +38,11 @@ final class NativePasswordRecoveryController
         return response()->json(['message' => 'Check your email to reset your password']);
     }
 
-    public function reset(Request $request, string $uidb64, string $token, PasswordRecoveryController $recovery): RedirectResponse
+    public function reset(Request $request, string $uidb64, string $token, PasswordRecoveryController $recovery): RedirectResponse|JsonResponse
     {
         $space = $request->is('auth/spaces/*');
         $site = rtrim(config($space ? 'plane.space_url' : 'plane.web_url'), '/');
-        $error = static fn (int $code, string $message): RedirectResponse => redirect()->away($site.'/accounts/reset-password/?'.http_build_query([
-            'error_code' => $code, 'error_message' => $message,
-        ]));
+        $error = static fn (int $code, string $message): RedirectResponse|JsonResponse => SessionFormResponse::error($site.'/accounts/reset-password/', $code, $message);
         if (AuthenticationRate::exceeded($request, 'member-auth')) {
             return $error(5900, 'RATE_LIMIT_EXCEEDED');
         }
@@ -63,6 +61,6 @@ final class NativePasswordRecoveryController
         if (!$recovery->consumeFor($id, $token, $password)->isSuccessful()) {
             return $error(5125, 'INVALID_PASSWORD_TOKEN');
         }
-        return redirect()->away($space ? $site.'/' : $site.'/sign-in?success=True');
+        return SessionFormResponse::success($space ? $site.'/' : $site.'/sign-in?success=True');
     }
 }

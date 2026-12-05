@@ -22,3 +22,9 @@ export function retryStep(code: string | null): { registration: boolean; magic: 
     return { registration: signup.includes(code), magic: true, message };
   }
 }
+
+export function sessionErrorMessage(message: string | null, code: string | null, translate: (key: string) => string): string {
+  if (message === "PASSWORD_TOO_WEAK") return translate("auth.sign_up.errors.password.strength");
+  if (message === "INVALID_ADMIN_EMAIL" || message === "INVALID_EMAIL") return translate("auth.common.email.errors.invalid");
+  return retryStep(code)?.message ?? translate("something_went_wrong_please_try_again");
+}

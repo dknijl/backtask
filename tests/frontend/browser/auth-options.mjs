@@ -26,8 +26,10 @@ export async function checkAuthOptions(admin, origin) {
     await page.locator("input[name=password]").fill("incorrect-disposable-fixture-password");
     const response = page.waitForResponse((r) => r.request().method() === "POST" && r.url().endsWith("/auth/sign-in/"));
     await page.locator("button[type=submit]").click();
-    assert.equal((await response).status(), 302);
-    await page.waitForURL((url) => url.searchParams.get("error_code") === "5065");
+    assert.equal((await response).status(), 422);
+    await page.getByRole("alert").waitFor();
+    assert.equal(new URL(page.url()).searchParams.get("next_path"), next);
+    assert.equal(await page.locator("input[name=password]").inputValue(), "incorrect-disposable-fixture-password");
     assert.equal(await page.locator("input[name=email]").inputValue(), session.user.email);
     await page.locator("input[name=password]").waitFor();
     assert.equal(await page.locator("[role=alert]").innerText(), "Authentication failed. Please try again.");

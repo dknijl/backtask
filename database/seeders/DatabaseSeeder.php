@@ -33,7 +33,7 @@ final class DatabaseSeeder extends Seeder
             }
             DB::table('instances')->insert([
                 'id' => (string) Str::uuid(), 'instance_id' => bin2hex(random_bytes(12)),
-                'instance_name' => 'Plane Community Edition', 'edition' => 'PLANE_COMMUNITY',
+                'instance_name' => 'Backtask Community Edition', 'edition' => 'PLANE_COMMUNITY',
                 'current_version' => config('plane.version'), 'latest_version' => config('plane.version'),
                 'created_at' => $now, 'updated_at' => $now, 'last_checked_at' => $now,
                 'domain' => '', 'is_telemetry_enabled' => false, 'is_support_required' => true,

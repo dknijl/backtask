@@ -15,7 +15,7 @@
   }
 </script>
 <main class="invite-overview">
-<header><a href="/" aria-label="Plane"><Icon name="Plane" size={40}/></a><span>{email}</span></header>
+<header><a href="/" aria-label="Backtask"><Icon name="Plane" size={40}/></a><span>{email}</span></header>
 {#await data}<p role="status">{t("loading")}</p>{:then rows}
   {#if rows.length}<form onsubmit={e=>{e.preventDefault();void join(rows)}}><p>{t("we_see_that_someone_has_invited_you_to_join_a_workspace")}</p><h1>{t("join_a_workspace")}</h1>
     <div class="invitations-list">{#each rows as row}<label><span>{row.workspace.name.slice(0,1)}</span><strong>{row.workspace.name}<small>{t("role_details."+(row.role===20?"admin":row.role===5?"guest":"member")+".title")}</small></strong><input type="checkbox" bind:group={selected} value={row.id}/></label>{/each}</div>

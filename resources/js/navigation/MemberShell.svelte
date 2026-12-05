@@ -175,7 +175,7 @@
       <div class="plane-popover">
         <button class="workspace-switch" aria-expanded={menu === "workspace"} onclick={() => menu = menu === "workspace" ? "" : "workspace"}>
           {#if currentWorkspace?.logo_url}<img class="workspace-mark" src={currentWorkspace.logo_url} alt=""/>{:else}<span class="workspace-mark" data-color={currentWorkspace?avatarColor(currentWorkspace.name):undefined}>{#if currentWorkspace}{currentWorkspace.name.trim().split(/\s+/u).slice(0,2).map(word=>Array.from(word)[0]).join("").toUpperCase()}{:else}<Icon name="Plane"/>{/if}</span>{/if}
-          <b>{currentWorkspace?.name ?? boot.workspaceSlug ?? "Plane"}</b><Icon name="ChevronDown" size={12}/>
+          <b>{currentWorkspace?.name ?? boot.workspaceSlug ?? "Backtask"}</b><Icon name="ChevronDown" size={12}/>
         </button>
         {#if menu === "workspace"}<div class="plane-menu">
           {#each workspaces as w (w.id)}<a data-plane-nav href={"/" + encodeURIComponent(w.slug) + "/"}><Icon name="Workspace"/>{w.name}</a>{/each}
@@ -215,7 +215,7 @@
     <aside class="plane-side" aria-label={t("sidebar.workspace")}>
       {#if !profile}<div class="side-heading">
         {#if settings}<a data-plane-nav class="plane-icon-button" href={backPath} aria-label={t("back_to_workspace")}><Icon name="ArrowLeft"/></a>{/if}
-        <b>{settings ? settingsLabel : base ? t("projects") : "Plane"}</b>
+        <b>{settings ? settingsLabel : base ? t("projects") : "Backtask"}</b>
         <div class="sidebar-controls">
           {#if !settings && base && !boot.backtask}<button class="plane-icon-button" aria-label={t("customize_navigation")} title={t("customize_navigation")} onclick={()=>customize=true}><Icon name="Preferences"/></button>{/if}
           <button class="plane-icon-button" aria-label={t("aria_labels.projects_sidebar.collapse_sidebar")} onclick={toggleNav}><Icon name="LeftSidePane"/></button>

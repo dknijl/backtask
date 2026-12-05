@@ -28,7 +28,7 @@ final class AdminSessionController
         return response()->json(['csrf_token' => $request->session()->token()], headers: ['Cache-Control' => 'no-store']);
     }
 
-    public function signIn(Request $request): RedirectResponse
+    public function signIn(Request $request): RedirectResponse|JsonResponse
     {
         if (AuthenticationRate::exceeded($request, 'admin-sign-in')) {
             return $this->error('RATE_LIMIT_EXCEEDED');
@@ -67,10 +67,10 @@ final class AdminSessionController
         Auth::guard('admin')->login($user);
         $request->session()->put('admin_expires_at', $now->timestamp + config('plane.session_age'));
 
-        return redirect()->away(config('plane.admin_url').'general/');
+        return SessionFormResponse::success(config('plane.admin_url').'general/');
     }
 
-    public function signOut(Request $request): RedirectResponse
+    public function signOut(Request $request): RedirectResponse|JsonResponse
     {
         if ($user = $this->authenticatedAdmin($request->session())) {
             $user->forceFill(['last_logout_time' => now(), 'last_logout_ip' => $request->ip()])->save();
@@ -79,7 +79,7 @@ final class AdminSessionController
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->away(config('plane.admin_url'));
+        return SessionFormResponse::success(config('plane.admin_url'));
     }
 
     public function authenticatedAdmin(Store $session): ?PlaneUser
@@ -99,13 +99,8 @@ final class AdminSessionController
         return $user->mayAdminister(PlaneUser::currentInstance()) ? $user : null;
     }
 
-    private function error(string $message, ?string $email = null): RedirectResponse
+    private function error(string $message, ?string $email = null): RedirectResponse|JsonResponse
     {
-        $query = ['error_code' => self::ERRORS[$message], 'error_message' => $message];
-        if ($email !== null) {
-            $query['email'] = $email;
-        }
-
-        return redirect()->away(config('plane.admin_url').'?'.http_build_query($query));
+        return SessionFormResponse::error(config('plane.admin_url'), self::ERRORS[$message], $message, ['email' => $email]);
     }
 }

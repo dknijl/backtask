@@ -20,7 +20,7 @@
     catch{message=t("something_went_wrong_please_try_again")}finally{busy=false}
   }
 </script>
-<svelte:head><title>{t(heading)} · Plane</title></svelte:head>
+<svelte:head><title>{t(heading)} · Backtask</title></svelte:head>
 <div class="settings-panel">{#if boot.screen!=="project-settings"}<h1>{t(heading)}</h1>{/if}
 {#if boot.screen==="project-feature"}<p>{t(key+".description")}</p>{:else if boot.screen==="automations"}<p>{t("project_settings.automations.description")}</p>{:else if boot.screen==="estimates"}<p>{t("project_settings.estimates.description")}</p>{/if}
 {#await data}<p role="status">{t("loading")}</p>{:then project}

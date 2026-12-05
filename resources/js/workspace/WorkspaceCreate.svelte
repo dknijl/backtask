@@ -2,7 +2,6 @@
   import { apiRequest } from "../auth/client";
   import { t } from "../surface";
 
-  import lockup from "../auth/brand/plane-lockup.svg?url";
   let { adminBase, email }: { adminBase?: string; email?:string } = $props();
   const config = $derived(adminBase ? null : apiRequest("web","/api/instances/"));
   let name = $state("");
@@ -49,7 +48,7 @@
     }
   }
 </script>
-<svelte:head><title>{t("create_workspace")} · Plane</title></svelte:head>
+<svelte:head><title>{t("create_workspace")} · Backtask</title></svelte:head>
 {#snippet fields()}
 <h1 class:text-h5-semibold={adminBase}>{t(adminBase ? "create_workspace" : "workspace_creation.heading")}</h1>
 <form class:admin-fields={adminBase} onsubmit={create} aria-busy={pending}>
@@ -75,7 +74,7 @@
 
 {/snippet}
 {#if adminBase}{@render fields()}{:else}
-  <main class="create-team"><header><a data-plane-nav href="/"><img src={lockup} width="96" alt="Plane"/></a><span>{email}</span></header>
+  <main class="create-team"><header><a data-plane-nav href="/"><strong>Backtask</strong></a><span>{email}</span></header>
     <section>{#await config}<p role="status">{t("loading")}</p>{:then instance}{#if instance?.config?.is_workspace_creation_disabled}
       <h1>{t("workspace_creation.errors.creation_disabled.title")}</h1><p>{t("workspace_creation.errors.creation_disabled.description")}</p>
       <a href={"mailto:?subject="+encodeURIComponent(t("workspace_creation.request_email.subject"))}>{t("workspace_creation.errors.creation_disabled.request_button")}</a>

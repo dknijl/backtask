@@ -7,7 +7,7 @@
     "authentication": "身份验证",
     "images": "图片",
     "menu": "菜单",
-    "back": "返回 Plane",
+    "back": "返回 Backtask",
     "allow_signup": "允许无需邀请即可注册",
     "last_method": "请至少保留一种登录方式。",
     "restrict": "仅允许实例管理员创建工作空间",
@@ -21,7 +21,7 @@
     "client_id": "客户端 ID",
     "org_id": "组织 ID",
     "sync": "启用同步",
-    "setup": "设置 Plane",
+    "setup": "设置 Backtask",
     "company": "公司名称",
     "load_error": "无法加载设置。"
   }

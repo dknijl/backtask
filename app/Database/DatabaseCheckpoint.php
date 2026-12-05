@@ -17,7 +17,7 @@ final class DatabaseCheckpoint
             return $this->sqlite($db);
         }
         if ($db->getDriverName() !== 'pgsql') {
-            throw new RuntimeException('Plane requires SQLite or PostgreSQL.');
+            throw new RuntimeException('Backtask requires SQLite or PostgreSQL.');
         }
         $reference = json_decode(file_get_contents(database_path('baseline/checkpoint.json')), true, flags: JSON_THROW_ON_ERROR);
         $objects = array_column($db->select(file_get_contents(database_path('baseline/catalog.sql'))), 'fingerprint', 'name');

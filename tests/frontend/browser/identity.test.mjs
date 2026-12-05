@@ -44,6 +44,18 @@ test("first-admin setup, workspace, project and persisted work item with indepen
   await admin.locator("[name=last_name]").fill("Admin");
   await admin.locator("[name=company_name]").fill("Plane test");
   await admin.locator("[name=email]").fill(email);
+  const weak = "aaaaaaaa";
+  const confirmation = admin.locator("input[autocomplete=new-password]").last();
+  await admin.locator("[name=password]").fill(weak);
+  await confirmation.fill(weak);
+  const originalForm = await admin.locator("form").elementHandle();
+  await admin.locator("button[type=submit]").click();
+  await admin.getByRole("alert").filter({ hasText: "強力なパスワード" }).waitFor();
+  assert.ok(await originalForm.evaluate(form => form.isConnected), "validation must retain the mounted form");
+  for (const [field, expected] of Object.entries({
+    first_name: "Native", last_name: "Admin", company_name: "Plane test", email, password: weak,
+  })) assert.equal(await admin.locator(`[name=${field}]`).inputValue(), expected);
+  assert.equal(await confirmation.inputValue(), weak);
   await admin.locator("[name=password]").fill(password);
   await admin.locator("input[autocomplete=new-password]").last().fill(password);
   await Promise.all([admin.waitForURL("**/god-mode/general/"), admin.locator("button[type=submit]").click()]);
@@ -54,8 +66,15 @@ test("first-admin setup, workspace, project and persisted work item with indepen
 
   await member.goto(new URL("/settings/profile?from=test", origin).href);
   assert.equal(new URL(member.url()).searchParams.get("next_path"), "/settings/profile?from=test");
+  await member.getByRole("link", { name: "Backtask", exact: true }).waitFor();
+  assert.match(await member.title(), / · Backtask$/u);
   await member.locator("[name=email]").fill(email);
   await member.locator("form button").click();
+  await member.locator("[name=password]").fill("incorrect-password");
+  await member.locator("button[type=submit]").click();
+  await member.getByRole("alert").waitFor();
+  assert.equal(await member.locator("[name=password]").inputValue(), "incorrect-password");
+  assert.equal(new URL(member.url()).searchParams.get("next_path"), "/settings/profile?from=test");
   await member.locator("[name=password]").fill(password);
   await Promise.all([
     member.waitForURL("**/settings/profile?from=test"),
@@ -74,6 +93,19 @@ test("first-admin setup, workspace, project and persisted work item with indepen
   const memberSession = await get("/api/users/session/");
   assert.equal(memberSession.user.id, adminUser.id);
   if (process.env.PLANE_TEST_EXTENDED === "1") await checkAccountScreens(browser, origin);
+  await member.goto(origin + "/settings/profile/preferences/");
+  await member.locator("#theme").selectOption("custom");
+  const color = member.locator("input[name=primary]");
+  await color.fill("#4a729f");
+  const language = member.locator("#language");
+  await language.selectOption("en");
+  await member.waitForFunction(() => document.documentElement.lang === "en");
+  await member.getByRole("heading", {name: "Preferences", exact: true}).waitFor();
+  assert.equal(await color.inputValue(), "#4a729f");
+  await language.selectOption("ja");
+  await member.waitForFunction(() => document.documentElement.lang === "ja");
+  assert.equal(await color.inputValue(), "#4a729f");
+  await member.goto(origin + "/settings/profile");
   const scope = await checkWorkspaces(member);
   if (process.env.PLANE_TEST_EXTENDED === "1") await checkProjectSettings(member, scope, origin);
   const issue = await checkIssues(member, scope, origin);
@@ -122,7 +154,7 @@ test("first-admin setup, workspace, project and persisted work item with indepen
     response.request().method() === "POST" && new URL(response.url()).pathname === "/auth/sign-out/"
   );
   await member.locator("#settings-account-menu").getByRole("button", {name:"サインアウト"}).click();
-  assert.equal((await loggedOut).status(), 302);
+  assert.equal((await loggedOut).status(), 200);
   await member.locator("form input#member-email").waitFor();
   assert.deepEqual(await get("/api/users/session/"), { is_authenticated: false });
   assert.equal((await get("/api/instances/admins/session/")).user.id, adminUser.id);

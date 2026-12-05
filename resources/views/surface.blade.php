@@ -3,10 +3,10 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $project['name'] ?? 'Plane' }}</title>
+    <title>{{ $project['name'] ?? config('app.name') }}</title>
     @if(is_file(public_path('distribution/plane-native-source.tar.gz')))
         <link rel="license" href="/distribution/LICENSE.txt">
-        <link rel="alternate" type="application/gzip" title="Plane source code" href="/distribution/plane-native-source.tar.gz">
+        <link rel="alternate" type="application/gzip" title="Backtask source code" href="/distribution/plane-native-source.tar.gz">
     @endif
     @if(in_array($boot['screen'], ['web-not-found','web-forbidden','web-error','web-maintenance'], true))
         <meta name="robots" content="noindex, nofollow">

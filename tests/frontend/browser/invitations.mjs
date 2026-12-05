@@ -65,14 +65,16 @@ export async function checkInvitations({ browser, admin, member, origin, slug, i
     await page.locator("button[type=submit]").click();
     await page.getByRole("button", { name: "承諾して参加" }).click();
     await page.waitForURL("**/" + slug + "/projects/");
-    assert.equal(await page.locator("[name=identifier]").count(), 0);
+    const newProject = page.getByRole("main").getByRole("button", {name:"プロジェクトを追加", exact:true});
+    await page.getByRole("main").waitFor();
+    assert.equal(await newProject.count(), 0);
     await member.reload();
     const row = member.locator(".member-row").filter({ hasText: recipient });
     const changed = member.waitForResponse((r) => r.request().method() === "PATCH" && r.url().includes("/members/"));
     await row.locator("select").selectOption("15");
     assert.ok((await changed).ok());
     await page.reload();
-    await page.locator("[name=identifier]").waitFor();
+    await newProject.waitFor();
     await row.getByRole("button", { name: "削除", exact: true }).click();
     const removed = member.waitForResponse((r) => r.request().method() === "DELETE" && r.url().includes("/members/"));
     await row.getByRole("button", { name: "確認", exact: true }).click();

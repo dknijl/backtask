@@ -7,7 +7,7 @@
     "authentication": "Authentication",
     "images": "Images",
     "menu": "Menu",
-    "back": "Back to Plane",
+    "back": "Back to Backtask",
     "allow_signup": "Allow registration without an invitation",
     "last_method": "Keep at least one sign-in method enabled.",
     "restrict": "Only instance admins can create workspaces",
@@ -21,7 +21,7 @@
     "client_id": "Client ID",
     "org_id": "Organization ID",
     "sync": "Enable synchronization",
-    "setup": "Set up Plane",
+    "setup": "Set up Backtask",
     "company": "Company name",
     "load_error": "Unable to load settings."
   }

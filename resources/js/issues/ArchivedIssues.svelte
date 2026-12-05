@@ -60,7 +60,7 @@
     }
   }
 </script>
-<svelte:head><title>{t("archives")} · {identifier} · Plane</title></svelte:head>
+<svelte:head><title>{t("archives")} · {identifier} · Backtask</title></svelte:head>
 <div class="issue-surface issue-archive">
   <header class="issue-project-bar"><nav aria-label={t("common.details")}><a data-plane-nav href={"/"+slug+"/projects/"}>{projectName}</a><span>›</span><a data-plane-nav href={projectPath+"/issues/"}>{t("work_items")}</a><span>›</span><a data-plane-nav href={base}>{t("archives")}</a></nav></header>
   {#if !issueId}<ArchiveTabs base={projectPath+"/"} current="issues"/>{/if}

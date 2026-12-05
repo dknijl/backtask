@@ -130,11 +130,9 @@ final class NativeInstanceController
         return response()->json(BrowserIdentity::serialize($user, true), headers: ['Cache-Control' => 'no-store']);
     }
 
-    public function setup(Request $request): RedirectResponse
+    public function setup(Request $request): RedirectResponse|JsonResponse
     {
-        $error = static fn (int $code, string $message): RedirectResponse => redirect()->away(config('plane.admin_url').'?'.http_build_query([
-            'error_code' => $code, 'error_message' => $message,
-        ]));
+        $error = static fn (int $code, string $message): RedirectResponse|JsonResponse => SessionFormResponse::error(config('plane.admin_url'), $code, $message);
         if (AuthenticationRate::exceeded($request, 'admin-sign-in')) {
             return $error(5900, 'RATE_LIMIT_EXCEEDED');
         }
@@ -162,7 +160,7 @@ final class NativeInstanceController
             return $error(5021, 'PASSWORD_TOO_WEAK');
         }
         $verifier = DjangoPassword::encode($password);
-        return DB::transaction(function () use ($instance, $email, $verifier, $first, $last, $company, $request, $error): RedirectResponse {
+        return DB::transaction(function () use ($instance, $email, $verifier, $first, $last, $company, $request, $error): RedirectResponse|JsonResponse {
             $locked = DB::table('instances')->where('id', $instance->id)->whereNull('deleted_at')->lockForUpdate()->first();
             if (!$locked || $locked->is_setup_done || DB::table('instance_admins')->whereNull('deleted_at')->exists()) {
                 return $error(5150, 'ADMIN_ALREADY_EXIST');
@@ -179,7 +177,7 @@ final class NativeInstanceController
             DB::table('instances')->where('id', $instance->id)->update(['is_setup_done' => true, 'instance_name' => $company, 'updated_at' => $now]);
             Auth::guard('admin')->login($user);
             $request->session()->put('admin_expires_at', $now->timestamp + config('plane.session_age'));
-            return redirect()->away(config('plane.admin_url').'general/');
+            return SessionFormResponse::success(config('plane.admin_url').'general/');
         });
     }
 }

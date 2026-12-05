@@ -7,7 +7,7 @@
     "authentication": "Xác thực",
     "images": "Hình ảnh",
     "menu": "Trình đơn",
-    "back": "Quay lại Plane",
+    "back": "Quay lại Backtask",
     "allow_signup": "Cho phép đăng ký mà không cần lời mời",
     "last_method": "Hãy duy trì ít nhất một phương thức đăng nhập.",
     "restrict": "Chỉ quản trị viên phiên bản triển khai mới có thể tạo không gian làm việc",
@@ -21,7 +21,7 @@
     "client_id": "ID ứng dụng",
     "org_id": "ID tổ chức",
     "sync": "Bật đồng bộ hóa",
-    "setup": "Thiết lập Plane",
+    "setup": "Thiết lập Backtask",
     "company": "Tên công ty",
     "load_error": "Không thể tải cài đặt."
   }

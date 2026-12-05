@@ -10,7 +10,7 @@ use RuntimeException;
 final class DatabasePreflight extends Command
 {
     protected $signature = 'plane:database-preflight';
-    protected $description = 'Check the SQLite or PostgreSQL schema and migration history against the supported Plane checkpoint (read only)';
+    protected $description = 'Check the SQLite or PostgreSQL schema and migration history against the supported Backtask checkpoint (read only)';
 
     public function handle(DatabaseCheckpoint $checkpoint): int
     {

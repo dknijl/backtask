@@ -1,7 +1,7 @@
 {
     "name": "plane/laravel",
     "type": "project",
-    "description": "Laravel services for self-hosted Plane",
+    "description": "Laravel services for self-hosted Backtask",
     "license": "AGPL-3.0-only",
     "require": {
         "php": "^8.4",

@@ -4,7 +4,8 @@
  * See the LICENSE file for details.
  */
 
-import { mount, type Component } from "svelte";
+import { createContext, mount, type Component } from "svelte";
+import { createSubscriber } from "svelte/reactivity";
 import { createTranslationClient } from "./i18n/client";
 import SurfaceHost from "./SurfaceHost.svelte";
 import type { Account } from "./auth/client";
@@ -57,13 +58,25 @@ export interface Boot {
   user?: Account | null;
 }
 
+export const [getUpdateSurface, setUpdateSurface] = createContext<(changes: Partial<Pick<Boot, "projectDisplay" | "backtask">>) => void>();
 const translations = createTranslationClient();
-export const t = (key: string, values?: Record<string, unknown>) => translations.instance.t(key, values);
+const trackLanguage = createSubscriber(update => {
+  translations.instance.on("languageChanged", update);
+  return () => translations.instance.off("languageChanged", update);
+});
+export async function changeLanguage(language: string) {
+  await translations.instance.changeLanguage(language);
+  localStorage.setItem("userLanguage", language);
+}
+export const t = (key: string, values?: Record<string, unknown>) => {
+  trackLanguage();
+  return translations.instance.t(key, values);
+};
 
 export async function startSurface(component: Component<{ boot: Boot }>) {
   const target = document.getElementById("plane-app");
   const encoded = document.getElementById("plane-boot")?.textContent;
-  if (!target || !encoded) throw new Error("The page is missing the Plane application boot data.");
+  if (!target || !encoded) throw new Error("The page is missing the Backtask application boot data.");
   const boot: Boot = JSON.parse(encoded);
   const system = matchMedia("(prefers-color-scheme: dark)");
   applyStoredTheme();

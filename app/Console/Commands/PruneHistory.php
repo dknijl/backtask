@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\DB;
 final class PruneHistory extends Command
 {
     protected $signature = 'plane:prune-history {kind : api, email, pages, descriptions, webhooks, uploads, or exports}';
-    protected $description = 'Apply Plane log retention or keep the most recent 20 versions of each document';
+    protected $description = 'Apply Backtask log retention or keep the most recent 20 versions of each document';
 
     public function handle(): int
     {

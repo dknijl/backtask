@@ -31,7 +31,13 @@ export async function checkRecovery(browser, admin, origin, inbox) {
     await page.goto(origin + "/spaces/");
     await page.locator("[name=email]").fill(recipient);
     await page.locator("form button").click();
-    await page.locator("[name=code]").fill(await deliveredText(inbox, recipient, /\b\d{8}\b/u));
+    const correctCode = await deliveredText(inbox, recipient, /\b\d{8}\b/u);
+    const wrongCode = correctCode === "00000000" ? "11111111" : "00000000";
+    await page.locator("[name=code]").fill(wrongCode);
+    await page.locator("button[type=submit]").click();
+    await page.getByRole("alert").waitFor();
+    assert.equal(await page.locator("[name=code]").inputValue(), wrongCode);
+    await page.locator("[name=code]").fill(correctCode);
     await page.locator("button[type=submit]").click();
     await page.locator(".space-account summary").waitFor();
     assert.equal(await page.locator(".space-account summary").getAttribute("aria-label"), recipient);
@@ -46,6 +52,13 @@ export async function checkRecovery(browser, admin, origin, inbox) {
     assert.equal(new URL(reset).origin, origin);
     assert.match(new URL(reset).pathname, /^\/spaces\//u);
     await page.goto(reset);
+    await page.locator("[name=password]").fill("aaaaaaaa");
+    await page.locator("input[autocomplete=new-password]").last().fill("aaaaaaaa");
+    await page.locator("button[type=submit]").click();
+    await page.getByRole("alert").filter({hasText:"強力なパスワード"}).waitFor();
+    assert.equal(page.url(), reset);
+    assert.equal(await page.locator("[name=password]").inputValue(), "aaaaaaaa");
+    assert.equal(await page.locator("input[autocomplete=new-password]").last().inputValue(), "aaaaaaaa");
     const password = "Changed-Disposable-Passphrase-82!";
     await page.locator("[name=password]").fill(password);
     await page.locator("input[autocomplete=new-password]").last().fill(password);

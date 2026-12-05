@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t, type Boot } from "./surface";
+  import { setUpdateSurface, t, type Boot } from "./surface";
   import Recovery from "./auth/Recovery.svelte";
   import Onboarding from "./auth/Onboarding.svelte";
   import AccountPassword from "./auth/AccountPassword.svelte";
@@ -30,6 +30,7 @@
   import ArchivedIssues from "./issues/ArchivedIssues.svelte";
 
   let { boot }: { boot: Boot } = $props();
+  setUpdateSurface(changes => { boot = { ...boot, ...changes }; });
 </script>
   {#if ["web-not-found","web-forbidden","web-error","web-maintenance"].includes(boot.screen)}
     <ErrorPage screen={boot.screen} reference={boot.errorReference}/>

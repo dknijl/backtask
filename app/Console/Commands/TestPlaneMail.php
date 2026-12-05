@@ -9,7 +9,7 @@ use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 final class TestPlaneMail extends Command
 {
     protected $signature = 'plane:test-email {email : Destination for one test message}';
-    protected $description = 'Send a test message using the current Plane SMTP settings';
+    protected $description = 'Send a test message using the current Backtask SMTP settings';
 
     public function handle(): int
     {

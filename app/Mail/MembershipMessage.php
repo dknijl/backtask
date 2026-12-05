@@ -43,13 +43,13 @@ final class MembershipMessage
         $from = $actor->first_name ?: ($actor->display_name ?: $actor->email);
         $origin = rtrim(config('membership_mail.origin'), '/');
         if ($addition) {
-            $subject = 'You have been invited to a Plane project';
+            $subject = 'You have been invited to a Backtask project';
             $label = $from.' added you to '.$row->project_name.' in '.$row->workspace_name.'.';
             $url = $origin.'/'.rawurlencode($row->slug).'/projects/'.$row->project_id.'/issues';
         } else {
             $workspace = $receipt->kind === 'workspace_invite';
             $name = $workspace ? $row->workspace_name : $row->project_name;
-            $subject = $from.($workspace ? ' has invited you to join them in ' : ' invited you to join ').$name.' on Plane';
+            $subject = $from.($workspace ? ' has invited you to join them in ' : ' invited you to join ').$name.' on Backtask';
             $label = $subject.'.';
             $params = ['invitation_id' => $receipt->object_id, 'slug' => $row->slug];
             if (!$workspace) {

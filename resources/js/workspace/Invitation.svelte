@@ -26,7 +26,7 @@
     }
   }
 </script>
-<svelte:head><title>{t(kind==="project"?"invitations":"workspace_invites")} · Plane</title></svelte:head>
+<svelte:head><title>{t(kind==="project"?"invitations":"workspace_invites")} · Backtask</title></svelte:head>
 <main class="invitation-page"><section>
 <h1>{t(kind==="project"?"invitations":"workspace_invites")}</h1>
 {#await detail}

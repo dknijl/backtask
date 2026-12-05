@@ -2,13 +2,14 @@
  import {onMount} from "svelte";
  import {apiRequest} from "../auth/client";
  import {at} from "./attributes";
- import {t,type Boot} from "../surface";
+ import {getUpdateSurface,t,type Boot} from "../surface";
  type Display=NonNullable<Boot["projectDisplay"]>;
  type Change={section:string;name:string;from:unknown;to:unknown};
  type Backup={id:string;created_at:string;restored_at?:string};
  let {base}:{base:string}=$props();
  let display=$state<Display>(),settings=$state<Record<string,unknown>>(),source=$state(""),report=$state<{changes:Change[];confirmation:string}>(),
    busy=$state(false),error=$state(""),status=$state(""),backups=$state<Backup[]>([]),restore=$state("");
+ const updateSurface=getUpdateSurface();
  const switches=["wiki_tree","wiki_images","parent_issues","gantt","shared_files"] as const;
  async function load(){
    const [d,c]=await Promise.all([apiRequest("web",base+"display/"),apiRequest("web",base+"configuration/")]);
@@ -16,6 +17,16 @@
  }
  onMount(()=>{void load().catch(()=>error=at("fetchError"))});
  async function run(fn:()=>Promise<void>){if(busy)return;busy=true;error="";status="";try{await fn();}catch{error=at("configError");}finally{busy=false;}}
+ async function saveDisplay(event: SubmitEvent) {
+   event.preventDefault();
+   await run(async () => {
+     const saved: Display = await apiRequest("web", base+"display/", "PATCH", display);
+     updateSurface({projectDisplay: saved});
+     settings = {...settings, display: saved};
+     report = undefined;
+     status = t("success");
+   });
+ }
  function exportFile(){
    const url=URL.createObjectURL(new Blob([JSON.stringify(settings,null,2)],{type:"application/json;charset=utf-8"}));
    const a=document.createElement("a");a.href=url;a.download="backtask-project-settings.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
@@ -27,7 +38,7 @@
 </script>
 {#if error}<p role="alert">{error}</p>{/if}{#if status}<p role="status">{status}</p>{/if}
 {#if display}
- <form onsubmit={e=>{e.preventDefault();void run(async()=>{await apiRequest("web",base+"display/","PATCH",display);location.reload()})}}>
+ <form onsubmit={saveDisplay}>
    <label>{at("accent")}<input type="color" name="accent" value={display.accent||"#196951"} oninput={e=>{if(display)display.accent=e.currentTarget.value}}/></label>
    {#each switches as key}<label><input name={key} type="checkbox" bind:checked={display[key]}/>{at(key)}</label>{/each}
    <button type="submit" disabled={busy}>{t("save")}</button>

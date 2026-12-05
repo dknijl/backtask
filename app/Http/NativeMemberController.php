@@ -58,20 +58,15 @@ final class NativeMemberController
         return response()->json(['existing' => $user !== null, 'status' => $magic ? 'MAGIC_CODE' : 'CREDENTIAL']);
     }
 
-    public function password(Request $request, MemberSession $session): RedirectResponse
+    public function password(Request $request, MemberSession $session): RedirectResponse|JsonResponse
     {
         $signup = $request->is('*/sign-up');
         $space = $request->is('auth/spaces/*');
         $base = rtrim(config($space ? 'plane.space_url' : 'plane.web_url', config('app.url')), '/');
         $path = ReturnPath::local($request->input('next_path'));
         $query = $path !== '' ? ['next_path' => $path] : [];
-        $error = static function (int $code, string $message, ?string $email = null) use ($base, $query): RedirectResponse {
-            $params = $query + ['error_code' => $code, 'error_message' => $message];
-            if ($email !== null) {
-                $params['email'] = $email;
-            }
-            return redirect()->away($base.'/?'.http_build_query($params));
-        };
+        $error = static fn (int $code, string $message, ?string $email = null) =>
+            SessionFormResponse::error($base.'/', $code, $message, $query + ['email' => $email]);
 
         if (AuthenticationRate::exceeded($request, 'member-auth')) {
             return $error(5900, 'RATE_LIMIT_EXCEEDED');
@@ -128,7 +123,7 @@ final class NativeMemberController
             }
             $cookie = MemberLogin::issue($user, 'email', $request, $session);
             $location = $space ? ReturnPath::spaceDestination($path) : $base.'/'.($query ? '?'.http_build_query($query) : '');
-            return redirect()->away($location)->withCookie($cookie);
+            return SessionFormResponse::success($location)->withCookie($cookie);
         });
     }
 
@@ -145,7 +140,7 @@ final class NativeMemberController
         return is_string($token) && hash_equals($token, $proof);
     }
 
-    public function signOut(Request $request, MemberSession $session): RedirectResponse
+    public function signOut(Request $request, MemberSession $session): RedirectResponse|JsonResponse
     {
         DB::transaction(function () use ($request, $session): void {
             $user = $session->lockedUser();
@@ -157,7 +152,7 @@ final class NativeMemberController
         $base = config($request->is('auth/spaces/*') ? 'plane.space_url' : 'plane.web_url', config('app.url'));
         $next = $request->is('auth/spaces/*') ? ReturnPath::local($request->input('next_path')) : '';
         $destination = $next === '' ? $base : rtrim($base, '/').'/?'.http_build_query(['next_path' => $next]);
-        return redirect()->away($destination)->withCookie(Cookie::create(MemberSession::COOKIE, '', 1, '/',
+        return SessionFormResponse::success($destination)->withCookie(Cookie::create(MemberSession::COOKIE, '', 1, '/',
             config('session.domain'), config('plane.member_cookie_secure'), true));
     }
 }

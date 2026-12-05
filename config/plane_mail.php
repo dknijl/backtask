@@ -10,6 +10,6 @@ return [
         'EMAIL_HOST_PASSWORD' => env('EMAIL_HOST_PASSWORD', ''),
         'EMAIL_USE_TLS' => env('EMAIL_USE_TLS', '1'),
         'EMAIL_USE_SSL' => env('EMAIL_USE_SSL', '0'),
-        'EMAIL_FROM' => env('EMAIL_FROM', 'Team Plane <team@mailer.plane.so>'),
+        'EMAIL_FROM' => env('EMAIL_FROM', 'Team Backtask <team@mailer.plane.so>'),
     ],
 ];

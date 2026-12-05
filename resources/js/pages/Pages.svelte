@@ -121,7 +121,7 @@
   }
 </script>
 <svelte:window onpopstate={()=>pane=paneTab()}/>
-<svelte:head><title>{t("pages")} · Plane</title></svelte:head>
+<svelte:head><title>{t("pages")} · Backtask</title></svelte:head>
 {#if compatibility && !pageId}<DocumentLibrary {path} {root} {slug} {project} {mayWrite} {actor}/>{:else}
 <div class="project-surface">
   {#await details}<p class="collection-message" role="status">{t("loading")}</p>

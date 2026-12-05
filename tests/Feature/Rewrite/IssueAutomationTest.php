@@ -50,9 +50,9 @@ final class IssueAutomationTest extends NativeDatabaseTestCase
         $this->assertDatabaseHas('issues',['id'=>$archive,'archived_at'=>now()->toDateString()]);
         foreach ([$recent,$held,$off] as $id) {
             $this->assertDatabaseHas('issues',['id'=>$id,'archived_at'=>null]);
-            self::assertFalse(DB::table('issue_activities')->where('issue_id',$id)->where('comment','like','Plane %')->exists());
+            self::assertFalse(DB::table('issue_activities')->where('issue_id',$id)->where('comment','like','Backtask %')->exists());
         }
-        self::assertSame(2, DB::table('issue_activities')->where('project_id',$p)->where('comment','like','Plane %')->count());
+        self::assertSame(2, DB::table('issue_activities')->where('project_id',$p)->where('comment','like','Backtask %')->count());
         $this->requestAs($owner,'GET',$api.'issues/'.$close.'/')->assertJsonPath('state_id',$cancelled);
         $this->requestAs($owner,'GET',$api.'archived-issues/')->assertJsonPath('results.0.id',$archive);
     }

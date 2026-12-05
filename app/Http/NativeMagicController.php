@@ -32,19 +32,14 @@ final class NativeMagicController
         return response()->json(['key' => 'magic_'.$email]);
     }
 
-    public function redeem(Request $request, MagicCodeController $codes, MemberSession $session): RedirectResponse
+    public function redeem(Request $request, MagicCodeController $codes, MemberSession $session): RedirectResponse|JsonResponse
     {
         $signup = $request->is('*/magic-sign-up');
         $email = $this->email($request);
         $site = rtrim(config($request->is('auth/spaces/*') ? 'plane.space_url' : 'plane.web_url'), '/');
         $path = ReturnPath::local($request->input('next_path'));
-        $error = static function (int $code, string $message) use ($email, $site, $path): RedirectResponse {
-            $query = ['error_code' => $code, 'error_message' => $message, 'email' => $email];
-            if ($path !== '') {
-                $query['next_path'] = $path;
-            }
-            return redirect()->away($site.'/?'.http_build_query($query));
-        };
+        $error = static fn (int $code, string $message) =>
+            SessionFormResponse::error($site.'/', $code, $message, ['email' => $email, 'next_path' => $path ?: null]);
         if ($reason = $this->unavailable($request)) {
             return $error(...$reason);
         }
@@ -84,7 +79,7 @@ final class NativeMagicController
             $user->is_email_verified = true;
             $cookie = MemberLogin::issue($user, 'magic-code', $request, $session);
             $location = $request->is('auth/spaces/*') ? ReturnPath::spaceDestination($path) : $site.($path ?: '/');
-            return redirect()->away($location)->withCookie($cookie);
+            return SessionFormResponse::success($location)->withCookie($cookie);
         }, 3);
     }
 

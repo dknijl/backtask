@@ -2,7 +2,6 @@
   import { onMount, untrack } from "svelte";
   import { apiRequest, type Account } from "./client";
   import { t } from "../surface";
-  import lockup from "./brand/plane-lockup.svg?url";
   import ProfileImage from "./ProfileImage.svelte";
   import SessionForm from "./SessionForm.svelte";
   import "../../css/profile.css";
@@ -140,7 +139,7 @@
 </div>
 {/if}
 <header>
-  <div class="onboard-brand">{#if step==="workspace"}<button aria-label={t("common.go_back")} type="button" onclick={()=>step="profile"}>‹</button>{/if}<a href="/"><img src={lockup} width="95" height="20" alt="Plane"/></a></div>
+  <div class="onboard-brand">{#if step==="workspace"}<button aria-label={t("common.go_back")} type="button" onclick={()=>step="profile"}>‹</button>{/if}<a href="/"><strong>Backtask</strong></a></div>
   <details><summary>{account.first_name||account.display_name||account.email}</summary><button type="button" onclick={e=>{e.currentTarget.closest("details")?.removeAttribute("open");switchDialog?.showModal()}}>Wrong e-mail address?</button></details>
 </header>
 <dialog class="profile-dialog" bind:this={switchDialog}><h2>Switch account</h2><p>If you have signed up via <b>{account.email}</b> un-intentionally, you can switch your account to a different one from here.</p>
@@ -149,7 +148,7 @@
 <div class="onboarding-step"><div>
 {#if step==="loading"}{#if !error}<p role="status">{t("loading")}</p>{:else}<button onclick={load}>{t("common.retry")}</button>{/if}
 {:else if step==="profile"}<form onsubmit={e=>{e.preventDefault();void act(profileStep)}}>
-  <div><h1>Create your profile.</h1><p>This is how you will appear in Plane.</p></div>
+  <div><h1>Create your profile.</h1><p>This is how you will appear in Backtask.</p></div>
   <ProfileImage user={account} avatarOnly/>
   <label>Name<input name="first_name" placeholder="Enter your full name" maxlength="50" autocomplete="name" required bind:value={firstName}/></label>
   {#if account.is_password_autoset}<details><summary>{t("auth.common.password.set_password")}</summary><label>{t("password")}<input type="password" name="password" minlength="8" autocomplete="new-password" bind:value={password}/></label><label>{t("auth.common.password.confirm_password.label")}<input type="password" autocomplete="new-password" bind:value={confirm}/></label></details>{/if}
@@ -170,7 +169,7 @@
     <button class="primary" disabled={busy}>Continue</button>{#if invites.length}<button type="button" onclick={()=>creating=false}>{t("common.go_back")}</button>{/if}
   </form>{/if}
 {:else}<form onsubmit={e=>{e.preventDefault();void act(()=>inviteStep(false))}}>
-  <div><h1>Invite your teammates</h1><p>Work in plane happens best with your team. Invite them now to use Plane to its potential.</p></div>
+  <div><h1>Invite your teammates</h1><p>Work in Backtask happens best with your team. Invite them now to use Backtask to its potential.</p></div>
   {#each invitesForm as invite,index}<div class="invite-row"><input type="email" aria-label={t("email")} placeholder="name@company.com" bind:value={invite.email}/><select bind:value={invite.role} aria-label={t("role")}><option value="5">{t("role_details.guest.title")}</option><option value="15">{t("member")}</option><option value="20">{t("role_details.admin.title")}</option></select><button type="button" aria-label={t("remove")} disabled={invitesForm.length===1} onclick={()=>invitesForm.splice(index,1)}>×</button></div>{/each}
   <button type="button" onclick={()=>invitesForm.push({email:"",role:"15"})}>Add another</button><button class="primary" disabled={busy||!teams.length}>Continue</button><button type="button" disabled={busy} onclick={()=>act(()=>inviteStep(true))}>I’ll do it later</button>
 </form>{/if}

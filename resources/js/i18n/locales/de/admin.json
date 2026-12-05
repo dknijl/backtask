@@ -7,7 +7,7 @@
     "authentication": "Authentifizierung",
     "images": "Bilder",
     "menu": "Menü",
-    "back": "Zurück zu Plane",
+    "back": "Zurück zu Backtask",
     "allow_signup": "Registrierung ohne Einladung zulassen",
     "last_method": "Mindestens eine Anmeldemethode muss aktiviert bleiben.",
     "restrict": "Nur Instanzadministratoren dürfen Arbeitsbereiche erstellen",
@@ -21,7 +21,7 @@
     "client_id": "Client-ID",
     "org_id": "Organisations-ID",
     "sync": "Synchronisierung aktivieren",
-    "setup": "Plane einrichten",
+    "setup": "Backtask einrichten",
     "company": "Firmenname",
     "load_error": "Einstellungen konnten nicht geladen werden."
   }

@@ -80,6 +80,11 @@ test("project administrators define issue attributes and a member creates and fi
   const [download]=await Promise.all([owner.waitForEvent("download"),section.getByRole("button",{name:/エクスポート|Export|出力/u}).click()]);
   const {readFile}=await import("node:fs/promises");
   const manifest=JSON.parse(await readFile(await download.path(),"utf8"));assert.equal(manifest.format,"backtask-project-1");assert.equal(manifest.issues,undefined);
+  const draft = section.locator("[name=settings_json]");
+  await draft.fill('{"unfinished":');
+  await section.locator("form button[type=submit]").click();
+  await section.getByRole("status").waitFor();
+  assert.equal(await draft.inputValue(), '{"unfinished":');
   await section.locator("[name=settings_json]").fill(JSON.stringify({format:manifest.format,display:{accent:"#22558a",gantt:false}}));
   await section.getByRole("button",{name:"設定差分を確認"}).click();
   await section.locator(".config-diff summary").filter({hasText:"gantt"}).waitFor();

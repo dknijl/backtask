@@ -4,7 +4,7 @@
   const keys=["pro","business","enterprise"] as const;
   let yearly=$state(true),compare=$state(false);
 </script>
-<svelte:head><title>{t("workspace_settings.settings.billing_and_plans.title")} · Plane</title></svelte:head>
+<svelte:head><title>{t("workspace_settings.settings.billing_and_plans.title")} · Backtask</title></svelte:head>
 <div class="settings-panel billing"><h1>{t("workspace_settings.settings.billing_and_plans.heading")}</h1><p>{t("workspace_settings.settings.billing_and_plans.description")}</p>
 <div class="settings-row"><div><h2>Community</h2><p>Unlimited projects, issues, cycles, modules, pages, and storage</p></div></div>
 <h2>All plans</h2>

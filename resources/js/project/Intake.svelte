@@ -104,7 +104,7 @@
     try {await setStatus(row,state);revision++} catch {failed=true} finally {busy=false}
   }
 </script>
-<svelte:head><title>{t("sidebar.intake")} · Plane</title></svelte:head>
+<svelte:head><title>{t("sidebar.intake")} · Backtask</title></svelte:head>
 <header class="list-toolbar"><h1><Icon name="Intake"/>{t("sidebar.intake")}</h1><button onclick={()=>open("create")}>＋ {t("project_empty_state.intake_sidebar.cta_primary")}</button></header>
 <div class="intake-layout" class:detail-open={mobileDetail}>
   <section class="requests" aria-label={t("sidebar.intake")}>

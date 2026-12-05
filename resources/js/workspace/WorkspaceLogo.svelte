@@ -58,7 +58,7 @@
   }
 </script>
 
-<svelte:head><title>{t("workspace_settings.label")} · Plane</title></svelte:head>
+<svelte:head><title>{t("workspace_settings.label")} · Backtask</title></svelte:head>
 <div class="settings-panel workspace-profile">
 {#await workspace}
   <p role="status">{t("loading")}</p>

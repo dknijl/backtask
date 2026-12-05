@@ -26,12 +26,12 @@ use function Amp\delay;
 
 final class ServeCommand extends FrameworkServeCommand
 {
-    protected $description = 'Serve Plane with its database queue worker and scheduler';
+    protected $description = 'Serve Backtask with its database queue worker and scheduler';
 
     public function handle(): int
     {
         if (!config('app.key')) {
-            $this->components->error('Set APP_KEY with php artisan key:generate before starting Plane.');
+            $this->components->error('Set APP_KEY with php artisan key:generate before starting Backtask.');
             return self::FAILURE;
         }
         $database = DB::connection();
@@ -108,7 +108,7 @@ final class ServeCommand extends FrameworkServeCommand
                     throw new RuntimeException("The {$role->name} service exited during startup.");
                 }
             }
-            $this->components->info("Plane running on [http://{$this->host()}:{$this->port()}] (HTTP, worker, scheduler).");
+            $this->components->info("Backtask running on [http://{$this->host()}:{$this->port()}] (HTTP, worker, scheduler).");
 
             $file = $this->laravel->environmentFilePath();
             $digest = $this->environmentDigest($file);
@@ -189,7 +189,7 @@ final class ServeCommand extends FrameworkServeCommand
         if (!$migrator->repositoryExists()
             || array_diff($required, $migrator->getRepository()->getRan())
             || array_filter($tables, fn ($table) => !Schema::hasTable($table))) {
-            throw new RuntimeException('The database is not ready. Run php artisan migrate --seed before starting Plane.');
+            throw new RuntimeException('The database is not ready. Run php artisan migrate --seed before starting Backtask.');
         }
         DB::disconnect();
     }

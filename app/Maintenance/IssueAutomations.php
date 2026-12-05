@@ -99,8 +99,8 @@ final class IssueAutomations
             ];
             DB::table('issues')->where($scope)->where('id', $issue->id)
                 ->update($changes + ['updated_at' => $now, 'updated_by_id' => $actor]);
-            $activity = $archive ? ['field' => 'archived_at', 'comment' => 'Plane has archived the issue', 'new_value' => 'archive'] :
-                ['field' => 'state', 'comment' => 'Plane updated the state to ', 'old_value' => $issue->old_state_name,
+            $activity = $archive ? ['field' => 'archived_at', 'comment' => 'Backtask has archived the issue', 'new_value' => 'archive'] :
+                ['field' => 'state', 'comment' => 'Backtask updated the state to ', 'old_value' => $issue->old_state_name,
                     'old_identifier' => $issue->old_state, 'new_value' => $target->name, 'new_identifier' => $target->id];
             ActivityInbox::record($activity + $scope + ['id' => (string) Str::uuid(), 'issue_id' => $issue->id,
                 'created_at' => $now, 'updated_at' => $now, 'actor_id' => $actor, 'verb' => 'updated',

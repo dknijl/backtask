@@ -7,7 +7,7 @@
     "authentication": "Autentikasi",
     "images": "Gambar",
     "menu": "Menu",
-    "back": "Kembali ke Plane",
+    "back": "Kembali ke Backtask",
     "allow_signup": "Izinkan pendaftaran tanpa undangan",
     "last_method": "Aktifkan setidaknya satu metode masuk.",
     "restrict": "Hanya admin instans yang dapat membuat ruang kerja",
@@ -21,7 +21,7 @@
     "client_id": "ID klien",
     "org_id": "ID organisasi",
     "sync": "Aktifkan sinkronisasi",
-    "setup": "Siapkan Plane",
+    "setup": "Siapkan Backtask",
     "company": "Nama perusahaan",
     "load_error": "Gagal memuat pengaturan."
   }

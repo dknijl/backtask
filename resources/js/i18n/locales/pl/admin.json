@@ -7,7 +7,7 @@
     "authentication": "Uwierzytelnianie",
     "images": "Obrazy",
     "menu": "Menu",
-    "back": "Wróć do Plane",
+    "back": "Wróć do Backtask",
     "allow_signup": "Zezwalaj na rejestrację bez zaproszenia",
     "last_method": "Co najmniej jedna metoda logowania musi pozostać aktywna.",
     "restrict": "Tylko administratorzy instancji mogą tworzyć obszary robocze",
@@ -21,7 +21,7 @@
     "client_id": "ID klienta",
     "org_id": "ID organizacji",
     "sync": "Włącz synchronizację",
-    "setup": "Skonfiguruj Plane",
+    "setup": "Skonfiguruj Backtask",
     "company": "Nazwa firmy",
     "load_error": "Nie udało się wczytać ustawień."
   }

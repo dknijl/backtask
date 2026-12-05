@@ -7,7 +7,7 @@
     "authentication": "Kimlik doğrulama",
     "images": "Görseller",
     "menu": "Menü",
-    "back": "Plane’e dön",
+    "back": "Backtask’e dön",
     "allow_signup": "Davet olmadan kayda izin ver",
     "last_method": "En az bir oturum açma yöntemini etkin bırakın.",
     "restrict": "Yalnızca örnek yöneticileri çalışma alanı oluşturabilir",
@@ -21,7 +21,7 @@
     "client_id": "İstemci kimliği",
     "org_id": "Kuruluş kimliği",
     "sync": "Eşitlemeyi etkinleştir",
-    "setup": "Plane’i kur",
+    "setup": "Backtask’i kur",
     "company": "Şirket adı",
     "load_error": "Ayarlar yüklenemedi."
   }

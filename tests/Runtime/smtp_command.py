@@ -32,7 +32,7 @@ def main():
         recipient = "operator-check@example.test"
         command = [PHP, "-d", f"openssl.cafile={cert}", "artisan", "plane:test-email", recipient]
         subprocess.run(command,cwd=ROOT,env=env,check=True)
-        msg = until(lambda: next((m for m in get(inbox)["messages"] if m["Subject"]=="Email Notification from Plane"),None))
+        msg = until(lambda: next((m for m in get(inbox)["messages"] if m["Subject"]=="Email Notification from Backtask"),None))
         assert [to["Address"] for to in msg["To"]] == [recipient]
         assert msg["From"]["Address"] == "operations@example.test"
         assert subprocess.run(command[:2] + ["openssl.cafile=/dev/null"] + command[3:], cwd=ROOT, env=env, capture_output=True).returncode != 0

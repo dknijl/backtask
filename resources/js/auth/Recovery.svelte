@@ -48,7 +48,7 @@
     }
   }
 </script>
-<svelte:head><title>{title} · Plane</title></svelte:head>
+<svelte:head><title>{title} · Backtask</title></svelte:head>
 <AuthFrame {guard} recovery switchMode={signupEnabled}>
 <header><h1>{title}</h1><p>{t(reset ? "auth.reset_password.description" : "auth.forgot_password.description")}</p></header>
 {#if reset}

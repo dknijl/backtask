@@ -54,8 +54,10 @@ test("workspace switch, project navigation, Japanese compound search and indepen
   const modeUrl=origin+"/api/workspaces/sample-team/backtask-mode/";
   const savedMode=async()=> (await (await request.get(modeUrl)).json()).enabled;
   assert.equal(await savedMode(),true);
+  await page.locator("[name=workspace_name]").fill("未保存の変更");
   await mode.click();
   await page.locator(".plane-shell:not(.backtask)").waitFor();
+  assert.equal(await page.locator("[name=workspace_name]").inputValue(),"未保存の変更");
   await page.reload();
   assert.equal(await mode.getAttribute("aria-checked"),"false");
   assert.equal(await savedMode(),false);

@@ -15,7 +15,8 @@
     try {
       if (sent) {
         await apiRequest("web", "/api/users/me/email/", "PATCH", { email, code });
-        location.reload();
+        // Changing the email address revokes the current member session.
+        location.replace("/sign-in/?" + new URLSearchParams({email, next_path: location.pathname}));
       } else {
         await apiRequest("web", "/api/users/me/email/generate-code/", "POST", { email });
         sent = true;

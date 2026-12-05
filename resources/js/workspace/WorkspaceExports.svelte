@@ -43,7 +43,7 @@
   }
 </script>
 
-<svelte:head><title>{t("workspace_settings.settings.exports.title")} · Plane</title></svelte:head>
+<svelte:head><title>{t("workspace_settings.settings.exports.title")} · Backtask</title></svelte:head>
 <div class="workspace-exports"><header class="export-heading"><div><h1>{t("workspace_settings.settings.exports.heading")}</h1>
 <p>{t("workspace_settings.settings.exports.description")} <a href="https://docs.plane.so/core-concepts/export#export-data" target="_blank" rel="noopener noreferrer">{t("documentation")} ↗</a></p></div>
 {#if role>=15}<button class="people-primary" data-export-open onclick={()=>dialog?.showModal()}>{t("export")}</button>{/if}</header>

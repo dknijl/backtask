@@ -138,7 +138,7 @@
     dialog?.showModal();
   }
 </script>
-<svelte:head><title>{t("members")} · Plane</title></svelte:head>
+<svelte:head><title>{t("members")} · Backtask</title></svelte:head>
 <div class="workspace-people">
 {#await members}<p role="status">{t("loading_members")}</p>
 {:then rows}

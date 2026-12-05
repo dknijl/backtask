@@ -8,7 +8,7 @@
   }
   let workspaces = $state(load());
 </script>
-<svelte:head><title>{t("workspaces")} · Plane</title></svelte:head>
+<svelte:head><title>{t("workspaces")} · Backtask</title></svelte:head>
 <h1>{t("workspaces")}</h1>
 {#await workspaces}
   <p role="status">{t("loading")}</p>

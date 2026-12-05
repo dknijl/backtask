@@ -43,7 +43,7 @@ final class CalendarFeed
         $milestones = $scope->projects()->join('backtask_versions as v','v.project_id','=','p.id')
             ->where('v.archived',false)->whereNotNull('v.due_date')->orderBy('v.due_date')->orderBy('v.id')
             ->get(['v.id','v.name','v.due_date as date']);
-        $lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Plane//Workspace Calendar//EN','CALSCALE:GREGORIAN'];
+        $lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Backtask//Workspace Calendar//EN','CALSCALE:GREGORIAN'];
         foreach (['issue'=>$issues,'milestone'=>$milestones] as $kind=>$events) foreach ($events as $item) {
             $date = CarbonImmutable::parse($item->date,'UTC');
             $summary = strtr($item->name,["\\"=>"\\\\",";"=>"\\;",","=>"\\,","\r\n"=>"\\n","\n"=>"\\n","\r"=>"\\n"]);

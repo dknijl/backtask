@@ -7,7 +7,7 @@
     "authentication": "身分驗證",
     "images": "圖片",
     "menu": "選單",
-    "back": "返回 Plane",
+    "back": "返回 Backtask",
     "allow_signup": "允許使用者不經邀請即可註冊",
     "last_method": "請至少保留一種登入方式。",
     "restrict": "僅允許執行個體管理員建立工作空間",
@@ -21,7 +21,7 @@
     "client_id": "用戶端 ID",
     "org_id": "組織 ID",
     "sync": "啟用同步",
-    "setup": "設定 Plane",
+    "setup": "設定 Backtask",
     "company": "公司名稱",
     "load_error": "無法載入設定。"
   }

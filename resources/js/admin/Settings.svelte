@@ -47,7 +47,7 @@
     return loadConfiguration().then((config) => ({ general: null, config, email:"" }));
   });
 </script>
-<svelte:head><title>{title} · Plane</title></svelte:head>
+<svelte:head><title>{title} · Backtask</title></svelte:head>
 <AdminShell {base} section={section.split("/")[0]} adminEmail={user.email} providerName={provider ? providers[provider] : ""}>
     {#if section === "workspace/create"}
       <WorkspaceCreate adminBase={base} />

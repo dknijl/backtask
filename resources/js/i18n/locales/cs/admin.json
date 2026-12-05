@@ -7,7 +7,7 @@
     "authentication": "Ověřování",
     "images": "Obrázky",
     "menu": "Nabídka",
-    "back": "Zpět do Plane",
+    "back": "Zpět do Backtask",
     "allow_signup": "Povolit registraci bez pozvánky",
     "last_method": "Ponechte povolený alespoň jeden způsob přihlášení.",
     "restrict": "Pracovní prostory mohou vytvářet pouze správci instance",
@@ -21,7 +21,7 @@
     "client_id": "ID klienta",
     "org_id": "ID organizace",
     "sync": "Povolit synchronizaci",
-    "setup": "Nastavit Plane",
+    "setup": "Nastavit Backtask",
     "company": "Název společnosti",
     "load_error": "Nastavení se nepodařilo načíst."
   }

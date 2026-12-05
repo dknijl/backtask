@@ -1,8 +1,7 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
-  import { tick } from "svelte";
+  import SessionForm from "../auth/SessionForm.svelte";
   import { t } from "../surface";
-  import { getCsrfToken } from "../auth/client";
   let { adminEmail, children, base, section, providerName = "" }: { adminEmail: string; children: Snippet; base: string; section: string; providerName?: string } = $props();
   const routes = [
     ["general", "common.general"],
@@ -15,30 +14,10 @@
   let current = $derived(routes.find(([route]) => route === section)?.[1] ?? "settings");
   let menuOpen = $state(false);
   let menuButton = $state<HTMLButtonElement>();
-  let signingOut = $state(false);
-  let signOutError = $state("");
-  let csrf = $state("");
-
   function toggleTheme() {
     const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
     localStorage.setItem("theme", next);
-  }
-
-  async function signOut(event: SubmitEvent) {
-    event.preventDefault();
-    if (signingOut) return;
-    const form = event.currentTarget as HTMLFormElement;
-    signingOut = true;
-    signOutError = "";
-    try {
-      csrf = await getCsrfToken("admin");
-      await tick();
-      form.submit();
-    } catch {
-      signOutError = t("something_went_wrong_please_try_again");
-      signingOut = false;
-    }
   }
 
   function handleKey(event: KeyboardEvent) {
@@ -75,11 +54,7 @@
       <p class="truncate text-secondary">{adminEmail}</p>
       <a class="block text-accent-primary" href="/">{t("instance_settings.back")}</a>
       <button type="button" class="block py-1" onclick={toggleTheme}>{t("set_theme")}</button>
-      <form method="POST" action="/api/instances/admins/sign-out/" onsubmit={signOut}>
-        <input type="hidden" name="csrfmiddlewaretoken" value={csrf} />
-        <button disabled={signingOut} class="py-1">{signingOut ? t("signing_out") : t("sign_out")}</button>
-        {#if signOutError}<p role="alert">{signOutError}</p>{/if}
-      </form>
+      <SessionForm guard="admin" action="/api/instances/admins/sign-out/" label={t("sign_out")}/>
     </div>
   </aside>
   <div class="min-w-0 flex-1">

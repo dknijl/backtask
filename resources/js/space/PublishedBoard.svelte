@@ -152,7 +152,7 @@
     }
   }
 </script>
-<svelte:head><title>{project.name} · Plane Space</title></svelte:head>
+<svelte:head><title>{project.name} · Backtask Space</title></svelte:head>
 <main class="plane-original space-surface">
 <header class="space-board-header"><div class="space-project"><span class="space-project-logo">{#if emoji}{emoji}{:else if !settings.project_details}<Icon name="Projects"/>{/if}</span><h1>{project.name}</h1></div>
   <nav aria-label={t("common.layout")}><div class="space-layout">{#each layouts as key (key)}

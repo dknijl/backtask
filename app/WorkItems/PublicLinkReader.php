@@ -45,7 +45,7 @@ class PublicLinkReader
         curl_setopt_array($handle, [
             CURLOPT_CONNECT_TO=>[$target->connectTo], CURLOPT_PROXY=>'', CURLOPT_PROTOCOLS=>CURLPROTO_HTTP | CURLPROTO_HTTPS,
             CURLOPT_FOLLOWLOCATION=>false, CURLOPT_CONNECTTIMEOUT_MS=>min(2000,$remaining), CURLOPT_TIMEOUT_MS=>$remaining,
-            CURLOPT_USERAGENT=>'Plane link preview', CURLOPT_HEADERFUNCTION=>static function ($h,string $line) use (&$headerSize,&$location) {
+            CURLOPT_USERAGENT=>'Backtask link preview', CURLOPT_HEADERFUNCTION=>static function ($h,string $line) use (&$headerSize,&$location) {
                 $headerSize += strlen($line);
                 if ($headerSize > 32768) return 0;
                 if (str_starts_with(strtolower($line),'location:')) $location=trim(substr($line,9));

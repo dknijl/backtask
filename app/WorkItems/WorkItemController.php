@@ -23,7 +23,7 @@ final class WorkItemController
     public function filteredList(Request $request, ?ProjectAccess $access, Builder $query): JsonResponse
     {
         if ($access?->external && ($unsupported = array_values(array_filter(['pql', 'filters'], fn ($key) => $request->filled($key))))) {
-            return response()->json(['pql' => 'PQL and structured filters are not supported on this Plane edition. Remove the pql/filters parameter and filter results client-side, or use a Plane edition that supports work item query filtering.',
+            return response()->json(['pql' => 'PQL and structured filters are not supported on this Backtask edition. Remove the pql/filters parameter and filter results client-side, or use a Plane edition that supports work item query filtering.',
                 'unsupported_parameters' => $unsupported], 400);
         }
         $this->filter($request,$access,$query);

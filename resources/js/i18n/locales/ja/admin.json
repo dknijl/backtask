@@ -7,7 +7,7 @@
     "authentication": "認証",
     "images": "画像",
     "menu": "メニュー",
-    "back": "Plane に戻る",
+    "back": "Backtask に戻る",
     "allow_signup": "招待なしでのユーザー登録を許可する",
     "last_method": "ログイン方法を少なくとも1つ有効にしてください。",
     "restrict": "ワークスペースの作成をインスタンス管理者に限定する",
@@ -21,7 +21,7 @@
     "client_id": "クライアント ID",
     "org_id": "組織 ID",
     "sync": "同期を有効にする",
-    "setup": "Plane の初期設定",
+    "setup": "Backtask の初期設定",
     "company": "会社名",
     "load_error": "設定を読み込めませんでした。"
   }

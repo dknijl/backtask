@@ -8,7 +8,7 @@ use Illuminate\Console\Command;
 final class PruneTrash extends Command
 {
     protected $signature = 'plane:prune-trash {--dry-run : Count expired rows without deleting records or files}';
-    protected $description = 'Purge expired Plane trash after its configured recovery period';
+    protected $description = 'Purge expired Backtask trash after its configured recovery period';
 
     public function handle(TrashRetention $trash): int
     {

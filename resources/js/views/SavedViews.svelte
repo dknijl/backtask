@@ -155,7 +155,7 @@
   </form>
 {/snippet}
 
-<svelte:head><title>{t("views")} · Plane</title></svelte:head>
+<svelte:head><title>{t("views")} · Backtask</title></svelte:head>
 <div class="project-surface">
 {#if viewId || builtin}
   {#await detail}<p role="status" class="collection-message">{t("loading")}</p>

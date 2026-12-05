@@ -18,7 +18,7 @@
         : "/auth/sign-out/"
   );
 </script>
-<svelte:head><title>{title} · Plane</title></svelte:head>
+<svelte:head><title>{title} · Backtask</title></svelte:head>
 <div class="account-settings">
 {#if guard==="web"}
   {#if location.pathname.includes("/preferences")}<Preferences {user}/>

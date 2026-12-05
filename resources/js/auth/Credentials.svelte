@@ -1,5 +1,6 @@
 <script lang="ts">
   import { t } from "../surface";
+  import { sessionErrorMessage } from "./retry-step";
   import type { Guard } from "./client";
   import { invitationForSignup } from "../workspace/invitation-link";
   import SessionForm from "./SessionForm.svelte";
@@ -37,16 +38,11 @@
   const prefix = $derived(
     guard === "admin" ? "/api/instances/admins/" : guard === "space" ? "/auth/spaces/" : "/auth/"
   );
-  const errors: Record<string, string> = {
-    PASSWORD_TOO_WEAK: "auth.sign_up.errors.password.strength",
-    INVALID_ADMIN_EMAIL: "auth.common.email.errors.invalid",
-    INVALID_EMAIL: "auth.common.email.errors.invalid",
-  };
 </script>
-<svelte:head><title>{title} · Plane</title></svelte:head>
+<svelte:head><title>{title} · Backtask</title></svelte:head>
 {#if guard === "admin"}<h1 class="text-h4-semibold">{title}</h1>{#if !setup}<p class="text-secondary">{t("auth.instance_admin.description")}</p>{/if}{/if}
 {#if guard === "admin" && (query.has("error_code") || query.has("error_message"))}
-  <p role="alert">{t(errors[query.get("error_message") ?? ""] ?? "something_went_wrong_please_try_again")}</p>
+  <p role="alert">{sessionErrorMessage(query.get("error_message"), query.get("error_code"), t)}</p>
 {/if}
 <SessionForm {guard} action={prefix + (creating ? "sign-up/" : "sign-in/")} label={t(guard==="admin" ? creating ? "auth.common.create_account" : "auth.common.login" : creating||smtp ? "common.continue" : "common.go_to_workspace")} disabled={mismatch}>
   {#if invitation}

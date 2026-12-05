@@ -16,7 +16,7 @@
       label: "Work items",
       title: "Plan with work items",
       detail:
-        "The work item is the building block of the Plane. Most concepts in Plane are either associated with work items and their properties.",
+        "Work items are the building blocks of Backtask. Most features help you organize work items and their properties.",
       image: issues,
     },
     {
@@ -95,12 +95,12 @@
 >
   {#if !current}
     <div class="tour-brand">
-      <strong><Icon name="Plane" size={42} />Plane</strong>
+      <strong><Icon name="Plane" size={42} />Backtask</strong>
     </div>
     <section>
-      <h2 id="welcome-tour-title">Welcome to Plane, {name}</h2>
+      <h2 id="welcome-tour-title">Welcome to Backtask, {name}</h2>
       <p>
-        We're glad that you decided to try out Plane. You can now manage your
+        We're glad that you decided to try out Backtask. You can now manage your
         projects with ease. Get started by creating a project.
       </p>
       <footer>
@@ -119,7 +119,7 @@
       onclick={() => finish()}>×</button
     >
     <nav aria-label="Product tour">
-      <h3>Let's get started!<br />Get more out of Plane.</h3>
+      <h3>Let's get started!<br />Get more out of Backtask.</h3>
       {#each steps as entry, index}<button
           aria-current={step === index ? "step" : undefined}
           onclick={() => (step = index)}>{entry.label}</button

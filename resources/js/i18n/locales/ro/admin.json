@@ -7,7 +7,7 @@
     "authentication": "Autentificare",
     "images": "Imagini",
     "menu": "Meniu",
-    "back": "Înapoi la Plane",
+    "back": "Înapoi la Backtask",
     "allow_signup": "Permiteți înregistrarea fără invitație",
     "last_method": "Păstrați activă cel puțin o metodă de conectare.",
     "restrict": "Numai administratorii instanței pot crea spații de lucru",
@@ -21,7 +21,7 @@
     "client_id": "ID client",
     "org_id": "ID organizație",
     "sync": "Activați sincronizarea",
-    "setup": "Configurați Plane",
+    "setup": "Configurați Backtask",
     "company": "Numele companiei",
     "load_error": "Setările nu au putut fi încărcate."
   }

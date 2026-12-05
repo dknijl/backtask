@@ -88,7 +88,7 @@
 </header>
 <div class="provider-columns">
   <form onsubmit={(e) => { e.preventDefault(); if (dirty) void write(changes, true); }}>
-    <h2>{name} → Plane</h2>
+    <h2>{name} → Backtask</h2>
     {#each fields.filter(field => field.type !== "checkbox") as field (field.key)}
       <div class="provider-field"><label for={field.key}>{t(field.label)}{#if field.required}<span aria-hidden="true"> *</span>{/if}</label>
         <input id={field.key} name={field.key} type={field.type ?? "text"} bind:value={draft[field.key]} disabled={pending}
@@ -103,7 +103,7 @@
     <div class="provider-actions"><button class="provider-save" disabled={pending || !dirty}>{t(pending ? "saving" : "save_changes")}</button>
       <a class="provider-link" href={base + "/authentication/"} onclick={back}>{t("common.go_back")}</a></div>
   </form>
-  <div class="provider-services"><h2>Plane → {name}</h2>
+  <div class="provider-services"><h2>Backtask → {name}</h2>
     {#if grouped}<div class="provider-card">{@render detail("origin_url")}</div>{/if}
     <div class="provider-card">{#if grouped}<h3>▱ &nbsp; WEB</h3>{/if}{@render detail("callback_url")}</div>
   </div>

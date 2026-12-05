@@ -17,9 +17,9 @@ final class PlaneSmtp
     {
         $config = self::configuration();
         $sender = Address::create($config['sender']);
-        Mail::build($config)->raw('This is a sample email notification sent from Plane application.',
+        Mail::build($config)->raw('This is a sample email notification sent from Backtask application.',
             static function (Message $message) use ($sender, $recipient): void {
-                $message->subject('Email Notification from Plane')->from($sender->getAddress(), $sender->getName())->to($recipient);
+                $message->subject('Email Notification from Backtask')->from($sender->getAddress(), $sender->getName())->to($recipient);
             });
     }
 
@@ -48,7 +48,7 @@ final class PlaneSmtp
         $ssl = (string) $values['EMAIL_USE_SSL'] === '1';
         $port = filter_var($values['EMAIL_PORT'], FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 65535]]);
         if (!$values['EMAIL_HOST'] || !$port || ($tls && $ssl)) {
-            throw new RuntimeException('Invalid Plane SMTP host, port or TLS mode.');
+            throw new RuntimeException('Invalid Backtask SMTP host, port or TLS mode.');
         }
 
         return [

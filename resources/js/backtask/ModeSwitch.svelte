@@ -1,15 +1,16 @@
 <script lang="ts">
   import WorkspacePreferences from "./WorkspacePreferences.svelte";
   import {apiRequest} from "../auth/client";
-  import {t} from "../surface";
+  import {getUpdateSurface,t} from "../surface";
   import {bt} from "./text";
   let {path,manage}:{path:string;manage:boolean}=$props();
+  const updateSurface=getUpdateSurface();
   let revision=$state(0),busy=$state(false),failed=$state(false);
   const read=$derived.by(()=>{void revision;return apiRequest("web",path+"backtask-mode/") as Promise<{enabled:boolean}>});
   async function change(enabled:boolean){
     if(busy)return;
     busy=true;failed=false;
-    try{await apiRequest("web",path+"backtask-mode/","PATCH",{enabled});location.reload()}
+    try{const mode=await apiRequest("web",path+"backtask-mode/","PATCH",{enabled});updateSurface({backtask:mode.enabled});revision++}
     catch{failed=true}finally{busy=false}
   }
 </script>

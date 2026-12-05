@@ -7,7 +7,7 @@
     "authentication": "Autenticación",
     "images": "Imágenes",
     "menu": "Menú",
-    "back": "Volver a Plane",
+    "back": "Volver a Backtask",
     "allow_signup": "Permitir el registro sin invitación",
     "last_method": "Mantenga activo al menos un método de inicio de sesión.",
     "restrict": "Solo los administradores de la instancia pueden crear espacios de trabajo",
@@ -21,7 +21,7 @@
     "client_id": "ID del cliente",
     "org_id": "ID de la organización",
     "sync": "Activar la sincronización",
-    "setup": "Configurar Plane",
+    "setup": "Configurar Backtask",
     "company": "Nombre de la empresa",
     "load_error": "No se pudo cargar la configuración."
   }

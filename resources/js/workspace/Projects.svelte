@@ -83,7 +83,7 @@
   }
 
 </script>
-<svelte:head><title>{t(archived ? "archives":"projects")} · Plane</title></svelte:head>
+<svelte:head><title>{t(archived ? "archives":"projects")} · Backtask</title></svelte:head>
 <header class="list-toolbar directory-toolbar">{#if compatibility && role>=15}<a data-plane-nav href={ui+(archived?"/projects/":"/projects/archives/")}>{t(archived?"projects":"archives")}</a>{/if}<h1><Icon name={archived ? "Archive":"Projects"} />{t(archived ? "archives" : "projects")}</h1>
   <button class="plane-icon-button" aria-label={t("search")} aria-expanded={showSearch} onclick={()=>{showSearch=!showSearch;if(showSearch)requestAnimationFrame(()=>document.getElementById("project-search")?.focus());else query=""}}><Icon name="Search"/></button>
   {#if showSearch}<input id="project-search" class="directory-search" type="search" aria-label={t("search")} placeholder={t("search")} bind:value={query}/>{/if}

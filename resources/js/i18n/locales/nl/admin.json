@@ -7,7 +7,7 @@
     "authentication": "Authenticatie",
     "images": "Afbeeldingen",
     "menu": "Menu",
-    "back": "Terug naar Plane",
+    "back": "Terug naar Backtask",
     "allow_signup": "Registratie zonder uitnodiging toestaan",
     "last_method": "Laat ten minste één aanmeldmethode ingeschakeld.",
     "restrict": "Alleen instantiebeheerders mogen werkruimten maken",
@@ -21,7 +21,7 @@
     "client_id": "Client-ID",
     "org_id": "Organisatie-ID",
     "sync": "Synchronisatie inschakelen",
-    "setup": "Plane instellen",
+    "setup": "Backtask instellen",
     "company": "Bedrijfsnaam",
     "load_error": "Kan instellingen niet laden."
   }

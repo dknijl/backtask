@@ -86,7 +86,7 @@
         </li>
       {/each}</ul>
 {/snippet}
-<svelte:head><title>{t(kind)} · Plane</title></svelte:head>
+<svelte:head><title>{t(kind)} · Backtask</title></svelte:head>
 <div class="project-surface">
   {#await data}<p class="collection-message" role="status">{t("loading")}</p>
   {:then rows}

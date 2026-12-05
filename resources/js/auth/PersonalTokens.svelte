@@ -48,7 +48,7 @@
     }
   }
 </script>
-<svelte:head><title>{t(labelKey + "heading")} · Plane</title></svelte:head>
+<svelte:head><title>{t(labelKey + "heading")} · Backtask</title></svelte:head>
 <section class="settings-panel token-settings">
   <div class="settings-title"><div><h1>{t(labelKey+"heading")}</h1><p>{t(labelKey+"description")}</p></div>
   <button onclick={()=>{issued="";label="";expires="";failed=false;dialog.showModal()}}>{t(labelKey+"add_token")}</button></div>

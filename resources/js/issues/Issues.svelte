@@ -273,7 +273,7 @@
   });
 </script>
 
-<svelte:head><title>{identifier} · {t("work_items")} · Plane</title></svelte:head>
+<svelte:head><title>{identifier} · {t("work_items")} · Backtask</title></svelte:head>
 <div class="issue-surface">
 {#await data}
   <p class="issue-loading" role="status">{t("loading")}</p>

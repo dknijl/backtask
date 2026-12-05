@@ -90,7 +90,7 @@
     emailInput?.focus();
   }
 </script>
-<svelte:head><title>{t("auth.sign_in.header.step.email.header")} · Plane</title></svelte:head>
+<svelte:head><title>{t("auth.sign_in.header.step.email.header")} · Backtask</title></svelte:head>
 <AuthFrame {guard} signup={registration} switchMode={guard === "web" && signupEnabled} legal>
   {#if showError}<div role="alert" class="auth-failure">
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 7v4m0-7v1"/></svg>
@@ -98,7 +98,7 @@
     <button type="button" aria-label={t("close")} onclick={()=>showError=false}><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" aria-hidden="true"><path d="m3 3 8 8m0-8-8 8"/></svg></button>
   </div>{/if}
   <h1 class="auth-title">{guard === "space" ? registration ? "View, comment, and do more" : "Sign in to upvote or comment" : "Work in all dimensions."}
-    <span>{guard === "space" ? registration ? "Sign up or log in to work with Plane work items and Pages." : "Contribute in nudging the features you want to get built." : registration ? "Create your Plane account." : "Welcome back to Plane."}</span></h1>
+    <span>{guard === "space" ? registration ? "Sign up or log in to work with Backtask work items and Pages." : "Contribute in nudging the features you want to get built." : registration ? "Create your Backtask account." : "Welcome back to Backtask."}</span></h1>
 {#await methods then flags}
   {@const emailAuth = Boolean(flags.is_email_password_enabled || flags.is_magic_login_enabled)}
   <MemberProviders {flags} {guard} signup={registration} compact={checked && !magic} divider={emailAuth} next={query.get("next_path")}/>

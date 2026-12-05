@@ -39,13 +39,13 @@ final class SendAuthMail implements ShouldQueue, ShouldBeEncrypted
         $mailer = Mail::build($config);
         [$subject, $text] = match ($this->data['kind']) {
             'email-code' => ['Verify your new email address', 'Your verification code is '.$this->data['code'].'.'],
-            'activated' => ['Your Plane account has been activated', 'Your account is active. View your profile: '.rtrim($this->data['site'], '/').'/profile'],
-            'deactivated' => ['Your Plane account has been deactivated', 'Your account has been deactivated. Plane sign-in: '.rtrim($this->data['site'], '/').'/login'],
-            'webhook-deactivated' => ['Your Plane webhook has been deactivated', 'Repeated connection attempts failed. Review the webhook: '.$this->data['site']],
-            'email-changed' => ['Plane email address successfully updated', 'The email address on your Plane account has changed.'],
-            'magic' => ['Your unique Plane login code is '.$this->data['code'], 'Your Plane login code is '.$this->data['code'].'.'],
-            'reset' => ['A new password to your Plane account has been requested',
-                'Reset your Plane password: '.rtrim($this->data['site'], '/').'/accounts/reset-password/?'.http_build_query([
+            'activated' => ['Your Backtask account has been activated', 'Your account is active. View your profile: '.rtrim($this->data['site'], '/').'/profile'],
+            'deactivated' => ['Your Backtask account has been deactivated', 'Your account has been deactivated. Backtask sign-in: '.rtrim($this->data['site'], '/').'/login'],
+            'webhook-deactivated' => ['Your Backtask webhook has been deactivated', 'Repeated connection attempts failed. Review the webhook: '.$this->data['site']],
+            'email-changed' => ['Backtask email address successfully updated', 'The email address on your Backtask account has changed.'],
+            'magic' => ['Your unique Backtask login code is '.$this->data['code'], 'Your Backtask login code is '.$this->data['code'].'.'],
+            'reset' => ['A new password to your Backtask account has been requested',
+                'Reset your Backtask password: '.rtrim($this->data['site'], '/').'/accounts/reset-password/?'.http_build_query([
                     'uidb64' => $this->data['uidb64'], 'token' => $this->data['token'], 'email' => $this->data['to'],
                 ], '', '&', PHP_QUERY_RFC3986)],
         };
