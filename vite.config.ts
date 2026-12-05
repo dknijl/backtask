@@ -25,6 +25,16 @@ function pdfResources(): Plugin {
 }
 
 export default defineConfig({
-  build: { license: { fileName: "third-party-licenses.md" } },
+  build: {
+    license: { fileName: "third-party-licenses.md" },
+    rolldownOptions: {
+      output: {
+        // Some production servers only assign a JavaScript MIME type to .js files.
+        assetFileNames: asset => asset.names.includes("pdf.worker.min.mjs")
+          ? "assets/pdf.worker.min-[hash].js"
+          : "assets/[name]-[hash][extname]",
+      },
+    },
+  },
   plugins: [laravel({ input: ["resources/js/web.ts", "resources/js/admin.ts", "resources/js/space.ts"] }), svelte(), pdfResources()],
 });

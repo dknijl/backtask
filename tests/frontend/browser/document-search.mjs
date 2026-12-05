@@ -52,6 +52,9 @@ export async function checkDocumentPreviews(page, origin, slug, files) {
   assert.equal(files.length, 4, "Real Office and PDF fixtures are required for preview verification");
   for (const { name, url, needle } of files) {
     const pdf = name.endsWith(".pdf");
+    const workerUrls = [];
+    const trackWorker = worker => workerUrls.push(new URL(worker.url(), origin));
+    page.on("worker", trackWorker);
     await page.setViewportSize(pdf ? { width: 390, height: 844 } : { width: 1280, height: 900 });
     await page.goto(origin + "/" + slug + "/backtask/search/?kind=file&q=" + encodeURIComponent(needle));
     const result = page.locator(".library-results li[data-kind=file]").filter({ hasText: name });
@@ -78,6 +81,13 @@ export async function checkDocumentPreviews(page, origin, slug, files) {
     }
     const canvas = dialog.locator('canvas[data-page="1"]');
     await canvas.waitFor({ timeout: 60000 });
+    const workerUrl = workerUrls.find(url => url.pathname.includes("pdf.worker"));
+    assert.ok(workerUrl, "Preview started a dedicated PDF worker");
+    const worker = await page.request.get(workerUrl.href);
+    assert.equal(worker.status(), 200);
+    assert.match(workerUrl.pathname, /\.js$/, "Production worker uses the site's JavaScript asset extension");
+    assert.match(worker.headers()["content-type"], /javascript/i);
+    page.off("worker", trackWorker);
     const pageText = dialog.locator(".accessible-page-text");
     const receipt = new RegExp([...needle].join("\\s*"), "u");
     await pageText.filter({ hasText: receipt }).waitFor({ state: "attached" });
