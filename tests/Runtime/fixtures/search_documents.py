@@ -40,6 +40,7 @@ def create_documents(directory: Path) -> None:
     document.add_heading(heading, level=1)
     document.add_paragraph("検収番号")
     document.add_paragraph(needles["docx"])
+    document.add_paragraph("年間サブスクリプションの更新")
     document.save(directory / "statement.docx")
 
     workbook = Workbook()

@@ -35,6 +35,45 @@ Word（.docx）のプレビューでは、ONLYOFFICE が変換した PDF を表�
 
 `php artisan serve` を実行し、[管理画面](http://127.0.0.1:8000/god-mode/) で管理者を登録します。その後、[Backtask](http://127.0.0.1:8000/) でワークスペースを作成します。
 
+## 添付した Word 文書の本文を検索する
+
+横断検索では、アップロード後に `domain` キューで抽出・保存した添付本文を部分一致で検索します。たとえば「サブスクリプション」を含む Word 文書は「サブスク」で見つかります。`php artisan serve` はキューワーカーも起動します。nginx と PHP-FPM で運用する場合は、データベース接続の `domain` キューを処理する Laravel ワーカーを常駐させてください。
+
+既存の添付ファイルを取り込む場合や、MarkItDown の設定を直して読み取りに失敗した文書を再処理する場合は、アプリの実行ユーザーで次を実行します。
+
+```sh
+php artisan plane:index-attachments --retry
+php artisan queue:work database --queue=domain --stop-when-empty
+```
+
+1 回目のコマンドは添付元ごとに最大 200 件を登録し、2 回目は待機中のジョブを処理して終了します。本文検索の対象は 8 MiB 以下の文書で、抽出本文の先頭 128 KiB までが索引に入ります。
+
+## Word プレビューの日本語フォント
+
+日本語の報告書には、本文に明朝体の **Noto Serif CJK JP**、見出しにゴシック体の **Noto Sans CJK JP** が使えます。Word で本文と見出しのスタイルを編集し、それぞれの日本語用フォントにこの名前を指定すると、プレビューでも同じ書体を使えます。
+
+フォントは PDF を作る ONLYOFFICE コンテナに入れます。[変換用 Dockerfile](deployments/onlyoffice/Dockerfile) の `FROM onlyoffice/documentserver` 行の直後、フォント一覧を生成する `RUN dir=...` より前に次を追加してください。
+
+```dockerfile
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends fonts-noto-cjk \
+    && rm -rf /var/lib/apt/lists/*
+```
+
+リポジトリのルートで、普段と同じ PHP-FPM ユーザーとグループを指定して変換用イメージを再ビルドします。次は `www-data:www-data` の例です。
+
+```sh
+sudo ./deployments/onlyoffice/start.sh --php-user www-data:www-data
+```
+
+次のコマンドで、変換用のフォント一覧に両方の書体が登録されたことを確認できます。書体名が 2 行表示されたら、Backtask で文書のプレビューを開き直してください。
+
+```sh
+sudo docker exec plane-preview-onlyoffice-1 \
+    grep -oE 'Noto (Sans|Serif) CJK JP' \
+    /var/www/onlyoffice/documentserver/server/FileConverter/bin/AllFonts.js | sort -u
+```
+
 ## ライセンス
 
 [GNU Affero General Public License v3.0（AGPL-3.0-only）](LICENSE.txt)

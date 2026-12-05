@@ -146,6 +146,12 @@ test("Reading and editing code follows system colors, and attachment search foll
         headers
       )
     : [];
+  if (documents.length) {
+    const word = documents.find(file => file.name.endsWith(".docx"));
+    await member.goto(origin + "/" + slug + "/backtask/search/?q=" + encodeURIComponent("サブスク"));
+    const match = member.locator(".library-results li[data-kind=file]").filter({ hasText: word.name });
+    await match.getByText("サブスク", { exact: true }).waitFor();
+  }
   if (process.env.PLANE_TEST_OFFICE_PREVIEW === "1") await checkDocumentPreviews(member, origin, slug, documents);
   const list = await (await admin.request.get(api + "members/")).json();
   const membership = list.find((row) => row.member.id === person.id);
