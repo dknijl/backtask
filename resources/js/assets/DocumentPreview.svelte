@@ -11,7 +11,7 @@
   let pageNumber = $state(1), zoom = $state(1), width = $state(0), revision = $state(0);
   let error = $state(""), retryable = $state(false), loading = $state(true), pageText = $state("");
 
-  let nativePdf = $state(""), wordText = $state("");
+  let nativePdf = $state(""), wordText = $state(""), diagnostic = $state("");
   let pdfBlob: Blob | undefined;
 
   function showNativePdf() {
@@ -39,15 +39,19 @@
     const controller = new AbortController();
     let task: PDFDocumentLoadingTask | undefined;
     const word = /\.docx$/i.test(name);
-    pdfBlob = undefined; nativePdf = ""; wordText = "";
+    pdfBlob = undefined; nativePdf = ""; wordText = ""; diagnostic = "";
     doc = undefined; error = ""; pageNumber = 1; loading = true; pageText = "";
     const options: RequestInit = { credentials: "same-origin", cache: "no-store", signal: controller.signal };
     async function load() {
+      let url: string;
+      try { url = previewUrl(target, location.origin); }
+      catch { diagnostic = "URL"; return fail(); }
       let status = 0;
+      let pdfResult = "PDF · FetchError";
       try {
-        const url = previewUrl(target, location.origin);
         const response = await fetch(url, options);
         if (controller.signal.aborted) return;
+        pdfResult = "PDF · HTTP " + response.status;
         if (response.ok && response.headers.get("content-type")?.split(";")[0].trim() === "application/pdf") {
           const blob = await response.blob();
           const signature = await blob.slice(0, 5).text();
@@ -63,18 +67,27 @@
           }
         }
         status = response.ok ? 502 : response.status;
-        if (word && (status >= 500 || status === 422)) {
+      } catch {
+        if (controller.signal.aborted) return;
+        if (pdfBlob) return showNativePdf();
+      }
+
+      diagnostic = pdfResult;
+      if (word && (status === 0 || status >= 500 || status === 422)) {
+        try {
           const text = await fetch(url, { ...options, headers: { Accept: "text/plain" } });
+          if (controller.signal.aborted) return;
+          diagnostic = pdfResult + " / DOCX · HTTP " + text.status;
           if (text.ok && text.headers.get("content-type")?.split(";")[0].trim() === "text/plain") {
             const body = await text.text();
             if (controller.signal.aborted) return;
             if (body) { wordText = body; loading = false; return; }
           }
           if ([401, 403, 404].includes(text.status)) status = text.status;
+        } catch {
+          if (controller.signal.aborted) return;
+          diagnostic = pdfResult + " / DOCX · FetchError";
         }
-      } catch {
-        if (controller.signal.aborted) return;
-        if (pdfBlob) return showNativePdf();
       }
       if (!controller.signal.aborted) fail(status);
     }
@@ -130,6 +143,7 @@
   </header>
   {#if error}
     <div class="feedback"><p role="alert">{error}</p>
+      {#if diagnostic}<small>{diagnostic}</small>{/if}
       {#if retryable}<button type="button" onclick={()=>revision++}>{t("common.retry")}</button>{/if}
     </div>
   {:else if nativePdf}

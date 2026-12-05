@@ -18,6 +18,8 @@ export function isPreviewDocument(name: string, mime = "") {
 export function previewUrl(href: string, origin: string) {
   const url = new URL(href, origin);
   if (url.origin !== origin) throw new Error("Expected a local attachment");
+  // Use the Laravel route directly, before Apache can redirect to its upstream origin.
+  url.pathname = url.pathname.replace(/\/+$/, "");
   url.searchParams.delete("download");
   url.searchParams.set("preview", "1");
   return url.href;

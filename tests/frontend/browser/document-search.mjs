@@ -67,6 +67,13 @@ export async function checkDocumentPreviews(page, origin, slug, files) {
     if (name.endsWith(".docx")) {
       await dialog.locator(".word-text").filter({ hasText: needle }).waitFor();
       await dialog.getByRole("link", { name: "ダウンロード" }).waitFor();
+      await page.route(
+        routeUrl => routeUrl.origin === origin && routeUrl.searchParams.get("preview") === "1",
+        route => route.abort("connectionreset"),
+        { times: 1 }
+      );
+      await dialog.getByRole("button", { name: /再試行/ }).click();
+      await dialog.locator(".word-text").filter({ hasText: needle }).waitFor();
       await dialog.getByRole("button", { name: /再試行/ }).click();
     }
     const canvas = dialog.locator('canvas[data-page="1"]');

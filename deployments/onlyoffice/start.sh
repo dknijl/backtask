@@ -111,4 +111,4 @@ fi
 [ "$(laravel_config plane.markitdown_python)" = "$python" ] ||
     die "Set PLANE_MARKITDOWN_PYTHON=$python in Laravel's environment and refresh its config cache."
 as_php php "$here/check_documents.php"
-echo "Restart any long-running Laravel indexing workers to load the verified configuration."
+echo "ONLYOFFICE DOCX conversion check passed. Attachment text search uses the Laravel domain queue. If you changed the MarkItDown configuration, restart any existing queue workers that process domain."
