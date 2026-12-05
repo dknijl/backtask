@@ -1,4 +1,8 @@
 {
+  "laravel_ledger": {
+    "migrations": "6fdde338c9762968b5ebf58c7ef4720f",
+    "migrations_id_seq": "96f5e0b5ddc8eae402173d56b4ea035c"
+  },
   "domain": {
     "accounts": "4df13a36a527091b0fc2a2aac933fe38",
     "analytic_views": "e444bc2da4c2376ac595b2fb02c8c6b9",

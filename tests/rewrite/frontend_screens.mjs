@@ -31,7 +31,7 @@ const fixture = await mkdtemp(join(tmpdir(), "plane-ui-parity-fixture-"));
 const output = await mkdtemp(join(process.argv[2] ?? tmpdir(), "plane-ui-parity-"));
 const origin = "http://127.0.0.1:" + port;
 const storage = join(fixture, "storage");
-const env = { ...process.env, APP_ENV: "local", APP_KEY: "", APP_URL: origin, WEB_URL: origin,
+const env = { ...process.env, APP_ENV: "local", APP_KEY: "base64:" + randomBytes(32).toString("base64"), APP_URL: origin, WEB_URL: origin,
   ADMIN_BASE_URL: origin, SPACE_BASE_URL: origin, DB_CONNECTION: "sqlite", DB_URL: "",
   DB_DATABASE: join(storage, "framework/plane/database.sqlite"), LARAVEL_STORAGE_PATH: storage,
   WEBHOOK_ALLOWED_HOSTS: "127.0.0.1", PLANE_STORAGE_PATH: join(storage, "framework/plane"), PLANE_ASSET_DISK: "local" };
@@ -39,7 +39,7 @@ const processes = [];
 let browser, log;
 const records = [];
 try {
-  for (const dir of ["app", "framework/views", "framework/cache/data", "framework/sessions", "logs"])
+  for (const dir of ["app", "framework/views", "framework/cache/data", "framework/plane", "framework/sessions", "logs"])
     await mkdir(join(storage, dir), { recursive: true });
   log = await open(join(fixture, "http.log"), "w");
   const run = (cmd, args, options) => {

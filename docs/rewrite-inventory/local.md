@@ -1,9 +1,12 @@
 # Local Laravel installation
 
-Install Composer, PHP 8.4 or later with PDO SQLite, DOM, GD (PNG and JPEG support), mbstring, OpenSSL, cURL, pcntl, Phar, POSIX, sockets and ZIP, and Node 22.22 or later with npm. The managed launcher supports Unix-like hosts. Use the repository root for all commands.
+Install Composer, PHP 8.4 or later with PDO SQLite, DOM, GD (PNG and JPEG support), mbstring, OpenSSL, cURL, pcntl, Phar, POSIX, sockets and ZIP, and Node 22.22 or later with npm. The managed launcher supports Unix-like hosts. Run the following commands at the repository root for a new installation.
 
 ```sh
 composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate
 npm ci
 npm run build
 php artisan serve
@@ -36,19 +39,19 @@ Extraction accepts files up to 8 MiB and retains the first 128 KiB of UTF-8 text
 
 ## Local files and restart
 
-The first `php artisan serve` initializes SQLite, applies the migrations and seeds the instance. The foreground process serves Web, Admin and Space and supervises the queue worker, scheduler and collaboration socket. Stop it with Ctrl+C. Restart it with the same command. The npm-installed document codec handles local collaboration. The Linux image can use the compiled codec.
+Accept the SQLite file creation prompt during `php artisan migrate`. The managed SQLite server applies pending migrations and seeds the instance on startup. The foreground process serves Web, Admin and Space and supervises the queue worker, scheduler and collaboration socket. Stop it with Ctrl+C. Restart it with the same command. The npm-installed document codec handles local collaboration. The Linux image can use the compiled codec.
 
 | Location | Contents |
 | --- | --- |
-| `storage/framework/plane/database.sqlite` | Accounts, workspace and project memberships, issues, document versions, queues and sessions |
-| `storage/framework/plane/app.key` | Private local key generated when no `APP_KEY` is configured |
+| `database/database.sqlite` (existing installations may use `storage/framework/plane/database.sqlite`) | Accounts, workspace and project memberships, issues, document versions, queues and sessions |
+| `.env` | Application key written by `php artisan key:generate` |
 | `storage/framework/plane/assets/` | Uploaded objects. Private URLs check the current session and project membership before returning bytes |
 
 ### Back up and restore a local installation
 
 1. Stop `php artisan serve` with Ctrl+C and wait for the shell prompt. Stop any separately started worker, scheduler or process that can write to this installation.
-2. Copy the entire `storage/framework/plane/` directory to private backup storage, preserving file permissions. Include any SQLite WAL and shared-memory files alongside the database. If you set `PLANE_STORAGE_PATH`, copy that directory. If you set a separate `DB_DATABASE`, also copy that database and its companion files. When `APP_KEY` comes from the environment or a secret store, save the original key securely with the backup configuration. It may exist only in that secret store.
-3. Restore into an empty installation directory with the same layout and permissions. Supply the original `APP_KEY` if configured externally, then start `php artisan serve`. A generated key is read from the restored `app.key`. Open an existing workspace and download a private attachment using a member account to check both the database and the upload store.
+2. Copy the SQLite database (including any companion files) and the entire `storage/framework/plane/` directory to private backup storage, preserving file permissions. Keep the files in their original relative locations. If you set `PLANE_STORAGE_PATH`, copy that directory. If you set a separate `DB_DATABASE`, also copy that database and its companion files. Back up the original `APP_KEY` from `.env` or your secret store.
+3. Restore into an empty installation directory with the same layout and permissions. Set the original `APP_KEY` before starting the server. For older installations, copy the value of the old `app.key` into `APP_KEY` and set `DB_DATABASE` to the absolute path of the restored SQLite file. Open an existing workspace and download a private attachment using a member account to check both the database and the upload store.
 
 Keep the database, key and uploads outside the public web root. The local runtime acceptance test restores a stopped installation into a second directory and checks the original login session, issue and attachment bytes.
 

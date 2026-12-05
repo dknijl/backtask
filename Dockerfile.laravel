@@ -28,7 +28,7 @@ COPY database/baseline database/baseline
 COPY database/migrations database/migrations
 COPY database/native-migrations database/native-migrations
 COPY database/seeders database/seeders
-COPY public/index.php public/index.php
+COPY public/index.php public/.htaccess public/
 COPY public/static public/static
 COPY resources/views resources/views
 COPY resources/timezones.json resources/timezones.json
@@ -54,7 +54,7 @@ COPY native/document-codec/ .
 RUN cargo build --release --locked
 
 FROM frontend AS source
-COPY LICENSE.txt COPYRIGHT.txt setup.sh artisan composer.json composer.lock Dockerfile.laravel .dockerignore docker-compose.yml tsconfig.frontend.json ./
+COPY .env.example LICENSE.txt COPYRIGHT.txt setup.sh artisan composer.json composer.lock Dockerfile.laravel .dockerignore docker-compose.yml tsconfig.frontend.json ./
 COPY app app
 COPY bootstrap/*.php bootstrap/
 COPY config config
@@ -62,12 +62,12 @@ COPY database/baseline database/baseline
 COPY database/migrations database/migrations
 COPY database/native-migrations database/native-migrations
 COPY database/seeders database/seeders
-COPY public/index.php public/index.php
+COPY public/index.php public/.htaccess public/
 COPY public/static public/static
 COPY routes routes
 COPY native/document-codec/Cargo.toml native/document-codec/Cargo.lock native/document-codec/
 COPY native/document-codec/src native/document-codec/src
-COPY scripts/document-codec.mjs scripts/document-projection.mjs scripts/
+COPY scripts/setup-key.php scripts/document-codec.mjs scripts/document-projection.mjs scripts/
 COPY deployments/laravel/apache.conf deployments/laravel/entrypoint deployments/laravel/manage.sh deployments/laravel/package.sh deployments/laravel/swarm.sh deployments/laravel/compose.yml deployments/laravel/swarm.yml deployments/laravel/standalone.yml deployments/laravel/aio.yml deployments/laravel/aio-entrypoint deployments/laravel/distribution.sh deployments/laravel/Caddyfile deployments/laravel/README.md deployments/laravel/
 COPY deployments/onlyoffice deployments/onlyoffice
 COPY deployments/kubernetes/community/native deployments/kubernetes/community/native
@@ -75,8 +75,8 @@ COPY docs/rewrite-inventory/local.md docs/rewrite-inventory/local.md
 RUN mkdir -p /distribution bootstrap/cache storage/app storage/framework/views storage/framework/cache/data storage/framework/sessions storage/logs \
     && cp LICENSE.txt COPYRIGHT.txt /distribution/ \
     && tar --sort=name --mtime=@0 --owner=0 --group=0 -czf /distribution/plane-native-source.tar.gz \
-      LICENSE.txt COPYRIGHT.txt Dockerfile.laravel .dockerignore docker-compose.yml setup.sh artisan app bootstrap config database deployments docs \
-      composer.json composer.lock native package.json package-lock.json public/index.php public/static \
+      .env.example LICENSE.txt COPYRIGHT.txt Dockerfile.laravel .dockerignore docker-compose.yml setup.sh artisan app bootstrap config database deployments docs \
+      composer.json composer.lock native package.json package-lock.json public/index.php public/.htaccess public/static \
       resources routes scripts storage tsconfig.frontend.json vite.config.ts
 
 FROM runtime AS application

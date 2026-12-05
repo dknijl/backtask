@@ -28,7 +28,7 @@ final class DatabaseCheckpointTest extends NativeDatabaseTestCase
         } catch (RuntimeException $error) {
             self::assertStringContainsString('PLANE_ADOPT_DATABASE', $error->getMessage());
         }
-        self::assertFalse(Schema::hasTable('laravel_admin_migrations'));
+        self::assertFalse(Schema::hasTable('migrations'));
         config(['plane.adopt_database' => true]);
         DB::statement('alter table issues add column fixture_drift integer');
         $this->artisan('plane:database-preflight')->assertFailed();
@@ -38,7 +38,7 @@ final class DatabaseCheckpointTest extends NativeDatabaseTestCase
         } catch (RuntimeException $error) {
             self::assertStringContainsString('issues', $error->getMessage());
         }
-        self::assertFalse(Schema::hasTable('laravel_admin_migrations'));
+        self::assertFalse(Schema::hasTable('migrations'));
         DB::statement('alter table issues drop column fixture_drift');
         $this->artisan('migrate', ['--force' => true, '--seed' => true])->assertSuccessful();
         $this->assertDatabaseHas('issues', ['name' => 'Restored work item', 'sequence_id' => 1]);
@@ -109,16 +109,32 @@ final class DatabaseCheckpointTest extends NativeDatabaseTestCase
         $this->artisan('plane:database-preflight')->expectsOutput('Database checkpoint: native')->assertSuccessful();
     }
 
+    public function test_upgrade_keeps_the_history_of_an_existing_installation(): void
+    {
+        $this->artisan('migrate', ['--force' => true])->assertSuccessful();
+        $history = DB::table('migrations')->orderBy('id')->get()->all();
+        Schema::rename('migrations', 'laravel_admin_migrations');
+        if (DB::getDriverName() === 'pgsql') {
+            DB::statement('ALTER TABLE laravel_admin_migrations RENAME CONSTRAINT migrations_pkey TO laravel_admin_migrations_pkey');
+            DB::statement('ALTER SEQUENCE migrations_id_seq RENAME TO laravel_admin_migrations_id_seq');
+        }
+        $this->artisan('plane:database-preflight')->expectsOutput('Database checkpoint: native')->assertSuccessful();
+        $this->artisan('migrate', ['--force' => true])->assertSuccessful();
+        self::assertFalse(Schema::hasTable('laravel_admin_migrations'));
+        self::assertEquals($history, DB::table('migrations')->orderBy('id')->get()->all());
+        $this->artisan('plane:database-preflight')->expectsOutput('Database checkpoint: native')->assertSuccessful();
+    }
+
     public function test_sqlite_refuses_unrelated_migration_histories_and_incomplete_domain_schemas(): void
     {
         config(['database.connections.checkpoint_test' => ['driver' => 'sqlite', 'database' => ':memory:']]);
         $db = DB::connection('checkpoint_test');
         $check = new DatabaseCheckpoint();
-        $db->statement('CREATE TABLE laravel_admin_migrations (id INTEGER PRIMARY KEY, migration TEXT NOT NULL, batch INTEGER NOT NULL)');
+        $db->statement('CREATE TABLE migrations (id INTEGER PRIMARY KEY, migration TEXT NOT NULL, batch INTEGER NOT NULL)');
         self::assertSame('fresh', $check->inspect($db));
         foreach (['unrelated_application', DatabaseCheckpoint::MIGRATION] as $migration) {
-            $db->table('laravel_admin_migrations')->delete();
-            $db->table('laravel_admin_migrations')->insert(['migration' => $migration, 'batch' => 1]);
+            $db->table('migrations')->delete();
+            $db->table('migrations')->insert(['migration' => $migration, 'batch' => 1]);
             try {
                 $check->inspect($db);
                 self::fail('A nonempty ledger must match its installed schema.');

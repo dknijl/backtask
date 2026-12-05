@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # See the LICENSE file for details.
 """Exercise workspace exports over real HTTP in an isolated managed SQLite installation."""
+import base64
 import csv
 import io
 import json
@@ -26,10 +27,11 @@ def main():
     with tempfile.TemporaryDirectory(prefix="plane-exports-") as tmp:
         root = Path(tmp)
         local = root / "local"
+        local.mkdir()
         log = (root / "serve.log").open("ab", buffering=0)
         port = free_port()
         origin = f"http://127.0.0.1:{port}"
-        env = dict(os.environ, APP_URL=origin, APP_KEY="", DB_CONNECTION="sqlite", DB_URL="",
+        env = dict(os.environ, APP_URL=origin, APP_KEY="base64:" + base64.b64encode(os.urandom(32)).decode(), DB_CONNECTION="sqlite", DB_URL="",
                    DB_DATABASE=str(local / "database.sqlite"), PLANE_STORAGE_PATH=str(local),
                    LARAVEL_STORAGE_PATH=str(root / "storage"), PLANE_ASSET_DISK="local")
         for path in ("storage/logs", "storage/framework/views"):

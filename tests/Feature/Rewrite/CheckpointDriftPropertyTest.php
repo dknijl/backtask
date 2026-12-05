@@ -9,7 +9,7 @@ final class CheckpointDriftPropertyTest extends NativeDatabaseTestCase
     public function test_preflight_rejects_schema_and_ledger_drift_without_modifying_the_installation(): void
     {
         $this->restoreDomain();
-        $ledger = DB::table('laravel_admin_migrations');
+        $ledger = DB::table('migrations');
         $history = $ledger->orderBy('id')->pluck('migration')->all();
         $original = DB::table('issues')->value('name');
         $tables = ['issues', 'projects', 'pages', 'backtask_wiki_pages', 'plane_document_file_texts'];

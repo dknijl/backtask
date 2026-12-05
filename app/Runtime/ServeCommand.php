@@ -30,15 +30,19 @@ final class ServeCommand extends FrameworkServeCommand
 
     public function handle(): int
     {
+        if (!config('app.key')) {
+            $this->components->error('Set APP_KEY with php artisan key:generate before starting Plane.');
+            return self::FAILURE;
+        }
         $database = DB::connection();
         if ($database->getDriverName() === 'sqlite') {
-            $file = realpath($database->getDatabaseName());
-            if (!$file) {
+            $file = $database->getDatabaseName();
+            if ($file === ':memory:' || !is_dir(dirname($file))) {
                 $this->components->error('The local server requires a persistent SQLite file.');
                 return self::FAILURE;
             }
             // Alias paths to the same database share a supervisor. Distinct local installations can run together.
-            $lockPath = $file.'.serve.lock';
+            $lockPath = (realpath($file) ?: $file).'.serve.lock';
         } else {
             $lockPath = storage_path('framework/plane-serve.lock');
         }
@@ -61,6 +65,9 @@ final class ServeCommand extends FrameworkServeCommand
         $server = null;
         $roles = [];
         try {
+            if ($database->getDriverName() === 'sqlite' && $this->call('migrate', ['--force' => true, '--seed' => true]) !== self::SUCCESS) {
+                return self::FAILURE;
+            }
             $this->checkInstallation();
             $privatePort = $this->reservePrivatePort();
             $capability = bin2hex(random_bytes(32));
@@ -167,9 +174,6 @@ final class ServeCommand extends FrameworkServeCommand
 
     private function checkInstallation(): void
     {
-        if (!config('app.key')) {
-            throw new RuntimeException('Set APP_KEY with php artisan key:generate before starting Plane.');
-        }
         foreach ([storage_path('framework/views'), storage_path('logs'), base_path('bootstrap/cache')] as $directory) {
             if (!is_dir($directory) || !is_writable($directory)) {
                 throw new RuntimeException("The application needs write access to {$directory}.");

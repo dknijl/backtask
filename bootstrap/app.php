@@ -14,7 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
         require base_path('routes/assets.php');
         require base_path('routes/space.php');
         require base_path('routes/web.php');
-    })
+    }, commands: __DIR__.'/../routes/console.php')
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->encryptCookies(except: ['XSRF-TOKEN']);
         $middleware->trustProxies(headers: Request::HEADER_X_FORWARDED_FOR);

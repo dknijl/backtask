@@ -22,7 +22,7 @@ return [
     'member_session_age' => (int) env('SESSION_COOKIE_AGE', 604800),
     'member_cookie_secure' => App\Auth\CookieSecurity::secure(env('SESSION_SECURE_COOKIE'),
         $web, env('CORS_ALLOWED_ORIGINS')),
-    'session_age' => (int) env('ADMIN_SESSION_COOKIE_AGE', 3600),
+    'session_age' => (int) env('ADMIN_SESSION_COOKIE_AGE', (int) env('SESSION_LIFETIME', 60) * 60),
     'reset_timeout' => 3600, // Plane's PASSWORD_RESET_TIMEOUT, in seconds.
     'digest_retention_days' => $retention('EMAIL_LOG_RETENTION_DAYS', 7),
     'api_log_retention_days' => $retention('API_ACTIVITY_LOG_RETENTION_DAYS', 14),

@@ -5,6 +5,7 @@
  */
 
 /* eslint-disable no-await-in-loop -- Readiness polling stops as soon as the launched server responds. */
+import { randomBytes } from "node:crypto";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { existsSync } from "node:fs";
@@ -38,14 +39,14 @@ try {
   const origin = process.env.PLANE_TEST_BROWSER_HOST ? "http://" + process.env.PLANE_TEST_BROWSER_HOST + ":" + port : localOrigin;
   const storage = join(fixture, "storage");
   await Promise.all(
-    ["app", "framework/views", "framework/cache/data", "framework/sessions", "logs"].map((dir) =>
+    ["app", "framework/views", "framework/cache/data", "framework/plane", "framework/sessions", "logs"].map((dir) =>
       mkdir(join(storage, dir), { recursive: true })
     )
   );
   const env = {
     ...process.env,
     APP_ENV: "local",
-    APP_KEY: "",
+    APP_KEY: "base64:" + randomBytes(32).toString("base64"),
     APP_URL: origin,
     WEB_URL: origin,
     ADMIN_BASE_URL: origin,

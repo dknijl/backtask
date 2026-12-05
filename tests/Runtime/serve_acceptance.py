@@ -23,7 +23,6 @@ from pathlib import Path
 import re
 import signal
 import shutil
-import stat
 import sys
 import socket
 import sqlite3
@@ -376,16 +375,15 @@ def verify_physical_restore(command, env, log, origin, fixture):
     restored = restored_storage / "framework/plane"
     shutil.copytree(source, backup)
     shutil.copytree(backup, restored)
-    for name in ["database.sqlite", "app.key"]:
-        original, copy = source / name, restored / name
-        assert not original.samefile(copy)
-        assert hashlib.sha256(original.read_bytes()).digest() == hashlib.sha256(copy.read_bytes()).digest()
-        assert stat.S_IMODE(copy.stat().st_mode) == 0o600
+    original, copy = source / "database.sqlite", restored / "database.sqlite"
+    assert not original.samefile(copy)
+    assert hashlib.sha256(original.read_bytes()).digest() == hashlib.sha256(copy.read_bytes()).digest()
     assert any(f.is_file() for f in (restored / "assets").rglob("*"))
     for path in ["logs", "framework/views"]:
         (restored_storage / path).mkdir(parents=True, exist_ok=True)
-    # The restore must find both data and key through the installation's default paths.
-    restore_env = {k: v for k, v in env.items() if not k.startswith(("DB_", "PG")) and k not in ("APP_KEY", "PLANE_STORAGE_PATH")}
+    # Restore the configured database path and reuse the original APP_KEY.
+    restore_env = {k: v for k, v in env.items() if not k.startswith(("DB_", "PG")) and k != "PLANE_STORAGE_PATH"}
+    restore_env["DB_DATABASE"] = str(copy)
     restore_env["LARAVEL_STORAGE_PATH"] = str(restored_storage)
     restore_env["APP_CONFIG_CACHE"] = str(restored_storage / "framework/config-cache.php")
     # Laravel searches the checkout for .env. Give the restored server and its descendants
@@ -542,7 +540,8 @@ def main():
             sqlite = "--sqlite" in sys.argv
             if sqlite:
                 local = fixture / "storage/framework/plane"
-                env.update(DB_CONNECTION="sqlite", APP_KEY="", PLANE_STORAGE_PATH=str(local), DB_DATABASE=str(local / "database.sqlite"),
+                local.mkdir(parents=True)
+                env.update(DB_CONNECTION="sqlite", PLANE_STORAGE_PATH=str(local), DB_DATABASE=str(local / "database.sqlite"),
                            PLANE_ASSET_DISK="local",
                            PLANE_DOCUMENT_CODEC=str(ROOT / "scripts/document-codec.mjs"))
             else:

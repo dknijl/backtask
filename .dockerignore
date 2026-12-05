@@ -1,12 +1,14 @@
 **
 !Dockerfile.laravel
 !.dockerignore
+!.env.example
 !setup.sh
 !docker-compose.yml
 !LICENSE.txt
 !COPYRIGHT.txt
 !tsconfig.frontend.json
 !scripts/
+!scripts/setup-key.php
 !scripts/document-codec.mjs
 !scripts/document-projection.mjs
 !docs/
@@ -37,6 +39,7 @@
 !database/seeders/**
 !public/
 !public/index.php
+!public/.htaccess
 !resources/
 !resources/**
 !routes/

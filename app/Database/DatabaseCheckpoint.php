@@ -21,10 +21,12 @@ final class DatabaseCheckpoint
         }
         $reference = json_decode(file_get_contents(database_path('baseline/checkpoint.json')), true, flags: JSON_THROW_ON_ERROR);
         $objects = array_column($db->select(file_get_contents(database_path('baseline/catalog.sql'))), 'fingerprint', 'name');
-        $ledger = 'laravel_admin_migrations';
+        $ledger = isset($objects['laravel_admin_migrations']) ? 'laravel_admin_migrations' : 'migrations';
+        $ledgerDefinitions = $ledger === 'migrations' ? $reference['laravel_ledger'] : array_intersect_key(
+            $reference['pilot'], array_flip([$ledger, $ledger.'_id_seq']));
         $migrations = [];
         if (isset($objects[$ledger])) {
-            $this->matchDefinitions([$ledger => $reference['pilot'][$ledger]], [$ledger => $objects[$ledger]]);
+            $this->matchDefinitions([$ledger => $ledgerDefinitions[$ledger]], [$ledger => $objects[$ledger]]);
             $migrations = $db->table($ledger)->orderBy('migration')->pluck('migration')->all();
             if (count($migrations) !== count(array_unique($migrations))) {
                 throw new RuntimeException('Duplicate entries in the Laravel migration history. Restore a matching backup.');
@@ -47,10 +49,9 @@ final class DatabaseCheckpoint
             $expected = array_replace($expected, $definitions);
         }
         // Laravel may already have prepared its empty ledger and its sequence.
-        if (!$pilotHistory && isset($objects[$ledger])) {
-            foreach ([$ledger, $ledger.'_id_seq'] as $name) {
-                $expected[$name] = $reference['pilot'][$name];
-            }
+        unset($expected['laravel_admin_migrations'], $expected['laravel_admin_migrations_id_seq']);
+        if (isset($objects[$ledger])) {
+            $expected += $ledgerDefinitions;
         }
         $hasDomain = isset($objects['django_migrations']);
         if ($hasDomain) {
@@ -95,8 +96,11 @@ final class DatabaseCheckpoint
 
     private function sqlite(Connection $db): string
     {
-        $ledger = 'laravel_admin_migrations';
         $objects = $db->table('sqlite_schema')->whereRaw("substr(name, 1, 7) <> 'sqlite_'")->pluck('sql', 'name')->all();
+        if (isset($objects['migrations'], $objects['laravel_admin_migrations'])) {
+            throw new RuntimeException('The SQLite database contains two migration histories.');
+        }
+        $ledger = isset($objects['laravel_admin_migrations']) ? 'laravel_admin_migrations' : 'migrations';
         $history = isset($objects[$ledger]) ? $db->table($ledger)->orderBy('id')->pluck('migration')->all() : [];
         if (!$history && !array_diff_key($objects, [$ledger => true])) {
             return 'fresh';

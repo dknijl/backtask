@@ -40,16 +40,16 @@ CLAUDE.md
 
 # Root Laravel and Vite
 /vendor/
+/database/*.sqlite
+/database/*.sqlite-*
+/database/*.sqlite.serve.lock
 /.phpunit.cache/
 /public/hot
+/public/storage
 /bootstrap/cache/*.php
 /storage/framework/views/*
 !/storage/framework/views/.gitignore
-/storage/framework/cache/
-/storage/framework/sessions/
 /.pnpm-store/
-/storage/app/
-/storage/framework/testing/
 /storage/framework/plane/
 /bin/plane-document-codec
 /storage/framework/plane-serve.lock

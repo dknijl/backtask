@@ -4,15 +4,17 @@ Laravel・Svelte・SQLiteで動くプロジェクト管理ツールです。チ�
 
 ## インストール手順
 
-Ubuntu 26.04で、リポジトリのルートから実行します。
+Ubuntu 26.04 に新規インストールする場合は、リポジトリのルートから実行します。
 
 ```sh
 sudo apt update
 sudo apt install composer php-cli php-curl php-gd php-intl php-mbstring php-sqlite3 php-xml php-zip nodejs npm
-composer install
-npm ci
-npm run build
+composer run setup
 ```
+
+SQLite は追加設定なしで使えます。`composer run setup` が依存関係をインストールし、`.env` の作成、キー生成、`database/database.sqlite` のマイグレーション、画面のビルドまで実行します。PostgreSQL を使う場合は、先に `.env.example` を `.env` にコピーし、接続先を指定してから `composer run setup` を実行してください。
+
+**旧版からの更新時**は既存のキーと接続先を引き継いでください。旧版が生成した `storage/framework/plane/app.key` を使っている場合は、その内容を `.env` の `APP_KEY` に設定します。旧配置の SQLite を使う場合は、そのファイルの絶対パスを `DB_DATABASE` に設定してから `php artisan migrate` を実行してください。
 
 **Officeプレビュー**を使う場合は、Docker EngineとComposeを導入し、Laravelと同じユーザーで以下を実行します。ONLYOFFICEは専用ディレクトリを介してOffice文書をPDFに変換します。PDFのプレビューはLaravelとSvelteだけで使えます。[Dockerの導入手順](https://docs.docker.com/engine/install/ubuntu/)
 

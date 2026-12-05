@@ -7,6 +7,7 @@
         <env name="APP_ENV" value="integration" force="true"/>
         <env name="APP_KEY" value="base64:c2Vzc2lvbi1jb250cmFjdC10ZXN0LWtleS1sb2NhbCE=" force="true"/>
         <env name="WEB_URL" value="https://plane.test" force="true"/>
+        <env name="DB_URL" value="" force="true"/>
         <env name="DB_CONNECTION" value="sqlite" force="true"/>
         <env name="ADMIN_SESSION_COOKIE_AGE" value="3600" force="true"/>
     </php>
