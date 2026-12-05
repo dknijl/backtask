@@ -17,7 +17,13 @@ try {
     }
     $zip->addFromString('[Content_Types].xml', '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
     $zip->addFromString('_rels/.rels', '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
-    $zip->addFromString('word/document.xml', '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:t>Backtask document check</w:t></w:r></w:p></w:body></w:document>');
+    $zip->addFromString('word/document.xml', <<<'XML'
+        <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>
+          <w:p><w:r><w:rPr><w:rFonts w:ascii="Liberation Mono"/></w:rPr><w:t>Backtask document check</w:t></w:r></w:p>
+          <w:p><w:r><w:rPr><w:rFonts w:eastAsia="Backtask Missing Mincho"/></w:rPr><w:t>本文</w:t></w:r></w:p>
+          <w:p><w:r><w:rPr><w:rFonts w:eastAsia="Backtask Missing Gothic"/></w:rPr><w:t>見出し</w:t></w:r></w:p>
+        </w:body></w:document>
+        XML);
     $zip->close();
 
     config(['filesystems.disks.assets' => ['driver' => 'local', 'root' => $directory, 'throw' => true]]);
@@ -29,6 +35,12 @@ try {
         throw new RuntimeException('ONLYOFFICE returned an invalid PDF.');
     }
     echo "ONLYOFFICE converted the test DOCX to PDF.\n";
+    foreach (['Noto Serif CJK JP', 'Noto Sans CJK JP', 'Liberation Mono'] as $family) {
+        if (!str_contains($pdf, str_replace(' ', '#20', $family))) {
+            throw new RuntimeException("Test DOCX preview did not use $family.");
+        }
+    }
+    echo "DOCX preview preserved the installed font and used Japanese Noto fonts for missing fonts.\n";
     $python = config('plane.markitdown_python') ?: throw new RuntimeException('Laravel has no configured MarkItDown interpreter.');
     $index = new Symfony\Component\Process\Process([$python, '-I', '-B', app_path('AttachmentSearch/markitdown_extract.py'), $source, 'docx', '4096']);
     $index->mustRun();

@@ -28,8 +28,11 @@ def convert(job):
         raise ValueError("Unsupported Office format")
     with tempfile.TemporaryDirectory() as temporary:
         output = Path(temporary, "result.pdf")
+        command = [str(X2T), str(inputs[0]), str(output)]
+        if inputs[0].suffix == ".docx":
+            command = ["python3", "-IB", "/docx_fonts.py", *command]
         with subprocess.Popen(
-            [str(X2T), str(inputs[0]), str(output)],
+            command,
             cwd=temporary, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL, preexec_fn=limit_converter,
         ) as process:
