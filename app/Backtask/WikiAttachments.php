@@ -98,7 +98,7 @@ final class WikiAttachments
         $key=self::key($scope,$page->id,$row->id);
         $disk=Storage::disk('assets');
         abort_unless($disk->exists($key),404);
-        if ($request->boolean('preview')) return app(AttachmentPreview::class)->response($key, $row->name, $row->mime_type);
+        if ($request->boolean('preview')) return app(AttachmentPreview::class)->response($key, $row->name, $row->mime_type, $request->header('Accept') === 'text/plain');
         $inline=!$request->boolean('download') && self::image($row->mime_type);
         $disposition=HeaderUtils::makeDisposition($inline?'inline':'attachment',$row->name,'wiki-attachment');
         return response()->stream(function() use($disk,$key){

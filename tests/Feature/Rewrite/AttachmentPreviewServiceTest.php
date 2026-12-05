@@ -84,6 +84,21 @@ final class AttachmentPreviewServiceTest extends TestCase
         }
     }
 
+    public function test_word_text_preview_reads_the_private_docx_when_conversion_is_unavailable(): void
+    {
+        $disk = Storage::fake('assets');
+        $zip = new ZipArchive();
+        self::assertTrue($zip->open($disk->path('document'), ZipArchive::CREATE));
+        $zip->addFromString('[Content_Types].xml', '<Types/>');
+        $zip->addFromString('word/document.xml', '<document><p><t>議事録</t></p><p><t>第二段落</t></p></document>');
+        $zip->close();
+
+        $response = (new AttachmentPreview())->response('document', '議事録.docx', null, true);
+        self::assertSame("議事録\n第二段落", $response->getContent());
+        self::assertSame('text/plain; charset=UTF-8', $response->headers->get('Content-Type'));
+        self::assertStringContainsString('no-store', $response->headers->get('Cache-Control'));
+    }
+
     public function test_an_offline_office_worker_returns_service_unavailable(): void
     {
         config(['preview.spool' => storage_path('framework/testing/missing-'.bin2hex(random_bytes(12)))]);

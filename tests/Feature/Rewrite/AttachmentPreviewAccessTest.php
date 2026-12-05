@@ -61,6 +61,7 @@ final class AttachmentPreviewAccessTest extends NativeDatabaseTestCase
             $response = $this->requestAs($reader, 'GET', $url);
             if ($response->isRedirect()) {
                 $url = $response->headers->get('Location');
+                self::assertStringStartsWith('/api/', $url);
                 $response = $this->requestAs($reader, 'GET', $url);
             }
             $response->assertOk()->assertHeader('Content-Type', 'application/pdf')

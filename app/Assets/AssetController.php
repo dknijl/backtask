@@ -363,6 +363,10 @@ final class AssetController
             if ($preview) $parameters['preview'] = 1;
             $url = URL::temporarySignedRoute($request->route()->getName(), now()->addMinutes(10),
                 $parameters, absolute: false);
+            if ($preview) {
+                // Preserve the browser's HTTPS origin when TLS terminates at a reverse proxy.
+                return new \Symfony\Component\HttpFoundation\RedirectResponse($url, 302, ['Cache-Control' => 'private, no-store']);
+            }
             return redirect()->to($url)->header('Cache-Control', 'private, no-store');
         }
         abort_unless($request->hasValidRelativeSignature(), 403);
@@ -370,7 +374,7 @@ final class AssetController
         $disk = Storage::disk('assets');
         abort_unless($disk->exists($asset->asset), 404);
         $name = is_string($attributes['name'] ?? null) ? self::fileName($attributes['name']) : 'download';
-        if ($preview) return app(AttachmentPreview::class)->response($asset->asset, $name, is_string($attributes['type'] ?? null) ? $attributes['type'] : null);
+        if ($preview) return app(AttachmentPreview::class)->response($asset->asset, $name, is_string($attributes['type'] ?? null) ? $attributes['type'] : null, $request->header('Accept') === 'text/plain');
         $mime = null;
         if ($allowInlineImage) {
             // Imported attributes and object metadata can contain an uploader-supplied MIME.

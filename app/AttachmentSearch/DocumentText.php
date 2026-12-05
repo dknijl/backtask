@@ -16,7 +16,7 @@ final class DocumentText
     public const TEXT_LIMIT = 128 * 1024;
     public const TYPES = ['txt', 'md', 'csv', 'tsv', 'log', 'json', 'pdf', 'docx', 'pptx', 'xlsx'];
 
-    public static function extract(string $path, string $extension): string
+    public static function extract(string $path, string $extension, string $separator = ' '): string
     {
         if (filesize($path) > self::INPUT_LIMIT) throw new RuntimeException('size');
         $parts = match ($extension) {
@@ -29,7 +29,7 @@ final class DocumentText
             if (!mb_check_encoding($part, 'UTF-8')) throw new RuntimeException('encoding');
             $part = trim(preg_replace('/[\p{Cc}\p{Z}]+/u', ' ', $part));
             if ($part === '') continue;
-            if ($text !== '') $text .= ' ';
+            if ($text !== '') $text .= $separator;
             $remaining = self::TEXT_LIMIT - strlen($text);
             if (strlen($part) >= $remaining) return $text.mb_strcut($part, 0, $remaining, 'UTF-8');
             $text .= $part;

@@ -18,8 +18,8 @@ export async function checkDocumentSearch(directory, admin, reader, origin, base
   for (const [extension, mimeType] of Object.entries(mimes)) {
     const needle = needles[extension];
     assert.match(needle, /^Receipt[0-9a-f]{32}$/);
-    const name = "statement." + extension;
-    const bytes = await readFile(join(directory, name));
+    const name = extension === "docx" ? "会議の記録（最終版）.docx" : "statement." + extension;
+    const bytes = await readFile(join(directory, "statement." + extension));
     const collection = origin + base + "projects/" + project + "/issues/" + issue + "/issue-attachments/";
     const sent = await admin.request.post(collection, { headers, multipart: { asset: { name, mimeType, buffer: bytes } } });
     assert.equal(sent.status(), 201, name + ": " + sent.status());
@@ -65,7 +65,7 @@ export async function checkDocumentPreviews(page, origin, slug, files) {
     await result.getByRole("button", { name: "プレビュー · " + name, exact: true }).click();
     const dialog = page.getByRole("dialog", { name, exact: true });
     if (name.endsWith(".docx")) {
-      await dialog.getByRole("alert").waitFor();
+      await dialog.locator(".word-text").filter({ hasText: needle }).waitFor();
       await dialog.getByRole("link", { name: "ダウンロード" }).waitFor();
       await dialog.getByRole("button", { name: /再試行/ }).click();
     }
@@ -96,6 +96,21 @@ export async function checkDocumentPreviews(page, origin, slug, files) {
     }
     await page.keyboard.press("Escape");
     await dialog.waitFor({ state: "hidden" });
+    if (name.endsWith(".docx")) {
+      await page.evaluate(() => {
+        const original = HTMLCanvasElement.prototype.getContext;
+        HTMLCanvasElement.prototype.getContext = function (...args) {
+          if (args[0] === "2d") throw new Error("Canvas unavailable");
+          return original.apply(this, args);
+        };
+      });
+      await result.getByRole("button", { name: "プレビュー · " + name, exact: true }).click();
+      const frame = dialog.locator("iframe");
+      await frame.waitFor();
+      const signature = await frame.evaluate(async element => (await (await fetch(element.src)).blob()).slice(0, 5).text());
+      assert.equal(signature, "%PDF-");
+      await dialog.getByRole("button", { name: "閉じる" }).click();
+    }
     const served = await page.request.get(url + "?preview=1");
     assert.equal(served.status(), 200);
     assert.match(served.headers()["content-type"], /^application\/pdf/);
@@ -110,5 +125,6 @@ export async function checkRevokedDocuments(reader, files) {
     assert.deepEqual((await search.json()).results.file, []);
     assert.equal((await reader.request.get(url)).status(), 403);
     assert.equal((await reader.request.get(url + "?preview=1")).status(), 403);
+    assert.equal((await reader.request.get(url + "?preview=1", { headers: { Accept: "text/plain" } })).status(), 403);
   }
 }

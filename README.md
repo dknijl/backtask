@@ -31,6 +31,8 @@ sudo ./deployments/onlyoffice/start.sh --php-user www-data:www-data
 
 スクリプトは ONLYOFFICE の共有ディレクトリの権限を整え、ワーカーを起動します。MarkItDown は既存の Python 仮想環境を検査し、不足している依存関係をインストールします。最後に指定した PHP ユーザーでテスト用 DOCX を開き、PDF 変換と本文抽出の両方を確認します。既に動作中の Laravel キューワーカーには再起動して新しい設定を読み込ませてください。どちらの機能も接続先 URL の設定は不要です。[保存先の変更とコンテナ構成](deployments/onlyoffice/README.md)
 
+Word（.docx）のプレビューでは、ONLYOFFICE が変換した PDF を表示します。変換サービスの停止や変換エラーが起きた場合は、8 MiB 以下の DOCX から本文を抽出し、最大 128 KiB まで表示します。「再試行」で図表や書式を含むプレビューを開き直せます。
+
 `php artisan serve` を実行し、[管理画面](http://127.0.0.1:8000/god-mode/) で管理者を登録します。その後、[Backtask](http://127.0.0.1:8000/) でワークスペースを作成します。
 
 ## ライセンス

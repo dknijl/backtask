@@ -2,6 +2,7 @@
 
 namespace App\Assets;
 
+use App\AttachmentSearch\DocumentText;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\HeaderUtils;
@@ -38,7 +39,7 @@ final class AttachmentPreview
     }
 
     /** The calling controller must first authorize this specific object against its live parent. */
-    public function response(string $key, string $name, ?string $mime = null): Response
+    public function response(string $key, string $name, ?string $mime = null, bool $textOnly = false): Response
     {
         $extension = self::extension($name, $mime);
         abort_if($extension === null, 415);
@@ -47,6 +48,10 @@ final class AttachmentPreview
         $input = $disk->readStream($key);
         abort_unless(is_resource($input), 404);
         try {
+            if ($textOnly) {
+                abort_unless($extension === 'docx', 415);
+                return $this->wordTextResponse($input);
+            }
             if ($extension === 'pdf') {
                 $response = $this->pdfResponse($input, 415);
                 $input = null; // The response owns this stream.
@@ -56,6 +61,32 @@ final class AttachmentPreview
             return $this->officeResponse($input, $extension);
         } finally {
             if (is_resource($input)) fclose($input);
+        }
+    }
+
+    private function wordTextResponse($input): Response
+    {
+        $file = tmpfile();
+        abort_if($file === false, 503);
+        try {
+            $size = stream_copy_to_stream($input, $file, DocumentText::INPUT_LIMIT + 1);
+            abort_if($size === false || $size === 0, 422);
+            abort_if($size > DocumentText::INPUT_LIMIT, 413);
+            fflush($file);
+            try {
+                $text = DocumentText::extract(stream_get_meta_data($file)['uri'], 'docx', "\n");
+            } catch (\RuntimeException) {
+                abort(422);
+            }
+            abort_if($text === '', 422);
+            return response($text, 200, [
+                'Content-Type' => 'text/plain; charset=UTF-8',
+                'Cache-Control' => 'private, no-store',
+                'X-Content-Type-Options' => 'nosniff',
+                'Vary' => 'Accept',
+            ]);
+        } finally {
+            fclose($file);
         }
     }
 

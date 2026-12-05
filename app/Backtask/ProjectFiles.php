@@ -175,7 +175,7 @@ final class ProjectFiles
         $disk = Storage::disk('assets');
         $key = 'backtask/files/'.$access->project->id.'/'.$item->id;
         abort_unless($disk->exists($key),404);
-        if ($request->boolean('preview')) return app(AttachmentPreview::class)->response($key, $item->name, $item->mime_type);
+        if ($request->boolean('preview')) return app(AttachmentPreview::class)->response($key, $item->name, $item->mime_type, $request->header('Accept') === 'text/plain');
         $inline = !$request->boolean('download') && in_array($item->mime_type,self::PREVIEW,true);
         return $disk->response($key,$item->name,['Content-Type'=>$item->mime_type,'Cache-Control'=>'private, no-store',
             'X-Content-Type-Options'=>'nosniff','Content-Security-Policy'=>"default-src 'none'; sandbox"],$inline ? 'inline' : 'attachment');

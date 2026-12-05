@@ -11,6 +11,16 @@
   let pageNumber = $state(1), zoom = $state(1), width = $state(0), revision = $state(0);
   let error = $state(""), retryable = $state(false), loading = $state(true), pageText = $state("");
 
+  let nativePdf = $state(""), wordText = $state("");
+  let pdfBlob: Blob | undefined;
+
+  function showNativePdf() {
+    if (!pdfBlob) return fail();
+    nativePdf = URL.createObjectURL(pdfBlob);
+    loading = false;
+    doc = undefined;
+  }
+
   onMount(() => { dialog.showModal(); });
 
   function fail(status = 0) {
@@ -28,25 +38,52 @@
     const target = href;
     const controller = new AbortController();
     let task: PDFDocumentLoadingTask | undefined;
+    const word = /\.docx$/i.test(name);
+    pdfBlob = undefined; nativePdf = ""; wordText = "";
     doc = undefined; error = ""; pageNumber = 1; loading = true; pageText = "";
+    const options: RequestInit = { credentials: "same-origin", cache: "no-store", signal: controller.signal };
     async function load() {
+      let status = 0;
       try {
-        const [response, {openPdf}] = await Promise.all([
-          fetch(previewUrl(target, location.origin), { credentials:"same-origin", cache:"no-store", signal:controller.signal }),
-          import("./pdf-document"),
-        ]);
+        const url = previewUrl(target, location.origin);
+        const response = await fetch(url, options);
         if (controller.signal.aborted) return;
-        if (!response.ok) return fail(response.status);
-        if (response.headers.get("content-type")?.split(";")[0].trim() !== "application/pdf") return fail(415);
-        const bytes = await response.arrayBuffer();
+        if (response.ok && response.headers.get("content-type")?.split(";")[0].trim() === "application/pdf") {
+          const blob = await response.blob();
+          const signature = await blob.slice(0, 5).text();
+          if (controller.signal.aborted) return;
+          if (signature === "%PDF-") {
+            pdfBlob = blob;
+            const [{openPdf}, bytes] = await Promise.all([import("./pdf-document"), blob.arrayBuffer()]);
+            if (controller.signal.aborted) return;
+            task = openPdf(bytes);
+            const result = await task.promise;
+            if (!controller.signal.aborted) doc = result;
+            return;
+          }
+        }
+        status = response.ok ? 502 : response.status;
+        if (word && (status >= 500 || status === 422)) {
+          const text = await fetch(url, { ...options, headers: { Accept: "text/plain" } });
+          if (text.ok && text.headers.get("content-type")?.split(";")[0].trim() === "text/plain") {
+            const body = await text.text();
+            if (controller.signal.aborted) return;
+            if (body) { wordText = body; loading = false; return; }
+          }
+          if ([401, 403, 404].includes(text.status)) status = text.status;
+        }
+      } catch {
         if (controller.signal.aborted) return;
-        task = openPdf(bytes);
-        const result = await task.promise;
-        if (!controller.signal.aborted) doc = result;
-      } catch { if (!controller.signal.aborted) fail(); }
+        if (pdfBlob) return showNativePdf();
+      }
+      if (!controller.signal.aborted) fail(status);
     }
     void load();
-    return () => { controller.abort(); void task?.destroy(); };
+    return () => {
+      controller.abort();
+      void task?.destroy();
+      if (nativePdf) URL.revokeObjectURL(nativePdf);
+    };
   });
 
   $effect(() => {
@@ -79,7 +116,7 @@
         target.scrollTop = 0; loading = false;
         const text = await page.getTextContent().catch(() => null);
         if (!stale && text) pageText = text.items.flatMap(item => "str" in item ? [item.str] : []).join(" ");
-      } catch { if (!stale) fail(); }
+      } catch { if (!stale) showNativePdf(); }
     }
     void render(target, pdf);
     return () => { stale = true; task?.cancel(); };
@@ -95,6 +132,10 @@
     <div class="feedback"><p role="alert">{error}</p>
       {#if retryable}<button type="button" onclick={()=>revision++}>{t("common.retry")}</button>{/if}
     </div>
+  {:else if nativePdf}
+    <iframe title={name} src={nativePdf}></iframe>
+  {:else if wordText}
+    <div class="word-text">{wordText}</div>
   {:else}
     <div class="viewer">
       {#if loading}<div class="progress" role="status">{t("loading")}…</div>{/if}
@@ -103,6 +144,7 @@
     </div>
   {/if}
   <footer>
+    {#if wordText}<button type="button" onclick={()=>revision++}>{t("common.retry")}</button>{/if}
     {#if doc && !error}
       <nav aria-label={t("common.page")}>
         <button type="button" data-step="previous" disabled={pageNumber===1} onclick={()=>pageNumber--}>{t("prev")}</button>
@@ -130,6 +172,8 @@
   button,select{cursor:pointer;padding:.35rem .65rem;border-radius:.35rem;border:1px solid var(--border-subtle);background:var(--bg-surface-1);color:inherit;font:inherit}
   button:disabled{cursor:default;opacity:.5}
   header button{font-size:1.2rem;line-height:1.2}
+  iframe,.word-text{flex:1;min-height:0;border:0}
+  .word-text{overflow:auto;padding:1.5rem;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}
   .viewer,.feedback{position:relative;flex:1;min-height:0;min-width:0}
   .feedback{display:grid;align-content:center;justify-items:center;gap:1rem;text-align:center;padding:1rem}
   .paper{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;background:var(--bg-layer-2)}
